@@ -3,30 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Nexus · Datasheet assistant</title>
+<title>Neural Nexus</title>
 <meta name="description" content="Offline datasheet assistant: answers with verified quotes and exact page citations.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E4E9A'/%3E%3Crect x='6' y='8' width='16' height='4' rx='1.5' fill='%23fff'/%3E%3Crect x='10' y='14' width='16' height='4' rx='1.5' fill='%23fff'/%3E%3Crect x='6' y='20' width='16' height='4' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1220'/%3E%3Crect x='6' y='8' width='16' height='4' rx='1.5' fill='%2356B4E9'/%3E%3Crect x='10' y='14' width='16' height='4' rx='1.5' fill='%2356B4E9'/%3E%3Crect x='6' y='20' width='16' height='4' rx='1.5' fill='%2356B4E9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <a class="skip" href="#q">Skip to the question box</a>
 <header class="top">
   <a class="mark" href="#ask" aria-label="Neural Nexus, ask a question">
-    <span class="mark-glyph" aria-hidden="true"><b></b><b></b><b></b></span>Neural Nexus
+    Neural Nexus
   </a>
   <nav class="tabs" aria-label="Views">
     <a href="#ask" data-view="ask">Ask</a>
     <a href="#library" data-view="library">Library</a>
-    <a href="#tables" data-view="tables">Table explorer</a>
+    <a href="#tables" data-view="tables">Tables</a>
     <a href="#evidence" data-view="evidence">Evidence</a>
   </nav>
   <div class="top-right">
-    <button class="tool" id="projector" type="button" aria-pressed="false" title="Larger type for a projector (P)">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15V5h2.6l2.2 6.2L10 5h2.6v10h-1.9V8.4L8.6 15H7L4.9 8.4V15z" fill="currentColor"/><path d="M14.5 9.5h4M16.5 7.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Projector</span>
+    <button class="tool" id="theme" type="button" aria-pressed="false" title="Switch light / dark theme">Light</button>
+    <button class="tool" id="projector" type="button" aria-pressed="false" title="Larger type for a projector (P)">Projector
     </button>
     <div class="shield" id="shield" role="status" aria-live="polite">
-      <span class="tag tag-pending"><i class="sh" aria-hidden="true"></i>Offline shield</span>
+      <span class="dot" aria-hidden="true"></span><span class="shield-label">Offline</span>
       <span class="shield-text">checking…</span>
     </div>
   </div>
@@ -34,30 +33,25 @@
 
 <!-- ============================================================ ASK -->
 <main class="view view-ask" id="view-ask" data-view="ask">
-  <aside class="cab" aria-label="Datasheet cabinet">
+  <aside class="cab" aria-label="Datasheets">
     <div class="cab-head">
-      <h2 class="cap">Cabinet</h2>
+      <h2 class="cap">Datasheets</h2>
       <span class="cap cab-count" id="cab-count"></span>
     </div>
-    <p class="cab-sub" id="cab-sub">Loading datasheets…</p>
+    <p class="cab-sub" id="cab-sub">Loading…</p>
     <ol class="drawers" id="drawers" aria-live="polite"></ol>
     <button class="add" type="button" id="cab-add">
       <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add datasheet</span>
-      <small>PDF</small>
+      
     </button>
-    <dl class="legend" aria-label="What the drawers mean">
-      <div><dt><i class="lg lg-pull" aria-hidden="true"></i></dt><dd>Pulled out by search rank</dd></div>
-      <div><dt><i class="lg lg-open" aria-hidden="true"></i></dt><dd>Open = cited in the answer</dd></div>
-      <div><dt><i class="lg lg-dim" aria-hidden="true"></i></dt><dd>Dimmed = not cited</dd></div>
-    </dl>
   </aside>
 
   <section class="mid" aria-label="Question and answer">
     <form class="ask" id="ask-form" autocomplete="off">
       <label class="sr" for="q">Ask a question about the loaded datasheets</label>
       <input id="q" name="q" type="text" maxlength="400" spellcheck="false"
-             placeholder="Ask about a pin, register, voltage or timing…  e.g. max current on PA5 of the NX32F401">
-      <button class="btn-ask" type="submit" id="ask-btn"><span>Ask</span><kbd>Enter</kbd></button>
+             placeholder="Ask about a pin, register, voltage or timing">
+      <button class="btn-ask" type="submit" id="ask-btn"><span>Ask</span></button>
     </form>
     <div class="ask-meta">
       <div class="earlier" id="earlier" aria-label="Earlier questions"></div>
@@ -87,8 +81,8 @@
     <div class="page-scroll" id="v-scroll" tabindex="0" aria-label="Datasheet page">
       <div class="page-frame" id="v-frame">
         <div class="page-empty" id="v-empty">
-          <p class="page-empty-h">The cited page opens here</p>
-          <p>Ask a question. The exact row or sentence behind the answer is highlighted on the original PDF page.</p>
+          <p class="page-empty-h">No page open</p>
+          <p>The cited page appears here.</p>
         </div>
       </div>
     </div>
@@ -100,12 +94,12 @@
   <div class="lib-wrap">
     <div class="lib-head">
       <h1>Library</h1>
-      <p>Every datasheet is parsed on this machine. Tables are kept whole, merged across pages, and every chunk repeats its table header.</p>
+      <p>Datasheets are parsed on this laptop.</p>
     </div>
     <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-hint">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="22" height="30" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M29 5v8h-8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 28V17m-4.5 4.5L18 17l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="drop-h">Drop datasheet PDFs here</p>
-      <p id="drop-hint">or <span class="link">choose files</span> · digital PDFs, any size · nothing leaves this laptop</p>
+      <p class="drop-h">Drop PDF datasheets here</p>
+      <p id="drop-hint">or <span class="link">choose files</span></p>
       <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
     </div>
     <div id="jobs" class="jobs" aria-live="polite"></div>
@@ -124,7 +118,7 @@
     <ul id="t-items" class="t-items"></ul>
   </aside>
   <section class="tdetail" id="t-detail" aria-live="polite">
-    <div class="t-empty"><p class="page-empty-h">Pick a table</p><p>See the original page next to the extracted grid, and export registers as JSON or a C header.</p></div>
+    <div class="t-empty"><p class="page-empty-h">No table selected</p></div>
   </section>
 </main>
 
@@ -134,11 +128,10 @@
 </main>
 
 <footer class="strip" id="strip" aria-label="System status">
-  <span>Local LLM <b id="s-llm">–</b></span>
+  <span>Model <b id="s-llm">–</b></span>
   <span>Embeddings <b id="s-emb">–</b></span>
   <span>Index <b id="s-idx">–</b></span>
-  <span class="strip-keys"><kbd>/</kbd> ask <kbd>[</kbd><kbd>]</kbd> citations <kbd>P</kbd> projector</span>
-  <span class="strip-net">Offline shield <b id="s-net">–</b></span>
+  <span class="strip-net">Network <b id="s-net">–</b></span>
 </footer>
 
 <script src="app.js"></script>

@@ -117,7 +117,7 @@
 
   <!-- refusal -->
   <rect x="470" y="428" width="680" height="52" rx="8" class="refuse"/>
-  <text x="810" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#9B2C2C">"Not found in the provided datasheets"</text>
+  <text x="810" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#9B2C2C">"NOT FOUND IN PROVIDED DATASHEET"</text>
   <text x="810" y="469" text-anchor="middle" class="sm">shown with the gate / verifier reason · or the matching table row verbatim, with citation (cannot hallucinate)</text>
 
   <path d="M524,384 L524,424" class="flowRed"/>

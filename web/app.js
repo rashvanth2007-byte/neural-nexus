@@ -77,15 +77,16 @@ function renderStatus() {
   const shield = $("#shield");
   shield.replaceChildren();
   if (!st) {
-    shield.append(h("span", { class: "tag tag-warn" }, "Server offline"), h("span", { class: "shield-text" }, "start setup\\start_app.ps1"));
+    shield.append(h("span", { class: "dot dot-bad", "aria-hidden": "true" }), h("span", { class: "shield-label" }, "Server not running"));
     $("#s-llm").textContent = "–"; $("#s-emb").textContent = "–"; $("#s-idx").textContent = "–"; $("#s-net").textContent = "–";
     return;
   }
   const sh = st.shield || {};
   const ext = sh.external_calls || 0;
   shield.append(
-    h("span", { class: sh.installed ? "tag tag-ok" : "tag tag-warn" }, h("i", { class: "sh", "aria-hidden": "true" }), sh.installed ? "Offline shield" : "Shield off"),
-    h("span", { class: "shield-text" }, h("b", {}, plural(ext, "external call")), sh.blocked_attempts ? ` · ${plural(sh.blocked_attempts, "attempt")} blocked` : " · loopback only"),
+    h("span", { class: `dot ${sh.installed && !ext ? "dot-ok" : "dot-bad"}`, "aria-hidden": "true" }),
+    h("span", { class: "shield-label" }, sh.installed ? "Offline" : "Network guard off"),
+    h("span", { class: "shield-text" }, plural(ext, "external call"), sh.blocked_attempts ? ` · ${plural(sh.blocked_attempts, "blocked")}` : ""),
   );
   const llm = st.models?.llm, emb = st.models?.embed;
   const sLlm = $("#s-llm");
@@ -96,8 +97,8 @@ function renderStatus() {
   const L = st.library || {};
   $("#s-idx").textContent = `${plural(L.docs || 0, "datasheet")} · ${plural(L.pages || 0, "page")} · ${plural(L.tables || 0, "table")}`;
   $("#s-net").textContent = `${plural(ext, "external call")} this session`;
-  $("#cab-sub").textContent = L.docs ? `${plural(L.pages, "page")} · ${plural(L.tables, "table")}, parsed on this machine` : "No datasheets loaded yet";
-  $("#cab-count").textContent = L.docs ? plural(L.docs, "drawer") : "";
+  $("#cab-sub").textContent = L.docs ? `${plural(L.pages, "page")} · ${plural(L.tables, "table")}` : "None loaded";
+  $("#cab-count").textContent = L.docs ? String(L.docs) : "";
   if (!S.result && !S.busy && S.view === "ask" && !$("#answer").firstChild) renderWelcome();
 }
 
@@ -125,7 +126,7 @@ function renderCabinet() {
   const ol = $("#drawers");
   ol.replaceChildren();
   if (!S.docs.length) {
-    ol.append(h("li", { class: "slot slot-empty" }, "The cabinet is empty. Add a datasheet PDF and it is parsed here, offline."));
+    ol.append(h("li", { class: "slot slot-empty" }, "No datasheets loaded."));
     return;
   }
   for (const d of S.docs) {
@@ -133,8 +134,7 @@ function renderCabinet() {
     const dr = h("div", { class: "drawer", id: `drawer-${d.doc_id}`, "data-doc": d.doc_id },
       h("button", { class: "front", type: "button", title: `Open ${d.title} page 1`, onclick: () => openPage(d.doc_id, 1, null, "") },
         slipFor(d),
-        h("span", { class: "rank", "aria-hidden": "true" }, "RANK", h("big", {}, "–")),
-        h("i", { class: "pull", "aria-hidden": "true" })),
+        h("span", { class: "rank", "aria-hidden": "true" }, h("big", {}, "–"))),
       h("div", { class: "tray-wrap" }, h("div", {}, tray)));
     ol.append(h("li", { class: "slot" }, dr));
   }
@@ -211,7 +211,7 @@ function applyDrawers(r, instant) {
           h("span", { class: "b" }, h("strong", {}, label), h("small", {}, `${small} · [${i + 1}]`))));
       });
       const nPages = new Set(cites.filter((c) => c.doc_id === id).map((c) => c.page)).size;
-      $(".tray .cap", dr).textContent = `Opened at ${plural(nPages, "cited page")}`;
+      $(".tray .cap", dr).textContent = `Cited · ${plural(nPages, "page")}`;
       dr.classList.add("open");
     } else if (!keep.has(id)) {
       dr.classList.add("dim");
@@ -239,7 +239,7 @@ function stampRow(run) {
 function renderWorking(run) {
   const area = $("#answer");
   area.replaceChildren(h("article", { class: "slip-card", "aria-busy": "true" },
-    h("div", { class: "slip-h" }, h("span", { class: "cap" }, "Working on it"), h("span", { class: "tag tag-pending" }, "Checking")),
+    h("div", { class: "slip-h" }, h("span", { class: "cap" }, "Working"), h("span", { class: "tag tag-pending" }, "Checking")),
     stampRow(run),
     h("p", { class: "sent", style: { marginTop: "1rem", color: "var(--ink2)" } }, run.q)));
 }
@@ -433,9 +433,9 @@ function checksFor(r) {
   const vals = [...new Set(ch.filter((c) => (c.kind === "value" || c.kind === "hex") && c.ok).map((c) => minus(c.value)))];
   const names = ch.filter((c) => c.kind === "name" && c.ok).map((c) => c.value);
   const pol = ch.find((c) => c.kind === "polarity");
-  const grid = h("div", { class: "checks", "aria-label": "Checks the answer passed" });
+  const grid = h("div", { class: "checks", "aria-label": "Checks" });
   grid.append(chk("Retrieval gate", (r.retrieval?.scope || "passed").replace(/^scoped to /, "Scoped to ")));
-  grid.append(chk("Quote", located ? "Source row located by the verifier" : `${plural(last.quotes_ok || (r.citations || []).length, "quote")} found verbatim`));
+  grid.append(chk("Quote", located ? "Source row matched" : `${plural(last.quotes_ok || (r.citations || []).length, "quote")} found verbatim`));
   grid.append(chk("Values in source", vals.length ? vals.join(" · ") : "no numeric values", vals.length ? "ok" : "neutral"));
   if (names.length) grid.append(chk("Names in source", names.slice(0, 6).join(" · ")));
   if (pol) grid.append(chk("Yes / no", `“${pol.value}” matches the row`));
@@ -446,14 +446,14 @@ function checksFor(r) {
 
 function citeList(r) {
   const wrap = h("div", { class: "cites" });
-  wrap.append(h("div", { class: "cites-h" }, h("span", { class: "cap" }, "Citations"), h("span", {}, "Attached by code, not by the model")));
+  wrap.append(h("div", { class: "cites-h" }, h("span", { class: "cap" }, "Sources")));
   (r.citations || []).forEach((c, i) => {
     const where = [c.section, c.table].filter(Boolean).join(" · ");
     const quote = c.row && c.row.cells ? c.row.cells.map((x) => x || "-").join(" | ") : c.quote;
     wrap.append(h("button", { class: "cite", type: "button", "aria-pressed": String(i === S.cite), "data-cite": i, onclick: () => selectCite(i) },
       h("span", { class: "n" }, String(i + 1)),
       h("span", {},
-        h("span", { class: "cite-meta" }, h("span", { class: "cite-label" }, "[", h("b", {}, c.doc), ` | Page ${c.page} | ${c.table || c.section || "Text"}]`), h("span", { class: "shown" }, "Shown", svgIcon(ICON_ARROW))),
+        h("span", { class: "cite-meta" }, h("span", { class: "cite-label" }, "[", h("b", {}, c.doc), ` | Page ${c.page} | ${c.table || c.section || "Text"}]`)),
         h("q", {}, minus(quote)))));
   });
   return wrap;
@@ -490,12 +490,12 @@ function renderCode(r, run) {
   [["c", "C #define"], ["verilog", "Verilog localparam"]].forEach(([k, label]) =>
     tabs.append(h("button", { type: "button", role: "tab", "data-k": k, "aria-selected": "false", onclick: () => show(k) }, label)));
   const card = h("article", { class: "slip-card" },
-    h("div", { class: "slip-h" }, h("span", { class: "cap" }, headerLabel(r)), h("span", { class: "tag tag-ok tag-lg" }, tick(), "Generated from table")),
+    h("div", { class: "slip-h" }, h("span", { class: "cap" }, headerLabel(r)), h("span", { class: "tag tag-ok tag-lg" }, tick(), "From table")),
     run ? stampRow(run) : null,
     h("p", { class: "sent", style: { marginTop: "1rem" } }, r.answer),
     h("div", { class: "t-tools" }, tabs, acts), pre,
     h("div", { class: "checks", style: { marginTop: "0.6rem" } },
-      chk("Values", "copied from the extracted table, not written by the model", "ok"),
+      chk("Values", "copied from the extracted table", "ok"),
       chk("Network", plural(r.shield?.external_calls || 0, "external call"))),
     citeList(r));
   show(lang);
@@ -517,7 +517,7 @@ function renderRefused(r, run) {
   const stageName = STAGE_NAMES[r.stage] || "Check";
   const last = (r.attempts || []).filter((a) => a.answer).pop();
   const draft = r.stage === "verifier" && last ? h("div", { class: "draft" },
-    h("p", {}, h("span", { class: "cap" }, "Withheld draft  "), h("span", { class: "struck" }, last.answer)),
+    h("p", {}, h("span", { class: "cap" }, "Withheld draft "), h("span", { class: "struck" }, last.answer)),
     h("ul", {}, (last.issues || []).slice(0, 4).map((i) => h("li", {}, i)))) : null;
   const card = h("article", { class: "slip-card" },
     h("div", { class: "slip-h" }, h("span", { class: "cap" }, `Answer · ${scopedLabel(r) || (r.stage === "clarify" ? "no part named" : "no part matched")}`), h("span", { class: "tag tag-refused tag-lg" }, "Refused")),
@@ -525,9 +525,9 @@ function renderRefused(r, run) {
     h("p", { class: "ref-big" }, r.answer || "NOT FOUND IN PROVIDED DATASHEET"),
     h("p", { class: "ref-why" }, h("b", {}, `${stageName}: `), r.reason || "The datasheets do not state this explicitly."),
     draft,
-    nearList(r.closest, "Closest passages, for you to judge"),
+    nearList(r.closest, "Closest passages"),
     h("div", { class: "checks", style: { marginTop: "0.6rem" } },
-      chk("Model output shown", r.stage === "verifier" ? "none: the draft failed verification" : "none", "ok"),
+      chk("Model output", r.stage === "verifier" ? "withheld: failed verification" : "none", "ok"),
       chk("Network", plural(r.shield?.external_calls || 0, "external call"))));
   $("#answer").replaceChildren(card);
 }
@@ -537,17 +537,16 @@ function renderSources(r, run) {
     h("div", { class: "slip-h" }, h("span", { class: "cap" }, "Sources only"), h("span", { class: "tag tag-sources tag-lg" }, "No answer drafted")),
     run ? stampRow(run) : null,
     h("p", { class: "ref-big" }, "The local model is not responding."),
-    h("p", { class: "ref-why" }, "Search still works offline. These are the passages that best match the question. Start Ollama (setup\\start_app.ps1) to get verified answers."),
+    h("p", { class: "ref-why" }, "Search results are shown below. Start Ollama to get verified answers."),
     nearList(r.closest, "Best matching passages"));
   $("#answer").replaceChildren(card);
 }
 
 function renderError(q, msg) {
   $("#answer").replaceChildren(h("div", { class: "err", role: "alert" },
-    h("h2", {}, "The question did not go through"),
+    h("h2", {}, "Request failed"),
     h("p", {}, msg),
-    h("p", {}, "The server runs on this laptop. If it was closed, start it again with setup\\start_app.ps1, then retry."),
-    h("button", { class: "btn", type: "button", onclick: () => ask(q) }, "Try again")));
+        h("button", { class: "btn", type: "button", onclick: () => ask(q) }, "Retry")));
 }
 
 function showResult(r, run, fresh) {
@@ -562,12 +561,12 @@ function showResult(r, run, fresh) {
   applyDrawers(r, !fresh);
   if (r.citations && r.citations.length) selectCite(0);
   else if (r.closest && r.closest.length) openPage(docIdByTitle(r.closest[0].doc), r.closest[0].page, null, "Closest passage");
-  else if (r.stage === "clarify") showViewerEmpty("Nothing cited", "The question names no part. Ask again with the part number.", "none cited");
-  else if (r.status === "refused") showViewerEmpty("Nothing cited", `Refused at ${STAGE_NAMES[r.stage] || "the gate"}: no page in the loaded datasheets states this.`, "none cited");
-  else showViewerEmpty("Nothing cited", "No passage matched the question closely enough to open a page.", "none cited");
+  else if (r.stage === "clarify") showViewerEmpty("Nothing cited", "No part number in the question.", "none cited");
+  else if (r.status === "refused") showViewerEmpty("Nothing cited", "No loaded datasheet states this.", "none cited");
+  else showViewerEmpty("Nothing cited", "No matching passage.", "none cited");
 }
 
-const VIEWER_WELCOME = ["The cited page opens here", "Ask a question. The exact row or sentence behind the answer is highlighted on the original PDF page.", "No page open"];
+const VIEWER_WELCOME = ["No page open", "The cited page appears here.", "No page open"];
 
 /** Empty viewer: welcome copy by default, refusal copy when a result cites nothing. */
 function showViewerEmpty(head = VIEWER_WELCOME[0], text = VIEWER_WELCOME[1], title = VIEWER_WELCOME[2]) {
@@ -590,7 +589,7 @@ function renderHistory() {
   const cur = S.result ? S.result.question : S.pendingQ;
   const items = S.history.filter((it) => it.q !== cur).slice(0, 4);
   if (!items.length) return;
-  box.append(h("span", { class: "cap" }, "Earlier"));
+  box.append(h("span", { class: "cap" }, "Recent"));
   for (const it of items) {
     const ok = it.r.status === "verified" || it.r.status === "code";
     box.append(h("button", { class: "chip", type: "button", title: it.q, onclick: () => { $("#q").value = it.q; showResult(it.r, it.run, false); } },
@@ -615,20 +614,14 @@ function renderWelcome() {
   if (!S.viewer.doc) showViewerEmpty();
   if (!S.docs.length) {
     $("#answer").replaceChildren(h("section", { class: "welcome" },
-      h("h1", {}, "Start by filling the cabinet"),
-      h("p", {}, "Add the datasheets for your parts. Each PDF is parsed on this laptop: tables stay whole, even across pages, and every answer is checked against the exact row it came from."),
+      h("h1", {}, "No datasheets loaded"),
       h("a", { class: "btn", href: "#library" }, "Add datasheets")));
     return;
   }
   const ex = (st && st.examples) || [];
   $("#answer").replaceChildren(h("section", { class: "welcome" },
-    h("h1", {}, "Ask about a pin, a register or a limit"),
-    h("p", {}, "Answers come only from the loaded datasheets. Every number is checked against the quoted row. If the datasheets do not say it, you get a refusal, not a guess."),
-    h("div", { class: "examples" }, ex.map((q) => h("button", { class: "ex", type: "button", onclick: () => ask(q) }, h("span", {}, q), svgIcon(ICON_ARROW)))),
-    h("div", { class: "how" },
-      h("div", {}, h("b", {}, "Search"), "Keyword and meaning search over your datasheets. Questions about parts, pins or interfaces that are not there stop here."),
-      h("div", {}, h("b", {}, "Answer"), "A local model reads only the retrieved rows and quotes the one it used."),
-      h("div", {}, h("b", {}, "Verify"), "Code checks each value, unit and name against that row, then attaches the page."))));
+    ex.length ? h("p", { class: "cap" }, "Examples") : null,
+    h("div", { class: "examples" }, ex.map((q) => h("button", { class: "ex", type: "button", onclick: () => ask(q) }, h("span", {}, q), svgIcon(ICON_ARROW))))));
 }
 
 /* ------------------------------------------------------------------ page viewer */
@@ -766,7 +759,7 @@ function renderLibrary() {
   const ul = $("#lib-grid");
   ul.replaceChildren();
   if (!S.docs.length) {
-    ul.append(h("li", { class: "lib-empty" }, "No datasheets yet. Drop PDFs above: digital datasheets from the vendor work best."));
+    ul.append(h("li", { class: "lib-empty" }, "No datasheets loaded."));
     return;
   }
   for (const d of S.docs) {
@@ -852,7 +845,7 @@ async function upload(files) {
       await loadDocs();
       return;
     }
-    card.replaceChildren(head(j.status === "running" ? "Parsing on this laptop" : "Waiting", h("span", { class: "tag tag-pending" }, j.status === "running" ? "Parsing" : "Queued")), h("div", { class: "bar" }, h("i")), log);
+    card.replaceChildren(head(j.status === "running" ? "Parsing" : "Waiting", h("span", { class: "tag tag-pending" }, j.status === "running" ? "Parsing" : "Queued")), h("div", { class: "bar" }, h("i")), log);
     await sleep(1200);
   }
 }
@@ -985,7 +978,7 @@ function dlBtn(get, name, type) {
 /* ------------------------------------------------------------------ evidence */
 async function loadEvidence() {
   const box = $("#ev");
-  box.replaceChildren(h("h1", {}, "Evidence"), h("p", { class: "ev-lead" }, "Loading the measurements from this laptop…"));
+  box.replaceChildren(h("h1", {}, "Evidence"), h("p", { class: "ev-lead" }, "Loading…"));
   let ev;
   try { ev = await api("/api/evidence"); } catch (e) { box.append(h("div", { class: "err" }, h("h2", {}, "Could not load evidence"), h("p", {}, e.message))); return; }
   const fmtPct = (v) => (v == null ? "–" : `${Math.round(v * 100)}%`);
@@ -1056,7 +1049,7 @@ async function loadEvidence() {
     h("p", {}, "Open any table to see the original page beside the extracted grid, the JSON, and the generated C header."),
     h("a", { class: "btn", href: "#tables" }, "Open the table explorer")));
 
-  box.replaceChildren(h("h1", {}, "Evidence"), h("p", { class: "ev-lead" }, "Measured on this laptop, offline. These are the numbers the jury asked for: architecture, model size and speed, extraction quality and refusals."), cards);
+  box.replaceChildren(h("h1", {}, "Evidence"), h("p", { class: "ev-lead" }, "Measured on this laptop, offline."), cards);
 }
 
 /* ------------------------------------------------------------------ wiring */
@@ -1091,6 +1084,10 @@ function init() {
   $("#v-out").addEventListener("click", () => zoom(-1));
   $("#v-zoom").addEventListener("click", () => zoom(null)); // Fit is always one click away
   $("#projector").addEventListener("click", () => toggleProjector());
+  $("#theme").addEventListener("click", () => toggleTheme());
+  let light = false;
+  try { light = localStorage.getItem("nn-theme") === "light"; } catch { /* ignore */ }
+  toggleTheme(light);
   $("#t-doc").addEventListener("change", () => { S.tableDoc = Number($("#t-doc").value) || null; S.tableCur = null; loadTables(); });
   let proj = false;
   try { proj = localStorage.getItem("nn-projector") === "1"; } catch { /* ignore */ }
@@ -1103,3 +1100,12 @@ function init() {
   setInterval(loadStatus, 15000);
 }
 init();
+
+function toggleTheme(force) {
+  const on = force ?? !document.documentElement.classList.contains("light");
+  document.documentElement.classList.toggle("light", on);
+  const b = $("#theme");
+  b.textContent = on ? "Dark" : "Light";
+  b.setAttribute("aria-pressed", String(on));
+  try { localStorage.setItem("nn-theme", on ? "light" : "dark"); } catch { /* private mode */ }
+}
