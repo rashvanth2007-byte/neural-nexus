@@ -1,0 +1,97 @@
+{
+  "when": "2026-12-08T20:43:50",
+  "machine": {
+    "os": "Windows 11 (10.0.26300)",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cpus": 16,
+    "ram_gb": 15.7,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_vram_gb": 6.0,
+    "ollama_version": "0.40.21",
+    "python": "3.11.9"
+  },
+  "settings": {
+    "num_predict": 150,
+    "runs": 2,
+    "temperature": 0,
+    "num_ctx": 6144,
+    "cpu_mode": "options.num_gpu=0"
+  },
+  "models": [
+    {
+      "model": "phi4-mini:latest",
+      "family": "phi3",
+      "parameters": "3.8B",
+      "quantization": "Q4_K_M",
+      "format": "gguf",
+      "file_size_gb": 2.49,
+      "ram_gb": 3.47,
+      "vram_gb": 3.37,
+      "tok_s_gpu": 20.2,
+      "tok_s_cpu": 15.7,
+      "gpu_temp_c": 49.0,
+      "tok_s_gpu_runs": [
+        19.7,
+        20.6
+      ],
+      "tok_s_cpu_runs": [
+        15.8,
+        15.7
+      ],
+      "gpu_run_total_mem_gb": 3.37,
+      "gpu_power_w": 18.93,
+      "gpu_mem_used_mb": 3764.0,
+      "contended": false
+    },
+    {
+      "model": "qwen3:4b",
+      "family": "qwen3",
+      "parameters": "4.0B",
+      "quantization": "Q4_K_M",
+      "format": "gguf",
+      "file_size_gb": 2.5,
+      "ram_gb": 3.58,
+      "vram_gb": 3.57,
+      "tok_s_gpu": 40.5,
+      "tok_s_cpu": 16.2,
+      "gpu_temp_c": 55.0,
+      "tok_s_gpu_runs": [
+        39.8,
+        41.2
+      ],
+      "tok_s_cpu_runs": [
+        16.2,
+        16.3
+      ],
+      "gpu_run_total_mem_gb": 3.57,
+      "gpu_power_w": 45.87,
+      "gpu_mem_used_mb": 3950.0,
+      "contended": false
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "family": "qwen2",
+      "parameters": "1.5B",
+      "quantization": "Q4_K_M",
+      "format": "gguf",
+      "file_size_gb": 0.99,
+      "ram_gb": 1.31,
+      "vram_gb": 1.3,
+      "tok_s_gpu": 45.6,
+      "tok_s_cpu": 38.4,
+      "gpu_temp_c": 50.0,
+      "tok_s_gpu_runs": [
+        3.0,
+        88.2
+      ],
+      "tok_s_cpu_runs": [
+        38.3,
+        38.5
+      ],
+      "gpu_run_total_mem_gb": 1.3,
+      "gpu_power_w": 41.84,
+      "gpu_mem_used_mb": 1788.0,
+      "contended": false
+    }
+  ]
+}

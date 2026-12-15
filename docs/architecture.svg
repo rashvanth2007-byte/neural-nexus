@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Neural Nexus - offline datasheet RAG architecture (VTX-T3-04)</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C53030"/>
+    </marker>
+    <style>
+      .h1 { font-size: 24px; font-weight: 700; fill: #1A202C; }
+      .sub { font-size: 13.5px; fill: #4A5568; }
+      .layer { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; fill: #4A5568; }
+      .lane { font-size: 14px; font-weight: 700; fill: #2D3748; }
+      .bt { font-size: 14px; font-weight: 700; fill: #1A202C; }
+      .tx { font-size: 12.5px; fill: #2D3748; }
+      .sm { font-size: 11.5px; fill: #4A5568; }
+      .mono { font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 11.5px; fill: #2D3748; }
+      .red { font-size: 12px; font-weight: 600; fill: #C53030; }
+      .tab { font-size: 13px; font-weight: 600; fill: #1F3B66; }
+      .box { fill: #FFFFFF; stroke: #A0AEC0; stroke-width: 1.2; }
+      .boxBlue { fill: #F4F8FE; stroke: #1F5FBF; stroke-width: 1.4; }
+      .refuse { fill: #FFF5F5; stroke: #C53030; stroke-width: 1.6; }
+      .flow { stroke: #4A5568; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+      .flow2 { stroke: #4A5568; stroke-width: 1.6; fill: none; marker-start: url(#arr); marker-end: url(#arr); }
+      .flowBlue { stroke: #1F5FBF; stroke-width: 2; fill: none; marker-end: url(#arrBlue); }
+      .flowRed { stroke: #C53030; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrRed); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
+
+  <!-- ===== Title ===== -->
+  <text x="40" y="42" class="h1">Neural Nexus · Offline Datasheet &amp; Pinout RAG Assistant</text>
+  <text x="40" y="66" class="sub">VTX-T3-04 · table-preserving chunking + hybrid retrieval · every answer verified against the source and cited by code (page, section, quote, bbox)</text>
+
+  <!-- ===== Offline boundary ===== -->
+  <rect x="20" y="88" width="1360" height="768" rx="14" fill="none" stroke="#2F855A" stroke-width="2" stroke-dasharray="10 6"/>
+  <rect x="1040" y="77" width="326" height="22" rx="11" fill="#F0FFF4" stroke="#2F855A" stroke-width="1.2"/>
+  <text x="1203" y="92.5" text-anchor="middle" font-size="12" font-weight="700" fill="#276749">NO NETWORK · Wi-Fi off · netguard</text>
+
+  <!-- ================= 1. PRESENTATION ================= -->
+  <rect x="40" y="108" width="1320" height="88" rx="10" fill="#F7FAFC" stroke="#CBD5E0"/>
+  <text x="58" y="129" class="layer">PRESENTATION · Web UI (FastAPI + HTML/CSS/JS) on 127.0.0.1:8765</text>
+  <rect x="58"   y="140" width="232" height="40" rx="8" class="boxBlue"/>
+  <text x="174"  y="165" text-anchor="middle" class="tab">Library / Upload</text>
+  <rect x="306"  y="140" width="232" height="40" rx="8" class="boxBlue"/>
+  <text x="422"  y="165" text-anchor="middle" class="tab">Ask + Citations</text>
+  <rect x="554"  y="140" width="232" height="40" rx="8" class="boxBlue"/>
+  <text x="670"  y="165" text-anchor="middle" class="tab">Source Viewer (bbox highlight)</text>
+  <rect x="802"  y="140" width="232" height="40" rx="8" class="boxBlue"/>
+  <text x="918"  y="165" text-anchor="middle" class="tab">Table Explorer → JSON / C</text>
+  <rect x="1050" y="140" width="292" height="40" rx="8" class="boxBlue"/>
+  <text x="1196" y="165" text-anchor="middle" class="tab">Evidence (diagram · bench · eval)</text>
+
+  <!-- ================= 2. CORE ================= -->
+  <rect x="40" y="214" width="1320" height="426" rx="10" fill="#FBFCFE" stroke="#CBD5E0"/>
+  <text x="96" y="236" class="layer">CORE · Python 3.11</text>
+
+  <!-- Query flow -->
+  <text x="96" y="259" class="lane">Query flow</text>
+
+  <rect x="96" y="268" width="290" height="116" rx="8" class="boxBlue"/>
+  <text x="110" y="289" class="bt">1 · Retrieve</text>
+  <text x="110" y="309" class="tx">entities: PA5, 0x4002_0000, MODER…</text>
+  <text x="110" y="326" class="tx">doc scoping by part number</text>
+  <text x="110" y="343" class="tx">BM25 top-30 ∥ NumPy cosine top-30</text>
+  <text x="110" y="360" class="tx">→ RRF (k=60) → entity boost</text>
+  <text x="110" y="376" class="sm">→ top 5 chunks</text>
+
+  <rect x="414" y="268" width="220" height="116" rx="8" class="boxBlue"/>
+  <text x="428" y="289" class="bt">2 · Gates (no LLM)</text>
+  <text x="428" y="309" class="tx">scope gate</text>
+  <text x="428" y="326" class="tx">entity gate</text>
+  <text x="428" y="343" class="tx">evidence gate</text>
+  <text x="428" y="360" class="tx">confidence gate (τ tuned)</text>
+
+  <rect x="662" y="268" width="250" height="116" rx="8" class="boxBlue"/>
+  <text x="676" y="289" class="bt">3 · Generate</text>
+  <text x="676" y="309" class="tx">phi4-mini · temp 0 · [C1..C5]</text>
+  <text x="676" y="326" class="tx">strict JSON output:</text>
+  <text x="676" y="345" class="mono">{"evidence":[{chunk,quote}],</text>
+  <text x="676" y="361" class="mono"> "found":…, "answer":…}</text>
+
+  <rect x="940" y="268" width="250" height="116" rx="8" class="boxBlue"/>
+  <text x="954" y="289" class="bt">4 · Verify (code)</text>
+  <text x="954" y="309" class="tx">quotes verbatim in their chunk</text>
+  <text x="954" y="326" class="tx">every number / hex / pin in the</text>
+  <text x="954" y="343" class="tx">answer appears in cited text</text>
+  <text x="954" y="360" class="tx">subject binding (right part/pin)</text>
+
+  <rect x="1218" y="268" width="124" height="116" rx="8" class="boxBlue"/>
+  <text x="1232" y="289" class="bt">5 · Cite</text>
+  <text x="1232" y="309" class="tx">from code:</text>
+  <text x="1232" y="326" class="tx">page</text>
+  <text x="1232" y="343" class="tx">section, quote</text>
+  <text x="1232" y="360" class="tx">bbox highlight</text>
+
+  <!-- main answer path -->
+  <path d="M386,326 L410,326" class="flowBlue"/>
+  <path d="M634,326 L658,326" class="flowBlue"/>
+  <path d="M912,326 L936,326" class="flowBlue"/>
+  <path d="M1190,326 L1214,326" class="flowBlue"/>
+
+  <!-- question in / answer out -->
+  <path d="M340,180 L340,264" class="flowBlue"/>
+  <text x="348" y="206" class="sm">question</text>
+  <path d="M1280,268 L1280,206 L500,206 L500,184" class="flowBlue"/>
+  <text x="1110" y="202" class="sm">verified answer + citations</text>
+
+  <!-- retry loop (above) -->
+  <path d="M1000,268 C1000,250 850,250 850,264" class="flowRed"/>
+  <text x="925" y="244" text-anchor="middle" class="red">fail → retry once</text>
+
+  <!-- refusal -->
+  <rect x="470" y="428" width="680" height="52" rx="8" class="refuse"/>
+  <text x="810" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#9B2C2C">"Not found in the provided datasheets"</text>
+  <text x="810" y="469" text-anchor="middle" class="sm">shown with the gate / verifier reason · or the matching table row verbatim, with citation (cannot hallucinate)</text>
+
+  <path d="M524,384 L524,424" class="flowRed"/>
+  <text x="532" y="410" class="red">gate fails</text>
+  <path d="M787,384 L787,424" class="flowRed"/>
+  <text x="795" y="410" class="red">found: false</text>
+  <path d="M1065,384 L1065,424" class="flowRed"/>
+  <text x="1073" y="410" class="red">fails again → refuse</text>
+
+  <!-- Ingest -->
+  <text x="96" y="512" class="lane">Ingest (once per PDF, done before the demo)</text>
+
+  <rect x="96" y="522" width="250" height="100" rx="8" class="box"/>
+  <text x="110" y="543" class="bt">Parse</text>
+  <text x="110" y="563" class="tx">Docling: layout + TableFormer</text>
+  <text x="110" y="580" class="tx">(ACCURATE, OCR off)</text>
+  <text x="110" y="597" class="tx">page + bbox provenance</text>
+  <text x="110" y="613" class="sm">fallback: PyMuPDF find_tables</text>
+
+  <rect x="378" y="522" width="410" height="100" rx="8" class="box"/>
+  <text x="392" y="543" class="bt">Table-preserving chunker</text>
+  <text x="392" y="563" class="tx">• rows never split · header row repeated in each chunk</text>
+  <text x="392" y="580" class="tx">• multi-page tables merged into one table</text>
+  <text x="392" y="597" class="tx">• caption + section title prepended</text>
+  <text x="392" y="613" class="sm">prose: by section, ~350 tokens · page + bbox per chunk</text>
+
+  <rect x="820" y="522" width="240" height="100" rx="8" class="box"/>
+  <text x="834" y="543" class="bt">Index</text>
+  <text x="834" y="563" class="tx">BM25, hex/pin-aware tokenizer</text>
+  <text x="834" y="580" class="tx">nomic-embed-text vectors</text>
+  <text x="834" y="597" class="tx">table → JSON rows</text>
+  <text x="834" y="613" class="sm">(Table Explorer, C #define export)</text>
+
+  <rect x="1092" y="522" width="250" height="100" rx="8" fill="#F0FFF4" stroke="#2F855A" stroke-width="1.4"/>
+  <text x="1106" y="543" class="bt" fill="#22543D">netguard (always on)</text>
+  <text x="1106" y="563" class="tx">patches socket connect /</text>
+  <text x="1106" y="580" class="tx">getaddrinfo: non-loopback →</text>
+  <text x="1106" y="597" class="tx">blocked + counted</text>
+  <text x="1106" y="613" class="sm">badge: "0 external calls · N blocked"</text>
+
+  <path d="M346,572 L374,572" class="flow"/>
+  <path d="M788,572 L816,572" class="flow"/>
+
+  <!-- PDF upload in -->
+  <path d="M68,180 L68,572 L92,572" class="flow"/>
+  <text x="62" y="470" class="sm" transform="rotate(-90 62 470)">PDF upload</text>
+
+  <!-- ================= layer connectors ================= -->
+  <path d="M440,642 L440,684" class="flow2"/>
+  <text x="450" y="668" class="sm">read / write chunks · tables · vectors</text>
+  <path d="M900,642 L900,684" class="flow2"/>
+  <text x="910" y="668" class="sm">HTTP 127.0.0.1 only: /api/embed · /api/chat</text>
+  <path d="M1250,642 L1250,684" class="flow"/>
+  <text x="1260" y="668" class="sm">artifacts_path</text>
+
+  <!-- ================= 3. STORAGE ================= -->
+  <rect x="40" y="686" width="640" height="152" rx="10" fill="#F7FAFC" stroke="#CBD5E0"/>
+  <text x="58" y="707" class="layer">STORAGE · local disk</text>
+  <rect x="58" y="718" width="604" height="104" rx="8" class="box"/>
+  <text x="74" y="741" class="bt">SQLite  chunks.db  (source of truth)</text>
+  <text x="74" y="762" class="mono">docs · chunks(page, section, type, table_id, bbox)</text>
+  <text x="74" y="779" class="mono">tables(header, rows) · vectors(chunk_id, dim, vec BLOB)</text>
+  <text x="74" y="804" class="sm">+ BM25 index · data/pdfs/ originals for the page viewer · survives restarts</text>
+
+  <!-- ================= 4. LOCAL RUNTIME ================= -->
+  <rect x="720" y="686" width="640" height="152" rx="10" fill="#F7FAFC" stroke="#CBD5E0"/>
+  <text x="738" y="707" class="layer">LOCAL RUNTIME · loopback only</text>
+  <rect x="738" y="718" width="330" height="104" rx="8" class="box"/>
+  <text x="754" y="741" class="bt">Ollama  127.0.0.1:11434</text>
+  <text x="754" y="762" class="tx">phi4-mini 3.8B · Q4_K_M GGUF (answers)</text>
+  <text x="754" y="779" class="tx">nomic-embed-text 137M (embeddings)</text>
+  <text x="754" y="804" class="sm">fallback: qwen2.5:1.5b · CPU-only mode</text>
+  <rect x="1084" y="718" width="258" height="104" rx="8" class="box"/>
+  <text x="1100" y="741" class="bt">Docling models on disk</text>
+  <text x="1100" y="762" class="tx">models/docling: layout</text>
+  <text x="1100" y="779" class="tx">+ TableFormer, HF_HUB_OFFLINE=1</text>
+  <text x="1100" y="804" class="sm">RTX 3050 6 GB @ 35 W · 16 GB RAM</text>
+
+  <!-- ================= Legend ================= -->
+  <g transform="translate(40,880)">
+    <line x1="0" y1="0" x2="34" y2="0" class="flowBlue"/>
+    <text x="44" y="4" class="sm">answer path</text>
+    <line x1="140" y1="0" x2="174" y2="0" class="flow"/>
+    <text x="184" y="4" class="sm">data / model access</text>
+    <line x1="320" y1="0" x2="354" y2="0" class="flowRed"/>
+    <text x="364" y="4" class="sm">refusal / retry path (an unverified answer is never shown)</text>
+    <rect x="740" y="-8" width="34" height="16" rx="4" fill="none" stroke="#2F855A" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="784" y="4" class="sm">offline boundary: nothing leaves the laptop</text>
+  </g>
+</svg>

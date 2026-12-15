@@ -1,0 +1,445 @@
+[
+  {
+    "id": "Q01",
+    "question": "What are the alternate functions of pin PA5 on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "pinout",
+    "answerable": true,
+    "expected": [
+      "SPI1_SCK",
+      "TIM2_CH1_ETR",
+      "ADC1_IN5"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "Which LQFP48 pin number is PA5 on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "pinout",
+    "answerable": true,
+    "expected": [
+      "15"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "Is PA5 on the NX32F401 a 5 V tolerant pin? What is its I/O structure?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "pinout",
+    "answerable": true,
+    "expected": [
+      "TTa"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "What are the alternate functions of PA15 on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "near-miss",
+    "answerable": true,
+    "expected": [
+      "JTDI",
+      "SPI3_NSS"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "What is the I/O structure of pin PB9 on NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "multi-page-table",
+    "answerable": true,
+    "expected": [
+      "FT"
+    ],
+    "expected_pages": [
+      3
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "What alternate functions does PB8 have on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "multi-page-table",
+    "answerable": true,
+    "expected": [
+      "TIM10_CH1",
+      "I2C1_SCL"
+    ],
+    "expected_pages": [
+      3
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "What alternate functions does PB15 have on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "pinout",
+    "answerable": true,
+    "expected": [
+      "SPI2_MOSI"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "What are the alternate functions of PA5 on the NX16L0?",
+    "doc": "NX16L0_datasheet.pdf",
+    "category": "cross-doc",
+    "answerable": true,
+    "expected": [
+      "LPTIM_IN1"
+    ],
+    "expected_pages": [
+      1
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "Is PA5 5V tolerant on the NX16L0?",
+    "doc": "NX16L0_datasheet.pdf",
+    "category": "cross-doc",
+    "answerable": true,
+    "expected": [
+      "FT"
+    ],
+    "expected_pages": [
+      1
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "What does pin 5 SDO do on the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "pinout",
+    "answerable": true,
+    "expected": [
+      "Serial data output"
+    ],
+    "expected_pages": [
+      4
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "What is the maximum output current sunk by any I/O pin on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "25",
+      "mA"
+    ],
+    "expected_pages": [
+      5
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "What is the max current on GPIO pin PA5 of the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "25",
+      "mA"
+    ],
+    "expected_pages": [
+      5
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "What is the maximum output current sunk by any I/O pin on the NX16L0?",
+    "doc": "NX16L0_datasheet.pdf",
+    "category": "cross-doc",
+    "answerable": true,
+    "expected": [
+      "8",
+      "mA"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "What is the absolute maximum supply voltage VDD of the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "4.0",
+      "V"
+    ],
+    "expected_pages": [
+      5
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "What is the weak pull-up resistor value on NX32F401 I/O pins?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "40",
+      "kΩ"
+    ],
+    "expected_pages": [
+      6
+    ]
+  },
+  {
+    "id": "Q16",
+    "question": "What is the operating supply voltage range of the NXS280 VDD?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "1.71",
+      "3.6"
+    ],
+    "expected_pages": [
+      1
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "What is the absolute pressure accuracy of the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "multi-page-table",
+    "answerable": true,
+    "expected": [
+      "1.0",
+      "hPa"
+    ],
+    "expected_pages": [
+      1
+    ]
+  },
+  {
+    "id": "Q18",
+    "question": "What is the maximum SPI clock frequency of the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "multi-page-table",
+    "answerable": true,
+    "expected": [
+      "10",
+      "MHz"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q19",
+    "question": "What is the maximum sleep current of the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "0.3",
+      "µA"
+    ],
+    "expected_pages": [
+      1
+    ]
+  },
+  {
+    "id": "Q20",
+    "question": "What is the absolute maximum voltage on the VDD pin of the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "4.25",
+      "V"
+    ],
+    "expected_pages": [
+      3
+    ]
+  },
+  {
+    "id": "Q21",
+    "question": "What is the maximum ambient temperature of the NX16L0?",
+    "doc": "NX16L0_datasheet.pdf",
+    "category": "electrical",
+    "answerable": true,
+    "expected": [
+      "125"
+    ],
+    "expected_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "What is the base address of GPIOB on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "register",
+    "answerable": true,
+    "expected": [
+      "0x40020400"
+    ],
+    "expected_pages": [
+      4
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "What is the I2C address of the NXS280 when SDO is connected to GND?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "register",
+    "answerable": true,
+    "expected": [
+      "0x76"
+    ],
+    "expected_pages": [
+      3
+    ]
+  },
+  {
+    "id": "Q24",
+    "question": "What is the chip ID value of the NXS280 and which register holds it?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "register",
+    "answerable": true,
+    "expected": [
+      "0x60",
+      "0xD0"
+    ],
+    "expected_pages": [
+      4
+    ]
+  },
+  {
+    "id": "Q25",
+    "question": "Which OC1M bit values select PWM mode 1 and PWM mode 2 in TIM1_CCMR1?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "register",
+    "answerable": true,
+    "expected": [
+      "110",
+      "111"
+    ],
+    "expected_pages": [
+      8
+    ]
+  },
+  {
+    "id": "Q26",
+    "question": "What is the address offset of the TIM1_CCMR1 register?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "register",
+    "answerable": true,
+    "expected": [
+      "0x18"
+    ],
+    "expected_pages": [
+      8
+    ]
+  },
+  {
+    "id": "Q27",
+    "question": "Which bit of TIM1_CR1 enables the counter?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "register",
+    "answerable": true,
+    "expected": [
+      "CEN"
+    ],
+    "expected_pages": [
+      7
+    ]
+  },
+  {
+    "id": "Q28",
+    "question": "What is the maximum current on pin PZ9 of the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q29",
+    "question": "What are the alternate functions of PA51 on the NX32F401?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q30",
+    "question": "What is the Bluetooth transmit power of the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q31",
+    "question": "What is the maximum SPI clock frequency of the NX16L0?",
+    "doc": "NX16L0_datasheet.pdf",
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q32",
+    "question": "What is the pinout of the STM32H743 PA5 pin?",
+    "doc": null,
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q33",
+    "question": "What is the unit price of the NX16L0 in 1000-piece quantities?",
+    "doc": "NX16L0_datasheet.pdf",
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q34",
+    "question": "What is the CAN bus baud rate supported by the NXS280?",
+    "doc": "NXS280_sensor_datasheet.pdf",
+    "category": "unanswerable",
+    "answerable": false,
+    "expected": [],
+    "expected_pages": []
+  },
+  {
+    "id": "Q35",
+    "question": "How many GPIO pins does the NX32F401 have?",
+    "doc": "NX32F401_datasheet.pdf",
+    "category": "count",
+    "answerable": true,
+    "expected": [
+      "36"
+    ],
+    "expected_pages": [
+      1
+    ]
+  }
+]

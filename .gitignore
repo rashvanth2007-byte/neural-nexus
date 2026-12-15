@@ -1,0 +1,13 @@
+# local environment and models (made by Setup.bat)
+.venv/
+models/
+# local library and app state
+data/
+desktop/.window-profile*/
+desktop/last_run.log
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# release build output
+dist/

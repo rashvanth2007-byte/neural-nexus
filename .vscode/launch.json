@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Web server (http://127.0.0.1:8765)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["server:app", "--host", "127.0.0.1", "--port", "8765"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONIOENCODING": "utf-8", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1" },
+      "justMyCode": true
+    },
+    {
+      "name": "Desktop app (Chrome window)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/desktop/NeuralNexus.pyw",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Ingest one PDF (pick file)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "core.ingest",
+      "args": ["${input:pdf}"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests", "-q"],
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [{ "id": "pdf", "type": "promptString", "description": "Full path of the PDF to ingest" }]
+}

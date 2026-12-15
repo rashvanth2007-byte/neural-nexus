@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start app (Ollama + server + Chrome)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/start_app.ps1",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": ".venv/Scripts/python.exe -m pytest tests -q",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install desktop shortcuts",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File desktop/install.ps1",
+      "problemMatcher": []
+    }
+  ]
+}
