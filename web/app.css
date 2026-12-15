@@ -697,3 +697,31 @@ table.kv td { border-top-color: var(--rule); }
 .strip b { color: var(--ink2); font-weight: 600; }
 kbd { background: var(--sunk); color: var(--ink2); }
 .pull { display: none; }
+
+/* ------------------------------------------------------------ search selector drawn as an IC pinout:
+   the chip body (notch at pin 1 end) carries the label, each mode is a numbered pin; the selected pin's lead lights */
+.modes {
+  position: relative; gap: 0; height: 2.15rem; margin-top: 0.55rem; padding: 0 0.35rem 0 1.15rem;
+  background: var(--sunk); border: 1.5px solid var(--cav); border-radius: 3px; counter-reset: pin;
+}
+.modes::before {                                  /* pin-1 notch */
+  content: ""; position: absolute; left: -1.5px; top: 50%; width: 0.5rem; height: 0.95rem; transform: translateY(-50%);
+  background: var(--steel); border: 1.5px solid var(--cav); border-left: 0; border-radius: 0 0.5rem 0.5rem 0;
+}
+.modes .cap { font: 700 0.72rem/1 var(--f-mono); letter-spacing: 0.08em; margin-right: 0.55rem; color: var(--ink3); }
+.modes button {
+  position: relative; counter-increment: pin; height: 100%; padding: 0 0.6rem 0 0.95rem; border-radius: 0;
+  font: 600 0.78rem/1 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2);
+}
+.modes button + button { border-left: 1px dashed var(--rule); }
+.modes button::before {                           /* pin number */
+  content: counter(pin); position: absolute; left: 0.22rem; top: 0.2rem; font: 600 0.56rem/1 var(--f-mono); color: var(--ink3);
+}
+.modes button::after {                            /* the lead */
+  content: ""; position: absolute; left: 50%; top: calc(-0.55rem - 1.5px); width: 0.42rem; height: 0.55rem;
+  transform: translateX(-50%); background: var(--cav); border-radius: 1px 1px 0 0;
+}
+.modes button:hover { background: var(--blue-l); color: var(--ink); }
+.modes button[aria-checked="true"] { background: var(--blue-l); color: var(--blue); }
+.modes button[aria-checked="true"]::after { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+.modes button[aria-checked="true"]::before { color: var(--blue); }
