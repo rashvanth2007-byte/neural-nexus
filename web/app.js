@@ -363,6 +363,20 @@ function headerLabel(r) {
   return ["Answer", ...bits.slice(0, 4)].join(" · ");
 }
 
+/** Regex source for a checked number as the answer may print it: 4096 also matches 4,096 and 4 096. */
+function numPattern(num) {
+  const [int, frac] = num.split(".");
+  const digits = int.replace(/^[+-]/, "");
+  let grouped = digits;
+  if (digits.length > 3) {
+    const parts = [];
+    for (let i = digits.length; i > 0; i -= 3) parts.unshift(digits.slice(Math.max(0, i - 3), i));
+    grouped = parts.join("[,\\u202f ]?");
+  }
+  const sign = int.startsWith("-") ? "[-−–]" : "";
+  return sign + grouped + (frac ? "\\." + frac : "");
+}
+
 function bigValue(r) {
   const ch = r.checked || [];
   const pol = ch.find((c) => c.kind === "polarity" && c.ok);
@@ -370,7 +384,8 @@ function bigValue(r) {
   const withUnit = ch.find((c) => c.kind === "value" && c.ok && /\s\S+$/.test(c.value));
   if (withUnit) {
     const m = withUnit.value.match(/^(\S+)\s+(.+)$/);
-    return h("div", { class: "big" }, minus(m[1]), h("small", {}, m[2]));
+    const shown = (r.answer || "").match(new RegExp(`(?<![\\w.,])${numPattern(m[1].replace(/^\+/, ""))}(?![\\d])`));
+    return h("div", { class: "big" }, minus(shown ? shown[0] : m[1]), h("small", {}, m[2]));
   }
   const hx = ch.find((c) => c.kind === "hex" && c.ok);
   if (hx) return h("div", { class: "big hexv" }, hx.value);
@@ -402,8 +417,8 @@ function sentence(text, checked) {
     if (!c.ok || c.kind === "polarity") continue;
     if (c.kind === "value") {
       const [num, unit] = c.value.split(/\s+/);
-      const n = num.replace(/^[+]/, "").replace(/^-/, "[-−–]").replace(/\./g, "\\.");
-      keys.push(unit ? `${n}\\s?${unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}` : `(?<![\\w.])${n}(?![\\w.])`);
+      const n = numPattern(num.replace(/^[+]/, ""));
+      keys.push(unit ? `${n}\\s?${unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${/^(bit|byte)$/i.test(unit) ? "s?" : ""}` : `(?<![\\w.])${n}(?![\\w.])`);
     } else {
       keys.push(`(?<![\\w])${c.value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`);
     }

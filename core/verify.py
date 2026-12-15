@@ -57,7 +57,8 @@ _UNIT_ANY_RE = re.compile(r"(?<![A-Za-z])" + _UNIT)
 # names, not numbers: PA5, TIM1, LD1117#33 and part numbers that start with a digit (2N7002L, 1N4148)
 _IDENT_STRIP_RE = re.compile(r"\b[A-Za-z_]+\d+[A-Za-z0-9_]*(?:#\w+)?|\b\d+[A-Za-z]+\d+[A-Za-z0-9_]*(?:#\w+)?")
 _HEXTOK_RE = re.compile(r"\b0x[0-9A-Fa-f]+\b")
-_THOUSANDS_RE = re.compile(r"\b\d{1,3}(?: \d{3})+\b")
+# 1 200 000 and 4,096 / 1,200,000 are one number (one separator kind per number; 3,3 V stays two digits)
+_THOUSANDS_RE = re.compile(r"(?<![\d.,])\d{1,3}([ ,])\d{3}(?:\1\d{3})*\b")
 
 _YESNO_Q = re.compile(r"^\s*(is|are|does|do|can|could|has|have|was|were|will|would|should|did)\b", re.I)
 _NEG_RE = re.compile(r"\b(not|isn't|aren't|doesn't|don't|cannot|can't|never|no)\b", re.I)
@@ -160,7 +161,7 @@ def _prep_numbers(text: str) -> str:
     t = normalize(text)
     t = _HEXTOK_RE.sub(" ", t)
     t = _IDENT_STRIP_RE.sub(" ", t)                     # PA5, TIM1, OC1M, I2C are names, not numbers
-    return _THOUSANDS_RE.sub(lambda m: m.group(0).replace(" ", ""), t)
+    return _THOUSANDS_RE.sub(lambda m: m.group(0).replace(m.group(1), ""), t)
 
 
 def _canon_unit(m) -> str | None:
