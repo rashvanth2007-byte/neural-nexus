@@ -705,8 +705,8 @@ kbd { background: var(--sunk); color: var(--ink2); }
   font: 600 0.72rem/1 var(--f-label); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink3);
 }
 .disclose b { font: 600 0.74rem/1 var(--f-mono); letter-spacing: 0.04em; color: var(--ink2); }
-.disclose svg { width: 0.8rem; height: 0.8rem; transition: transform 160ms var(--ease); }
-.disclose[aria-expanded="true"] svg { transform: rotate(90deg); }
+.disclose svg { width: 0.8rem; height: 0.8rem; transform: rotate(90deg); transition: transform 160ms var(--ease); }
+.disclose[aria-expanded="true"] svg { transform: rotate(-90deg); }
 .disclose:hover { background: var(--blue-l); color: var(--ink); }
 
 /* search method menu: plain dropdown, options stacked */
