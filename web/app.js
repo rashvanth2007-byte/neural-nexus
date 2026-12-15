@@ -1078,8 +1078,10 @@ function init() {
   const setModeOpen = (open) => { modeBox.hidden = !open; modeBtn.setAttribute("aria-expanded", String(open)); };
   modeBtn.addEventListener("click", () => setModeOpen(modeBox.hidden));
   modeBox.addEventListener("keydown", (e) => { if (e.key === "Escape") { setModeOpen(false); modeBtn.focus(); } });
+  document.addEventListener("click", (e) => { if (!modeBox.hidden && !e.target.closest(".mode-wrap")) setModeOpen(false); });
   $$(".modes button").forEach((b) => b.addEventListener("click", () => {
     $("#mode-now").textContent = b.textContent;
+    setModeOpen(false);
     S.mode = b.dataset.mode;
     $$(".modes button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
   }));

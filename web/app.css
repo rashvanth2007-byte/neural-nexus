@@ -698,34 +698,6 @@ table.kv td { border-top-color: var(--rule); }
 kbd { background: var(--sunk); color: var(--ink2); }
 .pull { display: none; }
 
-/* ------------------------------------------------------------ search selector drawn as an IC pinout:
-   the chip body (notch at pin 1 end) carries the label, each mode is a numbered pin; the selected pin's lead lights */
-.modes {
-  position: relative; gap: 0; height: 2.15rem; margin-top: 0.55rem; padding: 0 0.35rem 0 1.15rem;
-  background: var(--sunk); border: 1.5px solid var(--cav); border-radius: 3px; counter-reset: pin;
-}
-.modes::before {                                  /* pin-1 notch */
-  content: ""; position: absolute; left: -1.5px; top: 50%; width: 0.5rem; height: 0.95rem; transform: translateY(-50%);
-  background: var(--steel); border: 1.5px solid var(--cav); border-left: 0; border-radius: 0 0.5rem 0.5rem 0;
-}
-.modes .cap { font: 700 0.72rem/1 var(--f-mono); letter-spacing: 0.08em; margin-right: 0.55rem; color: var(--ink3); }
-.modes button {
-  position: relative; counter-increment: pin; height: 100%; padding: 0 0.6rem 0 0.95rem; border-radius: 0;
-  font: 600 0.78rem/1 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2);
-}
-.modes button + button { border-left: 1px dashed var(--rule); }
-.modes button::before {                           /* pin number */
-  content: counter(pin); position: absolute; left: 0.22rem; top: 0.2rem; font: 600 0.56rem/1 var(--f-mono); color: var(--ink3);
-}
-.modes button::after {                            /* the lead */
-  content: ""; position: absolute; left: 50%; top: calc(-0.55rem - 1.5px); width: 0.42rem; height: 0.55rem;
-  transform: translateX(-50%); background: var(--cav); border-radius: 1px 1px 0 0;
-}
-.modes button:hover { background: var(--blue-l); color: var(--ink); }
-.modes button[aria-checked="true"] { background: var(--blue-l); color: var(--blue); }
-.modes button[aria-checked="true"]::after { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
-.modes button[aria-checked="true"]::before { color: var(--blue); }
-
 /* ------------------------------------------------------------ search selector folded behind a disclosure chevron */
 .mode-wrap { display: flex; align-items: center; gap: 0.6rem; flex: none; }
 .disclose {
@@ -735,6 +707,25 @@ kbd { background: var(--sunk); color: var(--ink2); }
 .disclose b { font: 600 0.74rem/1 var(--f-mono); letter-spacing: 0.04em; color: var(--ink2); }
 .disclose svg { width: 0.8rem; height: 0.8rem; transition: transform 160ms var(--ease); }
 .disclose[aria-expanded="true"] svg { transform: rotate(90deg); }
-.disclose[aria-expanded="true"] b { display: none; }
 .disclose:hover { background: var(--blue-l); color: var(--ink); }
-.disclose[aria-expanded="true"] span { display: none; }
+
+/* search method menu: plain dropdown, options stacked */
+.mode-wrap { position: relative; }
+.modes {
+  position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 20; min-width: 17.5rem;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.1rem; padding: 0.3rem;
+  background: var(--white); border: 1px solid var(--rule); border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.modes[hidden] { display: none; }
+.modes .cap { display: none; }
+.modes button {
+  display: grid; grid-template-columns: 1rem 1fr; column-gap: 0.4rem; align-items: baseline; text-align: left;
+  padding: 0.45rem 0.6rem 0.45rem 0.4rem; border-radius: 4px; color: var(--ink); font: 600 0.88rem/1.3 var(--f-label);
+}
+.modes button::before { content: ""; grid-row: 1 / span 2; }
+.modes button[aria-checked="true"]::before { content: "\2713"; color: var(--blue); font-weight: 700; }
+.modes button::after { content: attr(title); grid-column: 2; font: 400 0.76rem/1.3 var(--f-body); color: var(--ink3); }
+.modes button:hover, .modes button:focus-visible { background: var(--blue-l); }
+.modes button[aria-checked="true"] { background: none; color: var(--blue); }
+.modes button[aria-checked="true"]:hover { background: var(--blue-l); }
