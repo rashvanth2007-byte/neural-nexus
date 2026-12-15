@@ -61,8 +61,9 @@
     <div class="ask-meta">
       <div class="earlier" id="earlier" aria-label="Earlier questions"></div>
       <div class="mode-wrap">
-      <button class="disclose" type="button" id="mode-toggle" aria-expanded="false" aria-controls="modes" title="Search method">
-        <span>Search</span> <b id="mode-now">Hybrid</b>
+      <span class="cap mode-label" id="mode-label">Search</span>
+      <button class="disclose" type="button" id="mode-toggle" aria-expanded="false" aria-controls="modes" aria-labelledby="mode-label mode-now" title="Search method">
+        <b id="mode-now">Hybrid</b>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="modes" id="modes" role="radiogroup" aria-label="Search method" hidden>

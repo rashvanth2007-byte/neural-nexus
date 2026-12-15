@@ -1075,7 +1075,10 @@ function toggleProjector(force) {
 function init() {
   $("#ask-form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
   const modeBox = $("#modes"), modeBtn = $("#mode-toggle");
-  const setModeOpen = (open) => { modeBox.hidden = !open; modeBtn.setAttribute("aria-expanded", String(open)); };
+  const setModeOpen = (open) => {
+    modeBox.style.left = `${modeBtn.offsetLeft}px`;                 // the menu hangs under the box, not the label
+    modeBox.hidden = !open; modeBtn.setAttribute("aria-expanded", String(open));
+  };
   modeBtn.addEventListener("click", () => setModeOpen(modeBox.hidden));
   modeBox.addEventListener("keydown", (e) => { if (e.key === "Escape") { setModeOpen(false); modeBtn.focus(); } });
   document.addEventListener("click", (e) => { if (!modeBox.hidden && !e.target.closest(".mode-wrap")) setModeOpen(false); });

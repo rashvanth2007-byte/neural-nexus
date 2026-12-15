@@ -729,3 +729,16 @@ kbd { background: var(--sunk); color: var(--ink2); }
 .modes button:hover, .modes button:focus-visible { background: var(--blue-l); }
 .modes button[aria-checked="true"] { background: none; color: var(--blue); }
 .modes button[aria-checked="true"]:hover { background: var(--blue-l); }
+
+/* search toggle framed like the theme's inputs: label outside, value + chevron inside the box */
+.mode-wrap { gap: 0.5rem; }
+.disclose {
+  height: 2rem; padding: 0 0.55rem 0 0.7rem; gap: 0.5rem; border-radius: 5px;
+  background: var(--white); border: 1px solid var(--cav); color: var(--ink2);
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.disclose b { color: var(--ink); }
+.disclose:hover { background: var(--white); border-color: var(--blue); color: var(--ink); }
+.disclose[aria-expanded="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.disclose[aria-expanded="true"] svg, .disclose:hover svg { color: var(--blue); }
+.modes { top: calc(100% + 0.35rem); }
