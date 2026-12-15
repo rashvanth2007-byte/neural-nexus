@@ -725,3 +725,16 @@ kbd { background: var(--sunk); color: var(--ink2); }
 .modes button[aria-checked="true"] { background: var(--blue-l); color: var(--blue); }
 .modes button[aria-checked="true"]::after { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
 .modes button[aria-checked="true"]::before { color: var(--blue); }
+
+/* ------------------------------------------------------------ search selector folded behind a disclosure chevron */
+.mode-wrap { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.disclose {
+  display: inline-flex; align-items: center; gap: 0.35rem; height: 1.9rem; padding: 0 0.45rem; border-radius: 4px;
+  font: 600 0.72rem/1 var(--f-label); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink3);
+}
+.disclose b { font: 600 0.74rem/1 var(--f-mono); letter-spacing: 0.04em; color: var(--ink2); }
+.disclose svg { width: 0.8rem; height: 0.8rem; transition: transform 160ms var(--ease); }
+.disclose[aria-expanded="true"] svg { transform: rotate(90deg); }
+.disclose[aria-expanded="true"] b { display: none; }
+.disclose:hover { background: var(--blue-l); color: var(--ink); }
+.disclose[aria-expanded="true"] span { display: none; }

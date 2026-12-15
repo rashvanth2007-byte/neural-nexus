@@ -60,11 +60,17 @@
     </form>
     <div class="ask-meta">
       <div class="earlier" id="earlier" aria-label="Earlier questions"></div>
-      <div class="modes" role="radiogroup" aria-label="Search method">
+      <div class="mode-wrap">
+      <button class="disclose" type="button" id="mode-toggle" aria-expanded="false" aria-controls="modes" title="Search method">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Search</span> <b id="mode-now">Hybrid</b>
+      </button>
+      <div class="modes" id="modes" role="radiogroup" aria-label="Search method" hidden>
         <span class="cap">Search</span>
         <button type="button" role="radio" aria-checked="true" data-mode="hybrid" title="Keyword + meaning, fused">Hybrid</button>
         <button type="button" role="radio" aria-checked="false" data-mode="bm25" title="Exact keyword search only">Keyword</button>
         <button type="button" role="radio" aria-checked="false" data-mode="vector" title="Meaning (embeddings) only">Vector</button>
+      </div>
       </div>
     </div>
     <div id="answer" class="answer-area" aria-live="polite"></div>

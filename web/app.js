@@ -1074,7 +1074,12 @@ function toggleProjector(force) {
 
 function init() {
   $("#ask-form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
+  const modeBox = $("#modes"), modeBtn = $("#mode-toggle");
+  const setModeOpen = (open) => { modeBox.hidden = !open; modeBtn.setAttribute("aria-expanded", String(open)); };
+  modeBtn.addEventListener("click", () => setModeOpen(modeBox.hidden));
+  modeBox.addEventListener("keydown", (e) => { if (e.key === "Escape") { setModeOpen(false); modeBtn.focus(); } });
   $$(".modes button").forEach((b) => b.addEventListener("click", () => {
+    $("#mode-now").textContent = b.textContent;
     S.mode = b.dataset.mode;
     $$(".modes button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
   }));
