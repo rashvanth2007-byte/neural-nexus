@@ -67,29 +67,37 @@ def doc_hits(qp: str, docs: list[dict]) -> set[int]:
     return hits
 
 
-def mentioned_in_text(qp: str, idx) -> bool:
-    """Is this part name written anywhere in the loaded text (separators optional: ESP32-C3 = ESP32 C3 = ESP32C3)?
+def mentioned_in_text(qp: str, idx) -> set[int]:
+    """Datasheets whose text writes this part name (separators optional: ESP32-C3 = ESP32 C3 = ESP32C3).
     The name is matched as a whole, so 'ESP32' in one place and 'C3' in another does not count."""
     pieces = re.findall(r"[A-Za-z]+|[0-9]+", normalize(qp))        # a separator may sit at any letter/digit edge
     if not pieces:
-        return False
+        return set()
     pat = re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-_/]?".join(map(re.escape, pieces)) + r"(?![A-Za-z0-9])", re.I)
     first = pieces[0].lower()
-    return any(pat.search(normalize(c["text"])) for i, c in enumerate(idx.chunks)
-               if first in idx.chunk_vocab[i] or any(t.startswith(first) for t in idx.chunk_vocab[i]))
+    return {c["doc_id"] for i, c in enumerate(idx.chunks)
+            if (first in idx.chunk_vocab[i] or any(t.startswith(first) for t in idx.chunk_vocab[i]))
+            and pat.search(normalize(c["text"]))}
 
 
 def resolve_scope(ents, docs, idx):
     all_ids = {d["doc_id"] for d in docs}
-    matched, unknown = set(), []
+    matched, mentioned, unknown = set(), set(), []
     for qp in ents["parts"]:
         hits = doc_hits(qp, docs)
         if hits:
             matched |= hits
-        elif not mentioned_in_text(qp, idx):
+            continue
+        where = mentioned_in_text(qp, idx)
+        if where:
+            mentioned |= where
+        else:
             unknown.append(qp)
     if unknown and not matched:
         return None, f"Part {', '.join(unknown)} is not in the loaded datasheets."
+    # A part that is only written somewhere is looked up there, never in every datasheet: otherwise a
+    # loaded part's values answer for a part that is not loaded.
+    matched = matched or mentioned
     return (matched or all_ids), ("scoped to " + ", ".join(sorted({d['title'] for d in docs if d['doc_id'] in matched}))
                                   if matched else "all datasheets")
 

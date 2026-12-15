@@ -35,12 +35,20 @@ const secs = (ms) => (ms == null ? "–" : ms < 1000 ? `${Math.round(ms)} ms` : 
 
 /* ------------------------------------------------------------------ state */
 const S = {
-  view: "ask", mode: "hybrid", busy: false, docs: [], status: null, result: null, history: [],
-  cite: 0, viewer: { doc: null, page: 1, pages: 1, zoom: 0, marks: null, label: "", seq: 0 },
+  view: "ask", mode: "hybrid", busy: false, docs: [], status: null, result: null, turnEl: null, viewTurn: null,
+  cite: 0, viewer: { doc: null, page: 1, pages: 1, zoom: 1, marks: null, label: "", seq: 0 },
   pageInfo: new Map(), tables: [], tableCur: null,
   reqId: 0, pendingQ: null,
 };
-const ZOOMS = [1, 1.25, 1.5, 2];
+const ZMIN = 0.5, ZMAX = 2.5;   // zoom is a multiple of the pane width: 1 = fit
+
+/** "phi4-mini:latest" + Ollama details -> "Phi-4-mini · 3.8B · Q4_K_M". */
+function modelLabel(name, info) {
+  if (!name) return "";
+  const base = name.replace(/:latest$/, "").replace(/^phi(\d)/i, "Phi-$1");
+  return [base, info?.parameters, info?.quantization].filter(Boolean).join(" · ");
+}
+const LOGO = '<path d="M61.9 58.5 A19 19 0 1 1 47.3 46.3"/><circle cx="64" cy="44" r="3.5"/><path d="M101.4 51.6 A19 19 0 1 0 107 65 L91 65"/>';
 
 async function api(path, opts = {}) {
   const res = await fetch(path, opts);
@@ -78,7 +86,8 @@ function renderStatus() {
   shield.replaceChildren();
   if (!st) {
     shield.append(h("span", { class: "dot dot-bad", "aria-hidden": "true" }), h("span", { class: "shield-label" }, "Server not running"));
-    $("#s-llm").textContent = "–"; $("#s-emb").textContent = "–"; $("#s-idx").textContent = "–"; $("#s-net").textContent = "–";
+    $("#s-llm").textContent = "–"; $("#s-emb").textContent = "–"; $("#s-net").textContent = "Server not running";
+    $("#s-net-dot").className = "dot dot-bad";
     return;
   }
   const sh = st.shield || {};
@@ -90,14 +99,16 @@ function renderStatus() {
   );
   const llm = st.models?.llm, emb = st.models?.embed;
   const sLlm = $("#s-llm");
-  sLlm.textContent = llm || (st.ollama?.ok ? "no chat model pulled" : "offline: answers show sources only");
+  sLlm.textContent = llm ? modelLabel(llm, st.models.llm_info) : (st.ollama?.ok ? "no chat model pulled" : "offline: answers show sources only");
   sLlm.classList.toggle("warn", !llm);
-  $("#s-emb").textContent = emb || "offline: keyword search only";
+  $("#s-emb").textContent = emb ? modelLabel(emb, st.models.embed_info) : "offline: keyword search only";
   $("#s-emb").classList.toggle("warn", !emb);
+  $("#s-gpu-wrap").hidden = !st.gpu;
+  $("#s-gpu").textContent = st.gpu || "";
   const L = st.library || {};
-  $("#s-idx").textContent = `${plural(L.docs || 0, "datasheet")} · ${plural(L.pages || 0, "page")} · ${plural(L.tables || 0, "table")}`;
-  $("#s-net").textContent = `${plural(ext, "external call")} this session`;
-  $("#cab-sub").textContent = L.docs ? `${plural(L.pages, "page")} · ${plural(L.tables, "table")}` : "None loaded";
+  const safe = sh.installed && !ext;
+  $("#s-net-dot").className = `dot ${safe ? "dot-ok" : "dot-bad"}`;
+  $("#s-net").textContent = safe ? "Wi-Fi not needed · all data stays on this laptop" : `${plural(ext, "external call")} this session`;
   $("#cab-count").textContent = L.docs ? String(L.docs) : "";
   if (!S.result && !S.busy && S.view === "ask" && !$("#answer").firstChild) renderWelcome();
 }
@@ -236,16 +247,64 @@ function stampRow(run) {
   }));
 }
 
-function renderWorking(run) {
+/** Chat layout: the question as the user's bubble, the card as the assistant's reply beside the logo. */
+/** Each question opens a new turn at the end of the conversation; earlier turns stay above it. */
+function newTurn(q) {
   const area = $("#answer");
-  area.replaceChildren(h("article", { class: "slip-card", "aria-busy": "true" },
+  let thread = $(".thread", area);
+  if (!thread) { thread = h("div", { class: "thread" }); area.replaceChildren(thread); }
+  const av = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  av.setAttribute("viewBox", "18 38 96 54"); av.setAttribute("aria-hidden", "true"); av.innerHTML = LOGO;
+  const turn = h("div", { class: "turn" }, h("div", { class: "msg-u" }, h("p", {}, q)), h("div", { class: "msg-a" }, h("span", { class: "av" }, av)));
+  thread.append(turn);
+  S.turnEl = turn;
+  return turn;
+}
+
+/** Put the assistant's card into the current turn and bring the turn into view. */
+function put(card, q) {
+  const turn = S.turnEl && S.turnEl.isConnected ? S.turnEl : newTurn(q);
+  const msg = $(".msg-a", turn);
+  msg.replaceChildren(msg.firstChild, card);
+  const area = $("#answer");
+  area.scrollTo({ top: Math.max(0, turn.offsetTop - 12), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/** Make an earlier turn's answer the one the sources, drawers and viewer follow. */
+function focusTurn(turn) {
+  if (!turn || !turn._r || turn === S.viewTurn) return;
+  S.viewTurn = turn;
+  S.result = turn._r;
+  applyDrawers(turn._r, true);
+}
+
+function renderWorking(run) {
+  put(h("article", { class: "slip-card", "aria-busy": "true" },
     h("div", { class: "slip-h" }, h("span", { class: "cap" }, "Working"), h("span", { class: "tag tag-pending" }, "Checking")),
     stampRow(run),
-    h("p", { class: "sent", style: { marginTop: "1rem", color: "var(--ink2)" } }, run.q)));
+    h("p", { class: "sent", style: { marginTop: "1rem", color: "var(--ink2)" } }, "Searching the datasheets and checking the answer…")), run.q);
+}
+
+/** Pipeline and checks folded away: the answer and its source come first. */
+function howChecked(run, grid) {
+  const n = $$(".chk", grid).filter((c) => !c.classList.contains("bad") && !c.classList.contains("neutral")).length;
+  const total = run ? performance.now() - run.t0 : null;
+  return h("details", { class: "how-chk" },
+    h("summary", {}, `How this was checked · ${plural(n, "check")} passed${total ? ` · ${secs(total)}` : ""}`),
+    run ? stampRow(run) : null, grid);
+}
+
+function answerActs(r) {
+  const copy = h("button", { class: "act", type: "button" }, "Copy answer");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(r.answer || ""); copy.textContent = "Copied"; } catch { copy.textContent = "Copy failed"; }
+    setTimeout(() => { copy.textContent = "Copy answer"; }, 1500);
+  });
+  return h("div", { class: "ans-acts" }, copy, h("button", { class: "act", type: "button", onclick: () => ask(r.question) }, "Ask again"));
 }
 
 function updateStamps(run) {
-  const row = $("#answer .stamps");
+  const row = S.turnEl && $(".stamps", S.turnEl);
   if (row) row.replaceWith(stampRow(run));
 }
 
@@ -255,12 +314,12 @@ async function ask(question) {
   if (S.busy) return;
   S.busy = true;
   $("#ask-btn").disabled = true;
-  $("#q").value = q;
+  $("#q").value = "";
   S.result = null;
   S.pendingQ = q;
   resetDrawers();
   if (!S.viewer.doc) showViewerEmpty();
-  renderHistory();
+  newTurn(q);
   const run = { id: ++S.reqId, q, t0: performance.now(), stages: { retrieve: { state: "active" } } };
   renderWorking(run);
   let result = null;
@@ -290,6 +349,7 @@ async function ask(question) {
     if (!result) throw new Error("The answer stream ended early.");
     if (run.id !== S.reqId) return; // a newer question owns the screen
     finishStamps(run, result);
+    $("#s-last").textContent = [secs(performance.now() - run.t0), result.tokens_per_s ? `${Math.round(result.tokens_per_s)} tok/s` : ""].filter(Boolean).join(" · ");
     showResult(result, run, true);
   } catch (e) {
     renderError(q, e.message || String(e));
@@ -454,7 +514,7 @@ function checksFor(r) {
   grid.append(chk("Values in source", vals.length ? vals.join(" · ") : "no numeric values", vals.length ? "ok" : "neutral"));
   if (names.length) grid.append(chk("Names in source", names.slice(0, 6).join(" · ")));
   if (pol) grid.append(chk("Yes / no", `“${pol.value}” matches the row`));
-  grid.append(chk("Local model", `${r.model || "–"} · ${secs(r.llm_ms)}${r.tokens_per_s ? ` · ${Math.round(r.tokens_per_s)} tok/s` : ""}`));
+  grid.append(chk("Local model", `${r.model ? modelLabel(r.model, r.model === S.status?.models?.llm ? S.status.models.llm_info : null) : "–"} · ${secs(r.llm_ms)}${r.tokens_per_s ? ` · ${Math.round(r.tokens_per_s)} tok/s` : ""}`));
   grid.append(chk("Network", plural(r.shield?.external_calls || 0, "external call")));
   return grid;
 }
@@ -465,7 +525,7 @@ function citeList(r) {
   (r.citations || []).forEach((c, i) => {
     const where = [c.section, c.table].filter(Boolean).join(" · ");
     const quote = c.row && c.row.cells ? c.row.cells.map((x) => x || "-").join(" | ") : c.quote;
-    wrap.append(h("button", { class: "cite", type: "button", "aria-pressed": String(i === S.cite), "data-cite": i, onclick: () => selectCite(i) },
+    wrap.append(h("button", { class: "cite", type: "button", "aria-pressed": String(i === S.cite), "data-cite": i, onclick: (e) => { focusTurn(e.currentTarget.closest(".turn")); selectCite(i); } },
       h("span", { class: "n" }, String(i + 1)),
       h("span", {},
         h("span", { class: "cite-meta" }, h("span", { class: "cite-label" }, "[", h("b", {}, c.doc), ` | Page ${c.page} | ${c.table || c.section || "Text"}]`)),
@@ -479,13 +539,12 @@ function renderVerified(r, run) {
   const big = bigValue(r);
   const card = h("article", { class: "slip-card" },
     h("div", { class: "slip-h" }, h("span", { class: "cap" }, headerLabel(r)), h("span", { class: "tag tag-ok tag-lg" }, tick(), "Verified")),
-    run ? stampRow(run) : null,
-    big || (top && top.row) ? h("div", { class: "val" }, big, paramsFor(top)) : null,
     sentence(r.answer, r.checked),
-    checksFor(r),
-    citeList(r));
-  if (!big && !(top && top.row)) card.querySelector(".sent").style.marginTop = "1rem";
-  $("#answer").replaceChildren(card);
+    big || (top && top.row) ? h("div", { class: "val" }, big, paramsFor(top)) : null,
+    citeList(r),
+    howChecked(run, checksFor(r)),
+    answerActs(r));
+  put(card, r.question);
 }
 
 function renderCode(r, run) {
@@ -514,7 +573,7 @@ function renderCode(r, run) {
       chk("Network", plural(r.shield?.external_calls || 0, "external call"))),
     citeList(r));
   show(lang);
-  $("#answer").replaceChildren(card);
+  put(card, r.question);
 }
 
 function nearList(items, title) {
@@ -544,7 +603,7 @@ function renderRefused(r, run) {
     h("div", { class: "checks", style: { marginTop: "0.6rem" } },
       chk("Model output", r.stage === "verifier" ? "withheld: failed verification" : "none", "ok"),
       chk("Network", plural(r.shield?.external_calls || 0, "external call"))));
-  $("#answer").replaceChildren(card);
+  put(card, r.question);
 }
 
 function renderSources(r, run) {
@@ -554,21 +613,20 @@ function renderSources(r, run) {
     h("p", { class: "ref-big" }, "The local model is not responding."),
     h("p", { class: "ref-why" }, "Search results are shown below. Start Ollama to get verified answers."),
     nearList(r.closest, "Best matching passages"));
-  $("#answer").replaceChildren(card);
+  put(card, r.question);
 }
 
 function renderError(q, msg) {
-  $("#answer").replaceChildren(h("div", { class: "err", role: "alert" },
+  put(h("div", { class: "err", role: "alert" },
     h("h2", {}, "Request failed"),
     h("p", {}, msg),
-        h("button", { class: "btn", type: "button", onclick: () => ask(q) }, "Retry")));
+    h("button", { class: "btn", type: "button", onclick: () => ask(q) }, "Retry")), q);
 }
 
 function showResult(r, run, fresh) {
   S.result = r;
   S.cite = 0;
-  if (fresh) S.history = [{ q: r.question, r, run }, ...S.history.filter((x) => x.q !== r.question)].slice(0, 6);
-  renderHistory();
+  if (S.turnEl) { S.turnEl._r = r; S.viewTurn = S.turnEl; }
   if (r.status === "verified") renderVerified(r, run);
   else if (r.status === "refused") renderRefused(r, run);
   else if (r.status === "code") renderCode(r, run);
@@ -587,9 +645,11 @@ const VIEWER_WELCOME = ["No page open", "The cited page appears here.", "No page
 function showViewerEmpty(head = VIEWER_WELCOME[0], text = VIEWER_WELCOME[1], title = VIEWER_WELCOME[2]) {
   const V = S.viewer;
   V.seq++; // drop any page still loading
-  Object.assign(V, { doc: null, marks: null, zoom: 0, label: "" });
+  Object.assign(V, { doc: null, marks: null, zoom: 1, label: "" });
   $("#v-title").replaceChildren(h("span", { class: "cap" }, "Source"), title === VIEWER_WELCOME[2] ? " " : " · ", h("span", {}, title));
-  $("#v-page").textContent = "–";
+  $("#v-page").textContent = "/ –";
+  $("#v-pgn").value = "–";
+  $("#v-pgn").disabled = true;
   $("#v-prev").disabled = true;
   $("#v-next").disabled = true;
   const frame = $("#v-frame");
@@ -598,29 +658,16 @@ function showViewerEmpty(head = VIEWER_WELCOME[0], text = VIEWER_WELCOME[1], tit
   frame.replaceChildren(h("div", { class: "page-empty", id: "v-empty" }, h("p", { class: "page-empty-h" }, head), h("p", {}, text)));
 }
 
-function renderHistory() {
-  const box = $("#earlier");
-  box.replaceChildren();
-  const cur = S.result ? S.result.question : S.pendingQ;
-  const items = S.history.filter((it) => it.q !== cur).slice(0, 4);
-  if (!items.length) return;
-  box.append(h("span", { class: "cap" }, "Recent"));
-  for (const it of items) {
-    const ok = it.r.status === "verified" || it.r.status === "code";
-    box.append(h("button", { class: "chip", type: "button", title: it.q, onclick: () => { $("#q").value = it.q; showResult(it.r, it.run, false); } },
-      h("span", {}, it.q),
-      h("i", { class: `tag ${ok ? "tag-ok" : it.r.status === "refused" ? "tag-refused" : "tag-sources"}` }, ok ? "Verified" : it.r.status === "refused" ? "Refused" : "Sources")));
-  }
-}
-
 function selectCite(i) {
   const r = S.result;
   if (!r || !r.citations || !r.citations[i]) return;
   S.cite = i;
-  $$("#answer .cite, .drawer .card").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.cite) === i)));
+  const turn = S.viewTurn && S.viewTurn.isConnected ? S.viewTurn : $("#answer");
+  $$("#answer .cite").forEach((b) => b.setAttribute("aria-pressed", String(turn.contains(b) && Number(b.dataset.cite) === i)));
+  $$(".drawer .card").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.cite) === i)));
   const c = r.citations[i];
   openPage(c.doc_id, c.page, { rects: c.rects, region: c.region, row: c.row, size: c.page_size, n: i + 1 }, `Source [${i + 1}]`);
-  const vals = $("#answer .val");
+  const vals = $(".val", turn);
   if (vals && c.row) { const p = paramsFor(c); const old = $(".params", vals); if (old && p) old.replaceWith(p); }
 }
 
@@ -654,25 +701,27 @@ function focusBox(m) {
   return [Math.min(...rects.map((r) => r[0])), Math.min(...rects.map((r) => r[1])), Math.max(...rects.map((r) => r[2])), Math.max(...rects.map((r) => r[3]))];
 }
 
-/** Zoom step at which the highlight plus a margin each side fills the pane width (nearest of ZOOMS). */
+/** Zoom at which the highlight plus a margin each side fills the pane width (fit up to 2x, in 10% steps). */
 function zoomFor(box, size) {
   const W = (size && size[0]) || 595;
   const margin = Math.max(18, W * 0.04);
-  const want = Math.min(Math.max(W / Math.max(1, box[2] - box[0] + 2 * margin), ZOOMS[0]), ZOOMS[ZOOMS.length - 1]);
-  let best = 0;
-  ZOOMS.forEach((z, i) => { if (Math.abs(z - want) < Math.abs(ZOOMS[best] - want)) best = i; });
-  return best;
+  const want = Math.min(Math.max(W / Math.max(1, box[2] - box[0] + 2 * margin), 1), 2);
+  return Math.round(want * 10) / 10;
 }
 
 function setZoomUI() {
   const V = S.viewer;
+  const on = !!V.doc, fit = Math.abs(V.zoom - 1) < 0.001;
   const zb = $("#v-zoom");
-  zb.textContent = V.zoom ? `${Math.round(ZOOMS[V.zoom] * 100)}%` : "Fit";
-  zb.disabled = !V.doc || V.zoom === 0;
-  zb.title = V.zoom ? "Back to fit (whole page width)" : "Fit: whole page width";
-  $("#v-in").disabled = !V.doc || V.zoom >= ZOOMS.length - 1;
-  $("#v-out").disabled = !V.doc || V.zoom <= 0;
-  $("#v-frame").style.width = `${ZOOMS[V.zoom] * 100}%`;
+  zb.textContent = fit ? "Fit" : `${Math.round(V.zoom * 100)}%`;
+  zb.disabled = !on;
+  zb.title = fit ? "Fit: whole page width (0)" : "Back to fit: whole page width (0)";
+  $("#v-in").disabled = !on || V.zoom >= ZMAX;
+  $("#v-out").disabled = !on || V.zoom <= ZMIN;
+  const rg = $("#v-range");
+  rg.disabled = !on;
+  rg.value = String(Math.round(V.zoom * 100));
+  $("#v-frame").style.width = `${V.zoom * 100}%`;
 }
 
 /** Centre an element inside the page pane only (never scrolls the whole page). */
@@ -692,7 +741,7 @@ async function openPage(doc, page, marks, label) {
   const seq = ++V.seq;
   const sameDoc = V.doc === doc;
   Object.assign(V, { doc, page, marks: marks || null, label: label || "" });
-  if (!sameDoc) V.zoom = 0;
+  if (!sameDoc) V.zoom = 1;
   const d = docById(doc);
   const info = await pageInfo(doc, page);
   if (seq !== V.seq) return; // a newer page request won
@@ -701,7 +750,9 @@ async function openPage(doc, page, marks, label) {
   const fb = focusBox(V.marks);
   if (fb) V.zoom = zoomFor(fb, V.size);
   $("#v-title").replaceChildren(h("span", { class: "cap" }, V.label || "Page"), " ", h("b", {}, d ? d.title : ""), ` · p.${page}`);
-  $("#v-page").textContent = `Page ${page} of ${V.pages}`;
+  $("#v-page").textContent = `/ ${V.pages}`;
+  $("#v-pgn").value = String(page);
+  $("#v-pgn").disabled = false;
   $("#v-prev").disabled = page <= 1;
   $("#v-next").disabled = page >= V.pages;
   const frame = $("#v-frame");
@@ -762,11 +813,40 @@ function stepPage(delta) {
   const n = c ? r.citations.indexOf(c) + 1 : 0;
   openPage(V.doc, p, c ? { rects: c.rects, region: c.region, row: c.row, size: c.page_size, n } : null, c ? `Source [${n}]` : "Page");
 }
-function zoom(delta) {
+/** delta: change in zoom (0.1 = 10%), null = fit; at = set an exact zoom. Keeps the centre of the view in place. */
+function zoom(delta, at) {
   const V = S.viewer;
   if (!V.doc) return;
-  V.zoom = delta === null ? 0 : Math.min(Math.max(0, V.zoom + delta), ZOOMS.length - 1);
+  const sc = $("#v-scroll");
+  const cx = (sc.scrollLeft + sc.clientWidth / 2) / Math.max(1, sc.scrollWidth);
+  const cy = (sc.scrollTop + sc.clientHeight / 2) / Math.max(1, sc.scrollHeight);
+  const next = at != null ? at : delta === null ? 1 : V.zoom + delta;
+  V.zoom = Math.round(Math.min(Math.max(next, ZMIN), ZMAX) * 100) / 100;
+  const frame = $("#v-frame");
+  frame.style.transition = "none";
   setZoomUI();
+  void frame.offsetWidth;
+  frame.style.transition = "";
+  sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth / 2;
+  sc.scrollTop = cy * sc.scrollHeight - sc.clientHeight / 2;
+}
+
+/** Arrow keys move around the page (and turn it at the edge), PgUp/PgDn turn pages, + − 0 zoom. */
+function viewerKey(e) {
+  const sc = $("#v-scroll"), step = 70;
+  const atRight = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 1;
+  switch (e.key) {
+    case "ArrowDown": sc.scrollBy(0, step); return true;
+    case "ArrowUp": sc.scrollBy(0, -step); return true;
+    case "ArrowRight": if (atRight) stepPage(1); else sc.scrollBy(step, 0); return true;
+    case "ArrowLeft": if (sc.scrollLeft <= 1) stepPage(-1); else sc.scrollBy(-step, 0); return true;
+    case "PageDown": stepPage(1); return true;
+    case "PageUp": stepPage(-1); return true;
+    case "+": case "=": zoom(0.1); return true;
+    case "-": case "_": zoom(-0.1); return true;
+    case "0": zoom(null); return true;
+    default: return false;
+  }
 }
 
 /* ------------------------------------------------------------------ library */
@@ -1070,9 +1150,10 @@ async function loadEvidence() {
 /* ------------------------------------------------------------------ wiring */
 function setupKeys() {
   document.addEventListener("keydown", (e) => {
-    const typing = e.target.closest("input, textarea, select, [contenteditable]");
+    const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
     if (e.key === "Escape" && typing) { e.target.blur(); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (S.view === "ask" && S.viewer.doc && viewerKey(e)) { e.preventDefault(); return; }
     if (e.key === "/") { e.preventDefault(); if (S.view !== "ask") location.hash = "#ask"; $("#q").focus(); $("#q").select(); }
     else if ((e.key === "[" || e.key === "]") && S.result && S.result.citations && S.result.citations.length) {
       const n = S.result.citations.length;
@@ -1105,9 +1186,29 @@ function init() {
   }));
   $("#v-prev").addEventListener("click", () => stepPage(-1));
   $("#v-next").addEventListener("click", () => stepPage(1));
-  $("#v-in").addEventListener("click", () => zoom(1));
-  $("#v-out").addEventListener("click", () => zoom(-1));
+  $("#v-in").addEventListener("click", () => zoom(0.1));
+  $("#v-out").addEventListener("click", () => zoom(-0.1));
   $("#v-zoom").addEventListener("click", () => zoom(null)); // Fit is always one click away
+  $("#v-range").addEventListener("input", (e) => zoom(0, Number(e.target.value) / 100));
+  // Trackpad pinch arrives as many small ctrl+wheel events: zoom in proportion to the movement, once per frame.
+  let pinch = 0, pinchFrame = 0;
+  $("#v-scroll").addEventListener("wheel", (e) => {
+    if (!e.ctrlKey || !S.viewer.doc) return;
+    e.preventDefault();
+    pinch += Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY));
+    if (pinchFrame) return;
+    pinchFrame = requestAnimationFrame(() => {
+      zoom(0, S.viewer.zoom * Math.exp(-pinch * 0.0025));
+      pinch = 0; pinchFrame = 0;
+    });
+  }, { passive: false });
+  $("#v-pgn").addEventListener("change", (e) => {
+    const p = parseInt(e.target.value, 10);
+    if (p) stepPage(p - S.viewer.page);
+    e.target.value = String(Math.min(Math.max(1, p || S.viewer.page), S.viewer.pages));
+    e.target.blur();
+  });
+  $("#v-pgn").addEventListener("focus", (e) => e.target.select());
   $("#projector").addEventListener("click", () => toggleProjector());
   $("#theme").addEventListener("click", () => toggleTheme());
   let light = false;

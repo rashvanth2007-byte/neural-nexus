@@ -43,7 +43,6 @@
       <h2 class="cap">Datasheets</h2>
       <span class="cap cab-count" id="cab-count"></span>
     </div>
-    <p class="cab-sub" id="cab-sub">Loading…</p>
     <ol class="drawers" id="drawers" aria-live="polite"></ol>
     <button class="add" type="button" id="cab-add">
       <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add datasheet</span>
@@ -52,14 +51,11 @@
   </aside>
 
   <section class="mid" aria-label="Question and answer">
+    <div id="answer" class="answer-area" aria-live="polite"></div>
     <form class="ask" id="ask-form" autocomplete="off">
       <label class="sr" for="q">Ask a question about the loaded datasheets</label>
       <input id="q" name="q" type="text" maxlength="400" spellcheck="false"
-             placeholder="Ask about a pin, register, voltage or timing">
-      <button class="btn-ask" type="submit" id="ask-btn"><span>Ask</span></button>
-    </form>
-    <div class="ask-meta">
-      <div class="earlier" id="earlier" aria-label="Earlier questions"></div>
+             placeholder="Ask about a pin, register, voltage or timing…">
       <div class="mode-wrap">
       <span class="cap mode-label" id="mode-label">Search</span>
       <button class="disclose" type="button" id="mode-toggle" aria-expanded="false" aria-controls="modes" aria-labelledby="mode-label mode-now" title="Search method">
@@ -73,8 +69,8 @@
         <button type="button" role="radio" aria-checked="false" data-mode="vector" title="Meaning only (embeddings)">Vector</button>
       </div>
       </div>
-    </div>
-    <div id="answer" class="answer-area" aria-live="polite"></div>
+      <button class="btn-ask" type="submit" id="ask-btn"><span>Ask</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
   </section>
 
   <section class="view-pane" aria-label="Source page">
@@ -82,12 +78,14 @@
       <p class="vbar-title" id="v-title"><span class="cap">Source</span> <span>No page open</span></p>
       <div class="vbar-ctl">
         <button class="ib" type="button" id="v-prev" aria-label="Previous page" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span class="vbar-page" id="v-page">–</span>
+        <span class="vbar-page"><label class="sr" for="v-pgn">Page number</label><input id="v-pgn" type="text" inputmode="numeric" value="–" disabled><span id="v-page">/ –</span></span>
         <button class="ib" type="button" id="v-next" aria-label="Next page" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span class="vbar-gap"></span>
-        <button class="ib" type="button" id="v-out" aria-label="Zoom out" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <button class="vbar-zoom" type="button" id="v-zoom" title="Fit: whole page width" disabled>Fit</button>
-        <button class="ib" type="button" id="v-in" aria-label="Zoom in" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <span class="vbar-sep" aria-hidden="true"></span>
+        <button class="ib" type="button" id="v-out" aria-label="Zoom out" title="Zoom out (−)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <label class="sr" for="v-range">Zoom</label>
+        <input type="range" id="v-range" min="50" max="250" step="5" value="100" disabled>
+        <button class="ib" type="button" id="v-in" aria-label="Zoom in" title="Zoom in (+)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="vbar-zoom" type="button" id="v-zoom" title="Fit: whole page width (0)" disabled>Fit</button>
       </div>
     </div>
     <div class="page-scroll" id="v-scroll" tabindex="0" aria-label="Datasheet page">
@@ -98,6 +96,7 @@
         </div>
       </div>
     </div>
+    <p class="v-hint"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move · <kbd>PgUp</kbd><kbd>PgDn</kbd> page · <kbd>+</kbd><kbd>−</kbd> or <kbd>Ctrl</kbd>+wheel zoom · <kbd>0</kbd> fit</p>
   </section>
 </main>
 
@@ -142,8 +141,9 @@
 <footer class="strip" id="strip" aria-label="System status">
   <span>Model <b id="s-llm">–</b></span>
   <span>Embeddings <b id="s-emb">–</b></span>
-  <span>Index <b id="s-idx">–</b></span>
-  <span class="strip-net">Network <b id="s-net">–</b></span>
+  <span id="s-gpu-wrap" hidden>GPU <b id="s-gpu">–</b></span>
+  <span>Last answer <b id="s-last">–</b></span>
+  <span class="strip-net"><span class="dot dot-ok" id="s-net-dot" aria-hidden="true"></span><b id="s-net">–</b></span>
 </footer>
 
 <script src="app.js"></script>

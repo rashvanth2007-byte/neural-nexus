@@ -8,16 +8,24 @@ from __future__ import annotations
 import io
 import re
 from functools import lru_cache
+from pathlib import Path
 
 import pymupdf
 from PIL import Image, ImageDraw
 
+from . import config
 from .tokenizer import normalize
 
 
 @lru_cache(maxsize=8)
 def _open(path: str):
-    return pymupdf.open(path)
+    # The library may have been built on another machine or folder: fall back to this install's PDF folder.
+    p = Path(path)
+    if not p.exists():
+        local = config.PDF_DIR / Path(path.replace("\\", "/")).name
+        if local.exists():
+            p = local
+    return pymupdf.open(str(p))
 
 
 def _pieces(quote: str) -> list[str]:

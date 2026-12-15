@@ -55,6 +55,36 @@ EXAMPLES = [
 
 
 # --------------------------------------------------------------------------- helpers
+_model_infos: dict[str, dict] = {}
+
+
+def _model_info(model: str | None) -> dict | None:
+    """Parameter size and quantization of a local model; failures are not cached (Ollama may still be starting)."""
+    if not model:
+        return None
+    if model not in _model_infos:
+        info = llm.model_info(model)
+        if info.get("error"):
+            return None
+        _model_infos[model] = info
+    return _model_infos[model]
+
+
+@functools.lru_cache(maxsize=1)
+def _gpu() -> str | None:
+    """Name and memory of the local NVIDIA GPU, read once from nvidia-smi (a local tool, no network)."""
+    import subprocess
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=5,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip().splitlines()
+        name, mem = [x.strip() for x in out[0].split(",")]
+        name = re.sub(r"^NVIDIA\s+(GeForce\s+)?", "", name).replace(" GPU", "")
+        return f"{name} · {round(int(mem) / 1024)} GB"
+    except Exception:  # noqa: BLE001  (no NVIDIA GPU or driver: the strip just leaves it out)
+        return None
+
+
 @functools.lru_cache(maxsize=64)
 def _subtitle(path: str, title: str) -> str:
     """A short description for the drawer slip, read from the first lines of page 1."""
@@ -149,7 +179,9 @@ def status():
     h = llm.health()
     docs = store.list_docs()
     return {"shield": netguard.stats(), "ollama": h,
-            "models": {"llm": h.get("llm"), "embed": h.get("embed")},
+            "models": {"llm": h.get("llm"), "embed": h.get("embed"),
+                       "llm_info": _model_info(h.get("llm")), "embed_info": _model_info(h.get("embed"))},
+            "gpu": _gpu(),
             "library": {"docs": len(docs), "pages": sum(d["pages"] or 0 for d in docs),
                         "tables": sum(d["n_tables"] or 0 for d in docs), "chunks": sum(d["n_chunks"] or 0 for d in docs)},
             "examples": EXAMPLES, "time": time.strftime("%H:%M:%S")}
