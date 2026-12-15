@@ -2,9 +2,10 @@
 #   Double-click Setup.bat, or:  powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 #   -SkipModels     skip the Docling + Ollama model downloads (already done)
 #   -SkipShortcuts  do not add Start-menu / desktop shortcuts
+#   -SkipGpu        keep CPU-only PyTorch even when an NVIDIA GPU is present
 # Windows PowerShell 5.1 compatible. Installs only for the current user (no admin needed, except installers that
 # winget may run for Python / Ollama if they are missing).
-param([switch]$SkipModels, [switch]$SkipShortcuts)
+param([switch]$SkipModels, [switch]$SkipShortcuts, [switch]$SkipGpu)
 
 # 'Continue', not 'Stop': in Windows PowerShell 5.1 a native program's progress output on stderr (pip, tqdm bars)
 # would otherwise abort the script. Failures are detected from each program's exit code instead.
@@ -45,6 +46,13 @@ if (-not (Test-Path $Py)) { & $base -m venv (Join-Path $App '.venv'); if ($LASTE
 & $Py -m pip install --upgrade pip --quiet
 & $Py -m pip install -r (Join-Path $App 'requirements.txt')
 if ($LASTEXITCODE -ne 0) { throw 'pip install failed (are you online?)' }
+# NVIDIA GPU: the GPU build of PyTorch parses PDF tables about 4x faster (the app falls back to the CPU by itself
+# when the GPU is busy, warm or missing). Needs a driver for CUDA 13; with an older driver the CPU is used.
+if (-not $SkipGpu -and (Get-Command nvidia-smi -ErrorAction SilentlyContinue)) {
+    Write-Host ' NVIDIA GPU found: installing GPU PyTorch for faster PDF parsing (about 2.5 GB, one time)' -ForegroundColor Gray
+    & $Py -m pip install --no-deps --force-reinstall 'torch==2.14.1+cu130' 'torchvision==0.29.1+cu130' --index-url https://download.pytorch.org/whl/cu130
+    if ($LASTEXITCODE -ne 0) { Write-Host ' GPU PyTorch could not be installed: PDF parsing stays on the CPU.' -ForegroundColor Yellow }
+}
 
 # ---------------------------------------------------------------- 3. Docling models (table-aware PDF parsing)
 Step 3 'PDF parsing models (Docling layout + TableFormer, ~700 MB)'

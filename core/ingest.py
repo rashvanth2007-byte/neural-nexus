@@ -24,7 +24,7 @@ from pathlib import Path
 from . import config, store
 from .tokenizer import PART_RE, _is_part, normalize, tokenize
 
-_docling_converter = None
+
 _CAPTION_RE = re.compile(r"^(Table|Figure)\s*\d+\s*[.:]")
 
 
@@ -45,41 +45,111 @@ def _union(boxes):
 
 
 # --------------------------------------------------------------------------- Docling backend
+def full_speed_cpu() -> bool:
+    """Windows 11 runs a windowless pythonw process (the desktop app) as background work (EcoQoS): its threads
+    are kept on the 4 efficiency cores while the 12 performance threads sit idle. Opt this process out, so
+    CPU parsing uses the performance cores. No effect elsewhere."""
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class _Throttle(ctypes.Structure):
+            _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG), ("StateMask", wintypes.ULONG)]
+
+        k32 = ctypes.windll.kernel32
+        k32.GetCurrentProcess.restype = wintypes.HANDLE
+        state = _Throttle(1, 0x1, 0x0)            # PROCESS_POWER_THROTTLING_EXECUTION_SPEED controlled, and off
+        ok = k32.SetProcessInformation(wintypes.HANDLE(k32.GetCurrentProcess()), 4,   # ProcessPowerThrottling
+                                       ctypes.byref(state), ctypes.sizeof(state))
+        return bool(ok)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+full_speed_cpu()
 _docling_lock = threading.Lock()
+_docling_converters: dict[str, object] = {}
+
+GPU_START_MAX_C = 62       # parse on the GPU only from this temperature or cooler (a 78-page parse adds ~14 C)
+GPU_MIN_FREE_MB = 1800     # layout + TableFormer need ~1.6 GB of video memory next to the loaded LLM
+GPU_COOL_WAIT_S = 30       # a warm GPU gets this long to cool before the parse falls back to the CPU
+
+
+def _gpu_state() -> tuple[int | None, int | None]:
+    """(temperature C, free video memory MB) from nvidia-smi, or (None, None)."""
+    import subprocess
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu,memory.free", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=5,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+        t, free = (int(x) for x in out.splitlines()[0].split(","))
+        return t, free
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+def _cuda_ok() -> bool:
+    try:
+        import torch
+        return bool(torch.cuda.is_available())
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def docling_device(log=lambda m: None) -> str:
+    """'cuda' (about 4x faster) when a CUDA GPU is present, cool enough and has room; else 'cpu'.
+    NN_DOCLING_DEVICE=cpu|cuda|auto overrides. Same models and same output on both."""
+    pref = os.environ.get("NN_DOCLING_DEVICE", "auto").lower()
+    if pref == "cpu" or not _cuda_ok():
+        return "cpu"
+    if pref == "cuda":
+        return "cuda"
+    t, free = _gpu_state()
+    deadline = time.monotonic() + GPU_COOL_WAIT_S
+    while t is not None and t > GPU_START_MAX_C and time.monotonic() < deadline:
+        log(f"  GPU at {t} C: waiting for it to cool to {GPU_START_MAX_C} C")
+        time.sleep(3)
+        t, free = _gpu_state()
+    if t is None or t > GPU_START_MAX_C or (free or 0) < GPU_MIN_FREE_MB:
+        log(f"  parsing on the CPU (GPU {t} C, {free} MB free)")
+        return "cpu"
+    return "cuda"
 
 
 def warm_docling() -> None:
     """Load the Docling layout and TableFormer weights now (about 10 s), so the first upload does not wait."""
     from docling.datamodel.base_models import InputFormat
-    _get_docling().initialize_pipeline(InputFormat.PDF)
+    _get_docling("cuda" if _cuda_ok() else "cpu").initialize_pipeline(InputFormat.PDF)
 
 
-def _get_docling():
+def _get_docling(device: str = "cpu"):
     with _docling_lock:                      # the start-up warm-up and an early upload may both get here
-        return _make_docling()
+        if device not in _docling_converters:
+            _docling_converters[device] = _make_docling(device)
+        return _docling_converters[device]
 
 
-def _make_docling():
-    global _docling_converter
-    if _docling_converter is None:
-        from docling.datamodel.base_models import InputFormat
-        from docling.datamodel.pipeline_options import PdfPipelineOptions, TableFormerMode
-        from docling.document_converter import DocumentConverter, PdfFormatOption
+def _make_docling(device: str):
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import PdfPipelineOptions, TableFormerMode
+    from docling.document_converter import DocumentConverter, PdfFormatOption
 
-        art = config.DOCLING_ARTIFACTS if config.DOCLING_ARTIFACTS.exists() else None
-        opts = PdfPipelineOptions(artifacts_path=str(art) if art else None)
-        opts.do_ocr = False
-        opts.do_table_structure = True
-        opts.table_structure_options.mode = TableFormerMode.ACCURATE
-        opts.table_structure_options.do_cell_matching = True
-        try:
-            from docling.datamodel.accelerator_options import AcceleratorDevice, AcceleratorOptions
-            threads = max(1, int(os.environ.get("NN_DOCLING_THREADS", "4")))   # fewer threads = cooler CPU
-            opts.accelerator_options = AcceleratorOptions(num_threads=threads, device=AcceleratorDevice.CPU)
-        except Exception:  # noqa: BLE001  (older docling)
-            pass
-        _docling_converter = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
-    return _docling_converter
+    art = config.DOCLING_ARTIFACTS if config.DOCLING_ARTIFACTS.exists() else None
+    opts = PdfPipelineOptions(artifacts_path=str(art) if art else None)
+    opts.do_ocr = False
+    opts.do_table_structure = True
+    opts.table_structure_options.mode = TableFormerMode.ACCURATE
+    opts.table_structure_options.do_cell_matching = True
+    try:
+        from docling.datamodel.accelerator_options import AcceleratorDevice, AcceleratorOptions
+        threads = max(1, int(os.environ.get("NN_DOCLING_THREADS", "4")))   # fewer threads = cooler CPU
+        dev = AcceleratorDevice.CUDA if device == "cuda" else AcceleratorDevice.CPU
+        opts.accelerator_options = AcceleratorOptions(num_threads=threads, device=dev)
+    except Exception:  # noqa: BLE001  (older docling)
+        pass
+    return DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
 
 
 def _tl_bbox(prov, doc):
@@ -89,11 +159,13 @@ def _tl_bbox(prov, doc):
     return [round(b.l, 1), round(b.t, 1), round(b.r, 1), round(b.b, 1)]
 
 
-def parse_docling(path: Path) -> tuple[list[dict], int]:
+def parse_docling(path: Path, log=lambda m: None) -> tuple[list[dict], int]:
     from docling.datamodel.base_models import ConversionStatus
     from docling_core.types.doc import DocItemLabel, PictureItem, SectionHeaderItem, TableItem, TextItem, TitleItem
 
-    res = _get_docling().convert(str(path))
+    device = docling_device(log)
+    log(f"  parsing with Docling on the {'GPU' if device == 'cuda' else 'CPU'}")
+    res = _get_docling(device).convert(str(path))
     if res.status != ConversionStatus.SUCCESS:          # PARTIAL_SUCCESS silently drops pages
         raise RuntimeError(f"Docling conversion status {res.status}")
     doc = res.document
@@ -673,7 +745,7 @@ def ingest_pdf(path, parser: str = "auto", embed: bool = True, log=print) -> dic
     blocks, pages = [], 0
     if parser in ("auto", "docling"):
         try:
-            blocks, pages = parse_docling(dest)
+            blocks, pages = parse_docling(dest, log)
             used = "docling"
         except Exception as e:  # noqa: BLE001
             if parser == "docling":
