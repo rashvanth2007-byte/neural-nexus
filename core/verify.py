@@ -1266,7 +1266,8 @@ def _echoes(question: str, values: list[tuple[str, Decimal, str | None]]) -> tup
 _WHICH_PIN_Q = re.compile(r"\b(?:which|what)\s+pin\b(?!s)|\bpin\s+number\b(?!s)", re.I)
 
 
-def _check(question: str, answer: str, units: list[dict], chunks: list[dict], q_pins: set):
+def _check(question: str, answer: str, units: list[dict], chunks: list[dict], q_pins: set,
+           pol_out: dict | None = None):
     issues: list[str] = []
     unsupported: list[str] = []
     checked: list[dict] = []
@@ -1429,7 +1430,7 @@ def _check(question: str, answer: str, units: list[dict], chunks: list[dict], q_
     issues += _register_address_issues(question, answer, units)
 
     if yesno:
-        pol_issue = _check_polarity(question, answer, q_pins, q_facts, units, chunks, subjects)
+        pol_issue = _check_polarity(question, answer, q_pins, q_facts, units, chunks, subjects, pol_out)
         word = re.split(r"[,.;]", answer.strip())[0][:24]
         if pol_issue:
             issues.append(pol_issue)
@@ -1860,6 +1861,7 @@ def _circular_issues(question: str, answer: str) -> list[str]:
 def verify(question: str, answer: str, evidence: list[dict], chunks: list[dict], groups: list[dict] | None = None) -> dict:
     """chunks: the retrieved chunks in prompt order ([C1] = chunks[0]). groups: the compared parts
     (retrieve's res["compare"]); when None they are derived from the question's part names and the chunks."""
+    pol_out: dict = {}
     question = question_units(question)
     notes: list[str] = []
     valid: list[dict] = []
@@ -1895,7 +1897,7 @@ def verify(question: str, answer: str, evidence: list[dict], chunks: list[dict],
             units += us
             kept.append(v)
 
-    issues, unsupported, checked = (_check(question, answer, units, chunks, q_pins) if units
+    issues, unsupported, checked = (_check(question, answer, units, chunks, q_pins, pol_out) if units
                                     else (["no usable evidence quote"] + _misquote_hints(question, answer, evidence, chunks,
                                                                                           q_pins), [], []))
     located = False
@@ -1914,7 +1916,7 @@ def verify(question: str, answer: str, evidence: list[dict], chunks: list[dict],
         if not g and not units:
             g = _near_copies(evidence, chunks, q_pins)
         if g:
-            g_issues, g_unsup, g_checked = _check(question, answer, g, chunks, q_pins)
+            g_issues, g_unsup, g_checked = _check(question, answer, g, chunks, q_pins, pol_out)
             if g_issues and not units:
                 issues += [i for i in g_issues if i not in issues]    # why the located row does not answer it either
             if not g_issues:
@@ -1955,7 +1957,8 @@ def verify(question: str, answer: str, evidence: list[dict], chunks: list[dict],
 
     return {"ok": not issues and bool(kept), "issues": issues, "notes": notes, "valid_quotes": kept,
             "unsupported": unsupported, "checked": checked, "located": located,
-            "cited_chunks": sorted({v["chunk_index"] for v in kept}), "use_rows": use_rows(issues)}
+            "cited_chunks": sorted({v["chunk_index"] for v in kept}), "use_rows": use_rows(issues),
+            "no_row": pol_out.get("no_row")}
 
 
 _USE_ROW_RE = re.compile(r"the row \"([^\"]{8,})\" (?:matches the question better|names [A-Z0-9_, /-]+)")
@@ -1975,7 +1978,7 @@ _PRED_SYN = {w: g for g in ({"need", "needs", "needed", "require", "requires", "
              for w in g}
 
 
-def _check_polarity(question, answer, q_pins, q_facts, units, chunks, subjects) -> str | None:
+def _check_polarity(question, answer, q_pins, q_facts, units, chunks, subjects, out: dict | None = None) -> str | None:
     """What evidence a yes or a no needs (the predicate = the question's numbers, hex values, names and content
     words, e.g. 'Does the HDC1080 support a 1 MHz I2C clock?' -> 1 MHz, I2C, support, clock):
     - every answer to a yes/no question starts with Yes or No (or is plainly negative: 'X does not ...');
@@ -2095,6 +2098,9 @@ def _check_polarity(question, answer, q_pins, q_facts, units, chunks, subjects) 
                    for u in neg_cov):
                 return None                                      # a bare denial that says nothing more: 'no' is all of it
             row = re.sub(r"\s+", " ", neg_cov[0]["text"]).strip()[:300]
+            if out is not None and not neg_cov[0]["blank"]:
+                # the model's own quoted row denies the asked thing: generate may answer from that row verbatim
+                out["no_row"] = {"chunk_index": neg_cov[0]["chunk"], "text": neg_cov[0]["text"]}
             return f"'no' must say what the datasheet states, in its words: \"{row}\""
         if pos_full:
             return "'no' contradicts the datasheet row, which states what was asked"

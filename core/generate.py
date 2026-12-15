@@ -11,7 +11,7 @@ from .cite import citation
 from .retrieve import retrieve
 from .tokenizer import extract_entities, find_parts, normalize, specific_entities, tokenize
 from . import codegen
-from .verify import focus_lines, quote_in, strip_page_refs, verify
+from .verify import _NEG_UNIT_RE, _YESNO_Q, focus_lines, quote_in, strip_page_refs, verify
 
 MAX_CALLS = 3          # LLM calls per question: at most 2 verified attempts, plus 1 spare (invalid JSON / second look)
 COMPARE_NUM_PREDICT = 480   # a comparison quotes one row per part: more output than the default budget
@@ -287,6 +287,69 @@ def _use_rows_hint(v: dict) -> str:
     return "\n\nAnswer from this text and quote it as evidence:\n" + "\n".join(f'- "{r[:300]}"' for r in rows)
 
 
+def _yesno_hint(question: str, v: dict) -> str:
+    """Retry of a yes/no answer: say plainly which Yes/No to keep (a small model otherwise flips it or drops it)."""
+    if not _YESNO_Q.match(question):
+        return ""
+    iss = " ".join(v.get("issues") or [])
+    if "'no' must say what the datasheet states" in iss:
+        return "\n\nKeep the answer 'No' and copy that datasheet statement into the answer, in its own words."
+    if "'yes' is not supported" in iss or "'yes' contradicts" in iss:
+        return ("\n\n'Yes' needs a row that states the asked thing itself. If the row the question is about gives a "
+                "different value, range, limit, list or package, the answer is 'No' with what it gives instead.")
+    if "'no' must be backed by the value" in iss:
+        return ("\n\nIf a chunk states the value, range, list or condition the datasheet gives instead, keep 'No' and "
+                "give it in the datasheet's words; otherwise set found=false.")
+    return "\n\nThis is a yes/no question: the answer must start with Yes or No."
+
+
+_YESNO_LOOK = ("This is a yes/no question. Look again at the chunks for the row or sentence about the asked feature: its "
+               "value, range or limit, its list of versions, packages or options, or a statement such as \"must not\", "
+               "\"input-only\" or \"not recommended\". If it shows the asked thing is not so, reply with found=true and "
+               "answer \"No\" with the value or statement it gives instead; if it states the asked thing, answer \"Yes\" "
+               "with it. If no chunk is about the asked feature, keep found=false.")
+
+
+def _denial(text: str) -> str | None:
+    """'No.' plus the datasheet's own negated sentence(s) from a row: 'GPIO pins 34-39 are input-only. These pins do
+    not feature an output driver ...'. A sentence starting 'These/This/It' keeps the sentence before it."""
+    cells = [c.strip() for c in text.split("|") if c.strip()] or [text.strip()]
+    negs = [c for c in cells if _NEG_UNIT_RE.search(normalize(c))]
+    if not negs:
+        return None
+    sents = [x.strip() for x in re.split(r"(?<=[.;])\s+", max(negs, key=len)) if x.strip()]
+    out: list[str] = []
+    for i, x in enumerate(sents):
+        if _NEG_UNIT_RE.search(normalize(x)):
+            if i and re.match(r"(?i)(these|this|it|they|such)\b", x) and sents[i - 1] not in out:
+                out.append(sents[i - 1])
+            out.append(x)
+        if len(out) >= 2:
+            break
+    body = " ".join(out).strip()
+    return f"No. {body}" if body and len(body) <= 400 else None
+
+
+def _rescue_no(question: str, attempts: list[dict], shown) -> tuple[str, dict] | None:
+    """The model answered 'No' and quoted a row that denies the asked thing, but kept its own wording, which the
+    verifier rejects ("'no' must say what the datasheet states, in its words"). Answer 'No' with that row's own
+    negated sentence instead, and verify the result again like any answer. Nothing else is rescued."""
+    for a in attempts:
+        v = a.get("verify") or {}
+        row, ans = v.get("no_row"), a.get("answer") or ""
+        if not row or not re.match(r"^\W*no\b", ans, re.I):
+            continue
+        if any(not i.startswith("'no' must say what the datasheet states") for i in v.get("issues") or []):
+            continue
+        new = _denial(row["text"])
+        if not new:
+            continue
+        v2 = verify(question, new, [{"chunk": row["chunk_index"] + 1, "quote": row["text"]}], shown)
+        if v2["ok"]:
+            return new, v2
+    return None
+
+
 _HEAD_RE = re.compile(r"^\[[^\]]+\]|^(?:\[[^\]]+\]\s*)?(?:Section|Table):.*$", re.M)
 
 
@@ -431,6 +494,26 @@ def answer(question: str, mode: str = "hybrid", model: str | None = None, on_sta
     base = build_messages(question, shown, groups)
     messages = [dict(m) for m in base]
     attempts, gen_stats = [], []
+
+    def verified(ans, v):
+        cites, seen = [], set()
+        for q in v["valid_quotes"]:
+            c = chunks[q["chunk_index"]]
+            key = (c["chunk_id"], q["quote"])
+            if key not in seen:
+                seen.add(key)
+                cites.append(citation(c, q["quote"]))
+        return {"question": question, "status": "verified", "answer": ans, "citations": cites,
+                "latency_ms": int((time.perf_counter() - t0) * 1000), "retrieval": ret,
+                "debug": {"attempts": attempts, "gen": gen_stats, "model": model}}
+
+    def rescued():
+        res = _rescue_no(question, attempts, shown)
+        if not res:
+            return None
+        attempts.append({"answer": res[0], "verify": res[1], "rescued": "denial row"})
+        return verified(*res)
+
     attempt = 0                                     # verified attempts so far (an invalid-JSON reply is not one)
     looked_again = cut_off = False
     for _call in range(MAX_CALLS):
@@ -466,6 +549,15 @@ def answer(question: str, mode: str = "hybrid", model: str | None = None, on_sta
                 messages = messages + [{"role": "assistant", "content": json.dumps(out, ensure_ascii=False)},
                                        {"role": "user", "content": _second_look(quotes, shown)}]
                 continue
+            if (not quotes and not looked_again and attempt == 0 and _YESNO_Q.match(question)
+                    and len(gen_stats) < MAX_CALLS):
+                # yes/no: a small model reads 'the range is 4.5-16 V' as not answering 'does it run from 3.3 V?'
+                looked_again = True
+                messages = messages + [{"role": "assistant", "content": json.dumps(out, ensure_ascii=False)},
+                                       {"role": "user", "content": _YESNO_LOOK}]
+                continue
+            if (res := rescued()):
+                return res
             return _refused(question, "The retrieved passages do not state this explicitly.", "llm-not-found", ret, t0,
                             _closest(chunks), {"attempts": attempts, "gen": gen_stats})
         stage("verify", {"attempt": attempt + 1})
@@ -476,21 +568,17 @@ def answer(question: str, mode: str = "hybrid", model: str | None = None, on_sta
         if not v["ok"] and attempt == 1:
             stage("generate", {"model": model, "attempt": 2, "retry_reason": "; ".join(v["issues"])[:200]})
         if v["ok"]:
-            cites, seen = [], set()
-            for q in v["valid_quotes"]:
-                c = chunks[q["chunk_index"]]
-                key = (c["chunk_id"], q["quote"])
-                if key not in seen:
-                    seen.add(key)
-                    cites.append(citation(c, q["quote"]))
-            return {"question": question, "status": "verified", "answer": ans, "citations": cites,
-                    "latency_ms": int((time.perf_counter() - t0) * 1000), "retrieval": ret,
-                    "debug": {"attempts": attempts, "gen": gen_stats, "model": model}}
+            return verified(ans, v)
+        if (res := rescued()):
+            # the 'No' was right and its quoted row says so: answer in the datasheet's words, no second LLM call
+            return res
         messages = messages + [{"role": "assistant", "content": json.dumps(out, ensure_ascii=False)},
                                {"role": "user", "content": "Verification FAILED: " + "; ".join(v["issues"]) +
                                 ". Copy evidence character for character from the chunks and use only values that "
                                 "appear in it. If the chunks do not explicitly answer the question, set found=false."
-                                + focus + _use_rows_hint(v)}]
+                                + focus + _use_rows_hint(v) + _yesno_hint(question, v)}]
+    if (res := rescued()):
+        return res
     return _refused(question, "The answer could not be verified against the datasheet text, so it is withheld.",
                     "verifier", ret, t0, _closest(chunks), {"attempts": attempts, "gen": gen_stats})
 
