@@ -15,7 +15,7 @@
       "name": "Desktop app (Chrome window)",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/desktop/NeuralNexus.pyw",
+      "program": "${workspaceFolder}/desktop/OffGridAI.pyw",
       "cwd": "${workspaceFolder}"
     },
     {

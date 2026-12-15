@@ -17,7 +17,7 @@ Custom local web app (user choice, 2026-12-08): Python FastAPI server on `localh
 
 ## Product Purpose
 
-Neural Nexus is a 100% offline assistant for IC datasheets. Engineers drop in PDF datasheets and ask pinout, electrical-spec and register questions; the tool answers only from the documents, shows the exact page with the source text highlighted, and says "Not found in the provided datasheets" when the data is absent. Success: every shown answer is correct and traceable; no answer is ever invented.
+OffGrid AI is a 100% offline assistant for IC datasheets. Engineers drop in PDF datasheets and ask pinout, electrical-spec and register questions; the tool answers only from the documents, shows the exact page with the source text highlighted, and says "Not found in the provided datasheets" when the data is absent. Success: every shown answer is correct and traceable; no answer is ever invented.
 
 ## Positioning
 
@@ -42,7 +42,7 @@ Unlike general chat assistants, it never answers from memory and never needs the
 
 ## Brand Commitments
 
-- Name: **Neural Nexus**. No existing logo, colors or typography; identity is delegated (user, 2026-12-08).
+- Name: **OffGrid AI** (renamed from Neural Nexus, user, 2026-12-15; the team keeps the name Neural Nexus). Logo: the OG "broken ring" monogram, `web/logo.svg` (chosen by the user, 2026-12-15). Colors and typography are otherwise delegated (user, 2026-12-08).
 
 ## Evidence on Hand
 

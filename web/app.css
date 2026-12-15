@@ -1,4 +1,4 @@
-/* Neural Nexus - theme.
+/* OffGrid AI - theme.
    Colour roles follow the Okabe-Ito colour-universal-design set, so states stay distinct with red-green colour
    deficiency. Dark (default) for the bench, light for a bright projector. Sky blue = actions, bluish green =
    verified, vermilion = refused, orange = citation labels, yellow = the highlighted source row. */
@@ -132,9 +132,9 @@ kbd {
   padding: 0 1.25rem; background: var(--white); position: relative; z-index: 5;
 }
 .mark { display: flex; align-items: center; gap: 0.65rem; color: var(--ink); text-decoration: none; font: 700 1.2rem/1 var(--f-label); letter-spacing: -0.005em; white-space: nowrap; }
-.mark-glyph { display: grid; gap: 3px; }
-.mark-glyph b { display: block; width: 1.3rem; height: 0.32rem; background: var(--ink); border-radius: 1.5px; }
-.mark-glyph b:nth-child(2) { transform: translateX(0.28rem); background: var(--blue); }
+.mark-glyph { flex: none; width: 2.4rem; height: 1.35rem; overflow: visible; }
+.mark-glyph path { fill: none; stroke: var(--blue); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.mark-glyph circle { fill: var(--ink); }   /* the dropped link; ink, not orange: orange is reserved for state */
 .tabs { display: flex; gap: 0.25rem; }
 .tabs a {
   color: var(--blue); text-decoration: none; font: 600 0.95rem/1 var(--f-label);

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-  <title>Neural Nexus - offline datasheet RAG architecture (VTX-T3-04)</title>
+  <title>OffGrid AI - offline datasheet RAG architecture (VTX-T3-04)</title>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/>
@@ -34,7 +34,7 @@
   <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
 
   <!-- ===== Title ===== -->
-  <text x="40" y="42" class="h1">Neural Nexus · Offline Datasheet &amp; Pinout RAG Assistant</text>
+  <text x="40" y="42" class="h1">OffGrid AI · Offline Datasheet &amp; Pinout RAG Assistant</text>
   <text x="40" y="66" class="sub">VTX-T3-04 · table-preserving chunking + hybrid retrieval · every answer verified against the source and cited by code (page, section, quote, bbox)</text>
 
   <!-- ===== Offline boundary ===== -->

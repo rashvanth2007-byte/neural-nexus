@@ -1,4 +1,4 @@
-"""Neural Nexus local server (PRACTICE BUILD).
+"""OffGrid AI local server (PRACTICE BUILD).
 
 Run:  ..\\.venv\\Scripts\\python -m uvicorn server:app --host 127.0.0.1 --port 8765
 Everything is served from this folder; the browser never fetches anything from the internet.
@@ -27,7 +27,7 @@ from core.generate import answer
 from core.ingest import ingest_pdf
 
 WEB = Path(__file__).resolve().parent / "web"
-app = FastAPI(title="Neural Nexus", docs_url="/api/docs-ui", redoc_url=None)
+app = FastAPI(title="OffGrid AI", docs_url="/api/docs-ui", redoc_url=None)
 
 
 @app.middleware("http")

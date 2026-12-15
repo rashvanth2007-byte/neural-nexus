@@ -1,4 +1,4 @@
-"""Neural Nexus desktop app (Windows): runs the offline server in-process and shows it in its own app window.
+"""OffGrid AI desktop app (Windows): runs the offline server in-process and shows it in its own app window.
 
 Started by the Start-menu / desktop shortcut that desktop/install.ps1 creates (pythonw.exe, so no console).
 Closing the window stops the server. Everything stays on 127.0.0.1; nothing is downloaded.

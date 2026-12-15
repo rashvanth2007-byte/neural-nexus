@@ -1,7 +1,7 @@
-# Neural Nexus - install the offline desktop app for this Windows user (no admin, no internet needed).
+# OffGrid AI - install the offline desktop app for this Windows user (no admin, no internet needed).
 #   powershell -ExecutionPolicy Bypass -File nn-app\desktop\install.ps1
 #   powershell -ExecutionPolicy Bypass -File nn-app\desktop\install.ps1 -Uninstall
-# Adds "Neural Nexus" to the Start menu and the desktop. The app runs from this folder with the project's .venv,
+# Adds "OffGrid AI" to the Start menu and the desktop. The app runs from this folder with the project's .venv,
 # so keep neural-nexus\nn-app where it is (re-run this script if you move it).
 param([switch]$Uninstall)
 
@@ -9,16 +9,22 @@ $ErrorActionPreference = 'Stop'
 $AppDir = Split-Path -Parent $PSScriptRoot          # nn-app
 $Root = $AppDir                                       # .venv lives in the app folder (scripts\setup.ps1)
 $PyW = Join-Path $Root '.venv\Scripts\pythonw.exe'
-$Launcher = Join-Path $PSScriptRoot 'NeuralNexus.pyw'
-$Icon = Join-Path $PSScriptRoot 'NeuralNexus.ico'
+$Launcher = Join-Path $PSScriptRoot 'OffGridAI.pyw'
+$Icon = Join-Path $PSScriptRoot 'OffGridAI.ico'
 $Targets = @(
+    (Join-Path ([Environment]::GetFolderPath('Programs')) 'OffGrid AI.lnk'),
+    (Join-Path ([Environment]::GetFolderPath('Desktop')) 'OffGrid AI.lnk')
+)
+# Shortcuts made before the app was renamed from "Neural Nexus" (they point at the old launcher file).
+$Legacy = @(
     (Join-Path ([Environment]::GetFolderPath('Programs')) 'Neural Nexus.lnk'),
     (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Neural Nexus.lnk')
 )
+foreach ($t in $Legacy) { if (Test-Path $t) { Remove-Item $t -Force; Write-Host " removed old shortcut $t" } }
 
 if ($Uninstall) {
     foreach ($t in $Targets) { if (Test-Path $t) { Remove-Item $t -Force; Write-Host " removed $t" } }
-    Write-Host ' Neural Nexus shortcuts removed. Your datasheets and the project folder were not touched.' -ForegroundColor Green
+    Write-Host ' OffGrid AI shortcuts removed. Your datasheets and the project folder were not touched.' -ForegroundColor Green
     return
 }
 
@@ -33,9 +39,9 @@ foreach ($t in $Targets) {
     $lnk.Arguments = '"' + $Launcher + '"'
     $lnk.WorkingDirectory = $AppDir
     $lnk.IconLocation = $Icon + ',0'
-    $lnk.Description = 'Neural Nexus - offline datasheet assistant'
+    $lnk.Description = 'OffGrid AI - offline datasheet assistant'
     $lnk.Save()
     Write-Host " created $t" -ForegroundColor Green
 }
-Write-Host ' Installed. Open "Neural Nexus" from the Start menu or the desktop.' -ForegroundColor Green
+Write-Host ' Installed. Open "OffGrid AI" from the Start menu or the desktop.' -ForegroundColor Green
 Write-Host ' Closing the app window stops its local server. Log: desktop\last_run.log' -ForegroundColor Gray

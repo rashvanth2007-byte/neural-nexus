@@ -1,4 +1,4 @@
-# Neural Nexus — offline datasheet RAG (VTX-T3-04). PRACTICE BUILD. Python 3.11.
+# OffGrid AI — offline datasheet RAG (VTX-T3-04). PRACTICE BUILD. Python 3.11.
 # Installed by scripts\setup.ps1 (online, once). Manual: py -3.11 -m venv .venv ; .venv\Scripts\pip install -r requirements.txt
 docling>=2.50          # PDF layout + TableFormer table structure, page/bbox provenance (pulls CPU torch on Windows)
 pymupdf>=1.26          # fast fallback parser + page rendering (server renders cited pages to PNG)

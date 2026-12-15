@@ -1,4 +1,4 @@
-# Neural Nexus - start the offline app (PRACTICE BUILD - rehearsal only, the real build happens onsite).
+# OffGrid AI - start the offline app (PRACTICE BUILD - rehearsal only, the real build happens onsite).
 #   powershell -ExecutionPolicy Bypass -File nn-app\scripts\start_app.ps1
 #   powershell -ExecutionPolicy Bypass -File nn-app\scripts\start_app.ps1 -Model qwen2.5:1.5b    # lighter LLM (hot GPU)
 #   powershell -ExecutionPolicy Bypass -File nn-app\scripts\start_app.ps1 -NoBrowser

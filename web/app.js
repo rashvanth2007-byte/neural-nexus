@@ -1,4 +1,4 @@
-/* Neural Nexus - offline datasheet assistant UI. No framework, no network beyond this laptop's own server. */
+/* OffGrid AI - offline datasheet assistant UI. No framework, no network beyond this laptop's own server. */
 "use strict";
 
 const $ = (s, r = document) => r.querySelector(s);

@@ -1,4 +1,6 @@
-# Neural Nexus - offline datasheet & pinout assistant
+<img src="web/logo.svg" alt="OffGrid AI logo" width="72">
+
+# OffGrid AI - offline datasheet & pinout assistant
 
 Ask questions about IC datasheets on a laptop with Wi-Fi **off**. Answers come only from the PDFs you load, with
 `[Document | Page | Table]` citations and the exact source row highlighted on the page. Register tables become
@@ -6,18 +8,18 @@ ready-to-paste **C `#define`** or **Verilog `localparam`** blocks, and anything 
 `NOT FOUND IN PROVIDED DATASHEET`. Built for VELTRAXX 2.0, challenge VTX-T3-04.
 
 ## Install (Windows 10/11)
-1. **Download the setup:** [NeuralNexus-Setup.zip](https://github.com/rashvanth2007-byte/neural-nexus/releases/latest/download/NeuralNexus-Setup.zip)
-2. Unzip it anywhere (for example `Documents\NeuralNexus`).
+1. **Download the setup:** [OffGridAI-Setup.zip](https://github.com/rashvanth2007-byte/neural-nexus/releases/latest/download/OffGridAI-Setup.zip)
+2. Unzip it anywhere (for example into `Documents`); it creates an `OffGridAI` folder.
 3. Double-click **`Setup.bat`**. It needs internet once (about 4 GB: Python packages, PDF-parsing models, the
    local `phi4-mini` model via Ollama) and installs Python 3.11 / Ollama with winget if they are missing.
-4. Open **Neural Nexus** from the Start menu or the desktop. From now on everything runs offline.
+4. Open **OffGrid AI** from the Start menu or the desktop. From now on everything runs offline.
 
-Web version instead of the app window: double-click `Start Neural Nexus.bat` (opens http://127.0.0.1:8765 in Chrome).
+Web version instead of the app window: double-click `Start OffGrid AI.bat` (opens http://127.0.0.1:8765 in Chrome).
 
 Or from PowerShell:
 ```powershell
-irm https://github.com/rashvanth2007-byte/neural-nexus/releases/latest/download/NeuralNexus-Setup.zip -OutFile NeuralNexus-Setup.zip
-Expand-Archive NeuralNexus-Setup.zip -DestinationPath NeuralNexus; cd NeuralNexus; .\Setup.bat
+irm https://github.com/rashvanth2007-byte/neural-nexus/releases/latest/download/OffGridAI-Setup.zip -OutFile OffGridAI-Setup.zip
+Expand-Archive OffGridAI-Setup.zip -DestinationPath .; cd OffGridAI; .\Setup.bat
 ```
 
 **Needs:** Windows 10/11, 16 GB RAM recommended (8 GB works with `-Model qwen2.5:1.5b`), ~6 GB disk.
@@ -33,7 +35,7 @@ points at them.
 | `server.py` | FastAPI server: API + serves `web/` |
 | `core/` | pipeline: ingest (tables + diagram text), retrieve (BM25 + vector), generate, verify, cite, export (C / Verilog), codegen |
 | `web/` | the UI (`index.html`, `app.js`, `app.css`) |
-| `desktop/` | desktop app: `NeuralNexus.pyw` (own Chrome window), `install.ps1` (Start menu + desktop shortcut) |
+| `desktop/` | desktop app: `OffGridAI.pyw` (own Chrome window), `install.ps1` (Start menu + desktop shortcut) |
 | `scripts/start_app.ps1` | start Ollama + server, open Chrome |
 | `tests/` | pytest suite |
 | `data/` | local library (SQLite + uploaded PDFs) |

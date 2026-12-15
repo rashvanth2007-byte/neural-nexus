@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" role="img" aria-label="OffGrid AI">
+  <title>OffGrid AI</title>
+  <!-- Logo A "broken ring": the O is cut open (off the grid), the amber dot is the dropped link, then the G. -->
+  <rect width="130" height="130" rx="24" fill="#0B1220"/>
+  <path d="M61.9 58.5 A19 19 0 1 1 47.3 46.3" fill="none" stroke="#56B4E9" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="44" r="3.5" fill="#E9A13B"/>
+  <path d="M101.4 51.6 A19 19 0 1 0 107 65 L91 65" fill="none" stroke="#56B4E9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

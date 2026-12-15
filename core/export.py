@@ -94,7 +94,7 @@ def items(t: dict, part: str) -> list[dict]:
 
 
 def c_header(t: dict, part: str) -> str:
-    lines = [f"/* {_src(t, part)} */", "/* Generated from the extracted table by Neural Nexus. Values copied verbatim. */"]
+    lines = [f"/* {_src(t, part)} */", "/* Generated from the extracted table by OffGrid AI. Values copied verbatim. */"]
     its = items(t, part)
     for it in its:
         n, k = it["name"], it["kind"]
@@ -120,7 +120,7 @@ def verilog_params(t: dict, part: str) -> str:
         h = f"{v:0{bits // 4}X}"
         return f"{bits}'h" + "_".join(h[i:i + 4] for i in range(0, len(h), 4))
 
-    lines = [f"// {_src(t, part)}", "// Generated from the extracted table by Neural Nexus. Values copied verbatim."]
+    lines = [f"// {_src(t, part)}", "// Generated from the extracted table by OffGrid AI. Values copied verbatim."]
     its = items(t, part)
     for it in its:
         n, k = it["name"], it["kind"]

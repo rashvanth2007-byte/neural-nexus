@@ -1,5 +1,5 @@
 ---
-name: Neural Nexus
+name: OffGrid AI
 description: Offline datasheet assistant set as a labelled parts cabinet; asking pulls the right drawer open at the exact line.
 colors:
   cabinet-blue: "#1E4E9A"
@@ -250,7 +250,7 @@ components:
     padding: "0 1.25rem"
 ---
 
-# Design System: Neural Nexus
+# Design System: OffGrid AI
 
 ## Overview
 
@@ -357,7 +357,7 @@ The system is flat and builds depth from tonal fields. White sits on steel, stee
 
 Corners are small and get smaller as the element gets smaller: 8px for cards and slips, 6px for drawers, rows and the ask input, 5px for controls, 4px for chips and citation numbers, 3px for tags, slips, key caps and check boxes, and 2px for the page raster and highlight bands. Nothing is pill-shaped. The open drawer's front squares its bottom corners (6px 6px 0 0) and the tray picks them up (0 0 6px 6px), so they read as one pulled-out box.
 
-Shapes carry meaning. A page tab is a small notch (radius 3px 3px 0 0) above a body with its top-left corner squared, like an index tab. The drawer pull is a 0.75rem x 2.2rem rounded bar. The shield mark is a clip-path shield. The tick is two borders rotated 45 degrees. Dashed outlines (1.5px, inset by their own width) mean "not yet" or "not settled": pending tags, waiting stamps, the sources-only tag and the drop zone. The wordmark glyph is three stacked bars, with the middle one shifted right in cabinet blue: a drawer pulled out.
+Shapes carry meaning. A page tab is a small notch (radius 3px 3px 0 0) above a body with its top-left corner squared, like an index tab. The drawer pull is a 0.75rem x 2.2rem rounded bar. The shield mark is a clip-path shield. The tick is two borders rotated 45 degrees. Dashed outlines (1.5px, inset by their own width) mean "not yet" or "not settled": pending tags, waiting stamps, the sources-only tag and the drop zone. The wordmark glyph is the OG "broken ring" logo (`web/logo.svg`): an O drawn as a ring cut open at the top right, a small dot in the gap for the dropped link, then a G, all 7-unit round-capped strokes in cabinet blue. In the app header the dot is marker ink, because orange is reserved for state; the standalone logo, favicon and desktop icon (`desktop/OffGridAI.ico`) use an amber dot on a navy tile.
 
 ## Components
 

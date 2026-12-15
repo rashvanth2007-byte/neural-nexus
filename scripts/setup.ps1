@@ -1,4 +1,4 @@
-# Neural Nexus - one-time setup (needs internet ONCE; afterwards the app runs fully offline).
+# OffGrid AI - one-time setup (needs internet ONCE; afterwards the app runs fully offline).
 #   Double-click Setup.bat, or:  powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 #   -SkipModels     skip the Docling + Ollama model downloads (already done)
 #   -SkipShortcuts  do not add Start-menu / desktop shortcuts
@@ -17,7 +17,7 @@ $Models = @('phi4-mini', 'nomic-embed-text')
 function Step($n, $text) { Write-Host ''; Write-Host (" [$n/6] " + $text) -ForegroundColor Cyan }
 function Have($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 
-Write-Host ' Neural Nexus setup - offline datasheet assistant' -ForegroundColor Green
+Write-Host ' OffGrid AI setup - offline datasheet assistant' -ForegroundColor Green
 Write-Host (' Folder: ' + $App) -ForegroundColor Gray
 
 # ---------------------------------------------------------------- 1. Python 3.11
@@ -91,5 +91,5 @@ else { & powershell -ExecutionPolicy Bypass -File (Join-Path $App 'desktop\insta
 
 Write-Host ''
 Write-Host ' Setup complete. You can now turn Wi-Fi off.' -ForegroundColor Green
-Write-Host '   Desktop app : "Neural Nexus" in the Start menu / on the desktop' -ForegroundColor Green
+Write-Host '   Desktop app : "OffGrid AI" in the Start menu / on the desktop' -ForegroundColor Green
 Write-Host '   Web version : scripts\start_app.ps1  ->  http://127.0.0.1:8765 in Chrome' -ForegroundColor Green
