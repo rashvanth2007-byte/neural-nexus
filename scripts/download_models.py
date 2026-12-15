@@ -89,14 +89,13 @@ def main() -> int:
     ART_DIR.mkdir(parents=True, exist_ok=True)
     if "--verify-only" not in sys.argv:
         download()
+    marker = ART_DIR / ".complete"
+    marker.unlink(missing_ok=True)
     ok = verify()
     print("\nRESULT:", "OK - Docling works fully offline from models\\docling" if ok
           else "FAILED - no tables extracted, see messages above")
-
-    print("\nNext, pull the Ollama models (online, once):")
-    for m in OLLAMA_MODELS:
-        print(f"    ollama pull {m}")
-    print("Then check with:  ollama list   and   powershell -File setup\\check_env.ps1")
+    if ok:
+        marker.write_text("download and offline check passed\n", encoding="utf-8")   # scripts/setup.ps1 looks for it
     return 0 if ok else 1
 
 

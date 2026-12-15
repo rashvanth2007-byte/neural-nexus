@@ -6,7 +6,9 @@
 # winget may run for Python / Ollama if they are missing).
 param([switch]$SkipModels, [switch]$SkipShortcuts)
 
-$ErrorActionPreference = 'Stop'
+# 'Continue', not 'Stop': in Windows PowerShell 5.1 a native program's progress output on stderr (pip, tqdm bars)
+# would otherwise abort the script. Failures are detected from each program's exit code instead.
+$ErrorActionPreference = 'Continue'
 $App = Split-Path -Parent $PSScriptRoot
 Set-Location $App
 $Py = Join-Path $App '.venv\Scripts\python.exe'
@@ -39,15 +41,19 @@ Write-Host (' using ' + $(if (Test-Path $Py) { $Py } else { $base })) -Foregroun
 
 # ---------------------------------------------------------------- 2. virtual environment + packages
 Step 2 'Python packages (.venv) - first time takes several minutes'
-if (-not (Test-Path $Py)) { & $base -m venv (Join-Path $App '.venv') }
+if (-not (Test-Path $Py)) { & $base -m venv (Join-Path $App '.venv'); if ($LASTEXITCODE -ne 0) { throw 'Could not create .venv' } }
 & $Py -m pip install --upgrade pip --quiet
 & $Py -m pip install -r (Join-Path $App 'requirements.txt')
 if ($LASTEXITCODE -ne 0) { throw 'pip install failed (are you online?)' }
 
 # ---------------------------------------------------------------- 3. Docling models (table-aware PDF parsing)
 Step 3 'PDF parsing models (Docling layout + TableFormer, ~700 MB)'
-if ($SkipModels -or (Test-Path (Join-Path $App 'models\docling'))) { Write-Host ' already present / skipped' -ForegroundColor Gray }
-else { & $Py (Join-Path $App 'scripts\download_models.py'); if ($LASTEXITCODE -ne 0) { throw 'Docling model download failed' } }
+# models\docling\.complete is written only after a full download + offline test, so a crashed download is retried.
+if ($SkipModels -or (Test-Path (Join-Path $App 'models\docling\.complete'))) { Write-Host ' already present / skipped' -ForegroundColor Gray }
+else {
+    & $Py (Join-Path $App 'scripts\download_models.py')
+    if ($LASTEXITCODE -ne 0) { throw 'PDF model download or offline check failed (are you online?). Run Setup.bat again.' }
+}
 
 # ---------------------------------------------------------------- 4. Ollama + local language model
 Step 4 'Ollama and the local models (phi4-mini ~2.5 GB, nomic-embed-text ~270 MB)'
@@ -66,14 +72,17 @@ if (-not $ollama -or -not (Test-Path $ollama)) {
     $env:OLLAMA_HOST = '127.0.0.1:11434'
     try { $null = Invoke-RestMethod http://127.0.0.1:11434/api/version -TimeoutSec 2 }
     catch { Start-Process -FilePath $ollama -ArgumentList 'serve' -WindowStyle Hidden; Start-Sleep 4 }
-    foreach ($m in $Models) { Write-Host (' pulling ' + $m) -ForegroundColor Gray; & $ollama pull $m }
+    foreach ($m in $Models) {
+        Write-Host (' pulling ' + $m) -ForegroundColor Gray; & $ollama pull $m
+        if ($LASTEXITCODE -ne 0) { Write-Host (' could not pull ' + $m + ' (are you online?)') -ForegroundColor Red }
+    }
 }
 
 # ---------------------------------------------------------------- 5. sample datasheets
 Step 5 'Loading the 3 sample datasheets into the library'
 $db = Join-Path $App 'data\chunks.db'
 if (Test-Path $db) { Write-Host ' library already exists - kept' -ForegroundColor Gray }
-else { & $Py -m core.ingest (Join-Path $App 'testdata\synthetic') }
+else { & $Py -m core.ingest (Join-Path $App 'testdata\synthetic'); if ($LASTEXITCODE -ne 0) { Write-Host ' sample ingest failed - add PDFs from the app instead' -ForegroundColor Yellow } }
 
 # ---------------------------------------------------------------- 6. shortcuts
 Step 6 'Start-menu and desktop shortcuts'
