@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -44,7 +45,21 @@ def _union(boxes):
 
 
 # --------------------------------------------------------------------------- Docling backend
+_docling_lock = threading.Lock()
+
+
+def warm_docling() -> None:
+    """Load the Docling layout and TableFormer weights now (about 10 s), so the first upload does not wait."""
+    from docling.datamodel.base_models import InputFormat
+    _get_docling().initialize_pipeline(InputFormat.PDF)
+
+
 def _get_docling():
+    with _docling_lock:                      # the start-up warm-up and an early upload may both get here
+        return _make_docling()
+
+
+def _make_docling():
     global _docling_converter
     if _docling_converter is None:
         from docling.datamodel.base_models import InputFormat

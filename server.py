@@ -10,6 +10,8 @@ import functools
 import json
 import queue
 import re
+import sys
+import os
 import threading
 import time
 import uuid
@@ -110,6 +112,21 @@ def _public_result(res: dict) -> dict:
         "shield": netguard.stats(),
         "code": res.get("code"),
     }
+
+
+@app.on_event("startup")
+def _warm_parser():
+    """Load the PDF models in the background at start-up: the first datasheet upload then parses at once."""
+    if "pytest" in sys.modules or os.environ.get("NN_NO_WARM"):
+        return
+    from core.ingest import warm_docling
+
+    def work():
+        try:
+            warm_docling()
+        except Exception:  # noqa: BLE001  (no Docling models: uploads fall back to PyMuPDF as before)
+            pass
+    threading.Thread(target=work, daemon=True).start()
 
 
 @app.on_event("startup")
