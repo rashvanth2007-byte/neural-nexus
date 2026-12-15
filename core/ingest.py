@@ -74,7 +74,8 @@ _docling_converters: dict[str, object] = {}
 
 GPU_START_MAX_C = 62       # parse on the GPU only from this temperature or cooler (a 78-page parse adds ~14 C)
 GPU_MIN_FREE_MB = 1800     # layout + TableFormer need ~1.6 GB of video memory next to the loaded LLM
-GPU_COOL_WAIT_S = 30       # a warm GPU gets this long to cool before the parse falls back to the CPU
+GPU_RUN_FREE_MB = 500      # models already on the GPU in this process: room for one parse is enough
+GPU_COOL_WAIT_S = 120      # a warm GPU gets this long to cool before the parse falls back to the CPU (GPU is the default)
 
 
 def _gpu_state() -> tuple[int | None, int | None]:
@@ -112,7 +113,8 @@ def docling_device(log=lambda m: None) -> str:
         log(f"  GPU at {t} C: waiting for it to cool to {GPU_START_MAX_C} C")
         time.sleep(3)
         t, free = _gpu_state()
-    if t is None or t > GPU_START_MAX_C or (free or 0) < GPU_MIN_FREE_MB:
+    need = GPU_RUN_FREE_MB if "cuda" in _docling_converters else GPU_MIN_FREE_MB
+    if t is None or t > GPU_START_MAX_C or (free or 0) < need:
         log(f"  parsing on the CPU (GPU {t} C, {free} MB free)")
         return "cpu"
     return "cuda"
@@ -121,7 +123,7 @@ def docling_device(log=lambda m: None) -> str:
 def warm_docling() -> None:
     """Load the Docling layout and TableFormer weights now (about 10 s), so the first upload does not wait."""
     from docling.datamodel.base_models import InputFormat
-    _get_docling("cuda" if _cuda_ok() else "cpu").initialize_pipeline(InputFormat.PDF)
+    _get_docling(docling_device()).initialize_pipeline(InputFormat.PDF)
 
 
 def _get_docling(device: str = "cpu"):
