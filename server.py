@@ -28,6 +28,16 @@ from core.ingest import ingest_pdf
 
 WEB = Path(__file__).resolve().parent / "web"
 app = FastAPI(title="Neural Nexus", docs_url="/api/docs-ui", redoc_url=None)
+
+
+@app.middleware("http")
+async def _no_stale_ui(request, call_next):
+    """The UI files (/, app.js, app.css) must never come from an old browser cache after an update: without a
+    Cache-Control header browsers cache them heuristically. 'no-cache' still allows 304 revalidation, so it is free."""
+    resp = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
 _ingest_lock = threading.Lock()
 _jobs: dict[str, dict] = {}
 

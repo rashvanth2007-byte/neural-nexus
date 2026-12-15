@@ -16,3 +16,11 @@ def test_wants_code():
 def test_retrieval_query_drops_format_words():
     assert codegen.retrieval_query("Generate a ready-to-paste C #define header for USART_CR1 register") == "USART_CR1 register"
     assert codegen.retrieval_query("Verilog localparam block for CAN_FD_TURBO_EN in TIM2?") == "CAN_FD_TURBO_EN TIM2"
+
+
+def test_ui_files_are_never_served_stale():
+    from fastapi.testclient import TestClient
+    import server
+    c = TestClient(server.app)
+    for path in ("/", "/app.js", "/app.css"):
+        assert c.get(path).headers.get("cache-control") == "no-cache", path
