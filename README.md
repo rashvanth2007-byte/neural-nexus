@@ -3,9 +3,15 @@
 # OffGrid AI - offline datasheet & pinout assistant
 
 Ask questions about IC datasheets on a laptop with Wi-Fi **off**. Answers come only from the PDFs you load, with
-`[Document | Page | Table]` citations and the exact source row highlighted on the page. Register tables become
+`[PDF file | Page X | Table/Section]` citations and the exact source row highlighted on the page. Register tables become
 ready-to-paste **C `#define`** or **Verilog `localparam`** blocks, and anything not in the datasheet gets
 `NOT FOUND IN PROVIDED DATASHEET`. Built for VELTRAXX 2.0, challenge VTX-T3-04.
+
+- **Hybrid retrieval:** BM25 (exact names / hex / part codes) + dense embeddings in a **FAISS** index, fused by RRF.
+- **Exact search:** type a bare `0x40013000`, `LM358` or `TIM1_CR1` to get the matching rows verbatim, cited.
+- **Two or more PDFs:** a question that names no part is answered per datasheet, each value citing its own file.
+- **Pin voltage check:** "Can I connect a 5 V signal to PA5?" reads the pin's I/O structure and the absolute-maximum
+  input row, cites both, and flags a 3.3 V / 5 V conflict (no LLM).
 
 ## Install (Windows 10/11)
 1. **Download the setup:** [OffGridAI-Setup.zip](https://github.com/rashvanth2007-byte/neural-nexus/releases/latest/download/OffGridAI-Setup.zip)
@@ -33,7 +39,7 @@ points at them.
 | Where | What |
 |---|---|
 | `server.py` | FastAPI server: API + serves `web/` |
-| `core/` | pipeline: ingest (tables + diagram text), retrieve (BM25 + vector), generate, verify, cite, export (C / Verilog), codegen |
+| `core/` | pipeline: ingest (tables + diagram text), retrieve (BM25 + FAISS vectors), generate, verify, cite, export (C / Verilog), codegen, pincheck (3.3 V / 5 V) |
 | `web/` | the UI (`index.html`, `app.js`, `app.css`) |
 | `desktop/` | desktop app: `OffGridAI.pyw` (own Chrome window), `install.ps1` (Start menu + desktop shortcut) |
 | `scripts/start_app.ps1` | start Ollama + server, open Chrome |

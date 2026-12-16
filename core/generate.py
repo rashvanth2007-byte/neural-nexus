@@ -7,10 +7,10 @@ import sys
 import time
 
 from . import config, llm
-from .cite import citation
+from .cite import citation, pdf_name
 from .retrieve import retrieve
 from .tokenizer import extract_entities, find_parts, normalize, specific_entities, tokenize
-from . import codegen
+from . import codegen, pincheck
 from .verify import _NEG_UNIT_RE, _YESNO_Q, focus_lines, quote_in, strip_page_refs, verify
 
 MAX_CALLS = 3          # LLM calls per question: at most 2 verified attempts, plus 1 spare (invalid JSON / second look)
@@ -399,7 +399,7 @@ def _refused(question, reason, stage, ret=None, t0=None, closest=None, debug=Non
 
 
 def _closest(chunks, n=2):
-    return [{"doc": c["doc_title"], "page": c["page_start"], "section": c["section"],
+    return [{"doc": c["doc_title"], "file": pdf_name(c), "page": c["page_start"], "section": c["section"],
              "snippet": c["text"][:400], "chunk_id": c["chunk_id"]} for c in chunks[:n]]
 
 
@@ -454,7 +454,128 @@ def _valid_quotes(evidence, chunks) -> list[str]:
     return out
 
 
-def answer(question: str, mode: str = "hybrid", model: str | None = None, on_stage=None) -> dict:
+# A bare search term (VTX-T3-04 CC-03: '0x40013000', 'LM358', 'TIM1_CR1'): show the exact rows, no LLM.
+_BARE = re.compile(r"(?i)^\s*(?:find|search|search\s+for|where\s+is|lookup|look\s+up)?\s*['\"]?"
+                   r"(0x[0-9a-f][0-9a-f_ ]*[0-9a-f]|[A-Z][A-Z0-9]*(?:[_-][A-Z0-9]+)*\d[A-Z0-9_-]*|[A-Z0-9]+_[A-Z0-9_]+)"
+                   r"['\"]?\s*\??\s*$")
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[\s_]+", "", normalize(s or "")).lower()
+
+
+def exact_search(question: str, chunks: list[dict], ret: dict, t0: float, limit: int = 3) -> dict | None:
+    """Bare hex / part code / register name: the top retrieved chunks that literally contain it, with the exact
+    table row (or text line) quoted and cited. Returns None when the question is a real question or nothing matches."""
+    m = _BARE.match(question)
+    if not m:
+        return None
+    term = m.group(1).strip()
+    key = _squash(term)
+    if len(key) < 3:
+        return None
+    from . import store
+    cites, lines = [], []
+    for c in chunks:
+        if key not in _squash(c["text"]):
+            continue
+        quote = None
+        if c.get("type") == "table" and c.get("table_id"):
+            t = store.get_table(c["table_id"]) or {}
+            for row in t.get("rows") or []:
+                if key in _squash(" ".join(row)):
+                    quote = " | ".join(x for x in row if x)
+                    break
+        if not quote:
+            body = [re.sub(r"^\||\|$", "", ln.strip()).strip() for ln in c["text"].split("\n")[1:]
+                    if ln.strip() and not re.match(r"^(Section:|Table:|\|?\s*-{3})", ln.strip())]
+            quote = next((ln for ln in body if key in _squash(ln)), None)
+            if not quote and body:            # the term is in the heading/caption: quote the first content line
+                quote = body[1] if c.get("type") == "table" and len(body) > 1 else body[0]
+        if not quote:
+            continue
+        try:
+            cites.append(citation(c, quote[:MAX_QUOTE_CHARS]))
+        except Exception:  # noqa: BLE001
+            continue
+        lines.append(quote[:200])
+        if len(cites) >= limit:
+            break
+    if not cites:
+        return None
+    first = cites[0]
+    where = f"{first.get('file')} page {first['page']}" + (f", {first['table']}" if first.get("table") else "")
+    return {"question": question, "status": "verified", "stage": "search",
+            "answer": f"Exact match for {term} ({len(cites)} place{'s' if len(cites) != 1 else ''}); first: {lines[0]} "
+                      f"({where}).",
+            "citations": cites, "closest": [], "reason": "",
+            "latency_ms": int((time.perf_counter() - t0) * 1000), "retrieval": ret, "debug": {}}
+
+
+def _pin_check(question, ret, t0, stage) -> dict | None:
+    """Tier B: 3.3 V / 5 V pin-level conflict check from two cited table rows (core/pincheck.py), else None."""
+    ranked = list(dict.fromkeys([c["doc_id"] for c in ret.get("chunks") or []] + list(ret.get("scope") or [])))
+    try:
+        if pincheck.wants_check(question) is None:
+            return None
+        named = (ret.get("entities") or {}).get("parts")
+        has_pin = [d for d in ranked if pincheck._pin_row(question, [d])]
+        if not named and len(has_pin) >= 2:      # same pin name in several loaded datasheets: check each one
+            each = [r for r in (pincheck.check(question, [d], citation) for d in has_pin[:MAX_CLARIFY_PARTS]) if r]
+            if not each:
+                return None
+            pc = dict(each[0])
+            pc["answer"] = " ".join(f"{r['pincheck']['doc']}: {r['answer']}" for r in each)
+            pc["citations"] = [c for r in each for c in r["citations"]]
+            pc["scope_note"] = ("No part was named and this pin exists in several loaded datasheets, so each is "
+                                "checked; every row cites its own PDF file and page.")
+        else:
+            pc = pincheck.check(question, ranked, citation)
+    except Exception:  # noqa: BLE001 - never block the normal answer
+        return None
+    if not pc:
+        return None
+    stage("generate", {"model": "pin voltage check (no LLM)", "attempt": 1})
+    return pc | {"question": question, "closest": [], "reason": "", "retrieval": ret, "debug": {},
+                 "latency_ms": int((time.perf_counter() - t0) * 1000)}
+
+
+MAX_CLARIFY_PARTS = 2          # parts answered side by side when the question names none
+
+
+def _name_part(question: str, title: str) -> str:
+    """'What is the max supply voltage?' + 'NX32F401' -> 'What is the max supply voltage of NX32F401?'"""
+    q = question.rstrip().rstrip("?").rstrip()
+    return f"{q} for {title}" if codegen.wants_code(question) else f"{q} of {title}?"
+
+
+def _per_part(question, titles, mode, model, on_stage, t0) -> dict | None:
+    """One single-part answer per datasheet, joined: 'NX32F401: ... NXS280: ...' with every citation kept."""
+    results = [(t, answer(_name_part(question, t), mode=mode, model=model, on_stage=on_stage, _expanded=True))
+               for t in titles]
+    good = [(t, r) for t, r in results if r.get("status") in ("verified", "code")]
+    if not good:
+        return None
+    if len(results) == 1 or good[0][1].get("status") == "code":
+        res = good[0][1]
+    else:
+        res = dict(good[0][1])
+        res["answer"] = " ".join(f"{t}: {(r['answer'] if r.get('status') == 'verified' else config.NOT_FOUND).rstrip(' .')}."
+                                 for t, r in results)
+        res["citations"] = [c for _t, r in results for c in r.get("citations", [])]
+        dbg = {"attempts": [], "gen": []}
+        for _t, r in results:
+            for k in dbg:
+                dbg[k] += (r.get("debug") or {}).get(k, [])
+        res["debug"] = dbg
+    res["question"] = question
+    res["scope_note"] = (f"No part was named, so this was answered for each loaded datasheet that covers it "
+                         f"({', '.join(titles)}); each value cites its own PDF file and page.")
+    res["latency_ms"] = int((time.perf_counter() - t0) * 1000)
+    return res
+
+
+def answer(question: str, mode: str = "hybrid", model: str | None = None, on_stage=None, _expanded: bool = False) -> dict:
     """on_stage(stage, info) is called as the pipeline advances: retrieve, gate, generate, verify."""
     stage = on_stage or (lambda *_a, **_k: None)
     t0 = time.perf_counter()
@@ -469,9 +590,28 @@ def answer(question: str, mode: str = "hybrid", model: str | None = None, on_sta
                    "n_chunks": len(ret["chunks"]), "scope": ret.get("scope_note", ""), "scope_ids": ret.get("scope", []),
                    "docs_ranked": ret.get("docs_ranked", []),
                    "top": [{"doc_id": c["doc_id"], "page": c["page_start"], "rank": c["rank"]} for c in ret["chunks"]]})
+    if not ret["gate"]["ok"] and ret["gate"]["stage"] == "clarify" and not _expanded:
+        # No part named and several loaded datasheets each answer it (VTX-T3-04 CC-04: two PDFs loaded). Instead of
+        # asking which part, ask the single-part question once per datasheet (best-ranked first) and join the
+        # answers, so every value carries its own [file | page] citation. A code request takes the best one only.
+        titles = list(dict.fromkeys(ret["gate"].get("candidates") or []))[:1 if lang else MAX_CLARIFY_PARTS]
+        merged = _per_part(question, titles, mode, model, on_stage, t0) if titles else None
+        if merged:
+            return merged
+    if not ret["gate"]["ok"] and ret["gate"]["stage"] in ("evidence", "confidence") and not lang:
+        # "Can I connect a 5 V signal to PA5?": 'connect' / 'signal' are not datasheet words, so the key-term gates
+        # fire, but the pin check answers only from the pin's own table row + the abs-max row (a missing pin or part
+        # was already refused by the entity / scope gates above)
+        hit = _pin_check(question, ret, t0, stage)
+        if hit:
+            return hit
     if not ret["gate"]["ok"]:
         return _refused(question, ret["gate"]["reason"], ret["gate"]["stage"], ret, t0)
     chunks = ret["chunks"]
+    hit = exact_search(question, chunks, ret, t0) or (None if lang else _pin_check(question, ret, t0, stage))
+    if hit:
+        stage("generate", {"model": "exact match (no LLM)", "attempt": 1})
+        return hit
     if lang:                                   # live question (2): deterministic code from the table, no LLM
         stage("generate", {"model": "table export (no LLM)", "attempt": 1})
         named = specific_entities(extract_entities(rq))

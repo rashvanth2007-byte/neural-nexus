@@ -97,7 +97,7 @@ def answer_code(question: str, lang: str, ret: dict, t0: float, named: list[str]
     try:
         cit = citation(chunk, _quote(chunk))
     except Exception:  # noqa: BLE001
-        cit = {"doc": d.get("title"), "doc_id": t["doc_id"], "page": t["page_start"], "section": t["section"],
+        cit = {"doc": d.get("title"), "file": d.get("filename"), "doc_id": t["doc_id"], "page": t["page_start"], "section": t["section"],
                "table": t["caption"], "type": "table", "quote": t["caption"], "table_id": t["table_id"]}
     cit["table_id"] = t["table_id"]
     cit["table"] = cit.get("table") or t["caption"]

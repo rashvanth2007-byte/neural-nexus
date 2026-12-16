@@ -28,6 +28,18 @@ def _open(path: str):
     return pymupdf.open(str(p))
 
 
+def pdf_name(chunk: dict) -> str:
+    """The PDF file a chunk came from ('STM32F103.pdf'): the citation label names the FILE (VTX-T3-04 CC-04)."""
+    try:
+        from . import store
+        d = store.get_doc(chunk["doc_id"]) or {}
+        if d.get("filename"):
+            return d["filename"]
+    except Exception:  # noqa: BLE001
+        pass
+    return Path(str(chunk.get("doc_path") or chunk.get("doc_title") or "datasheet.pdf").replace("\\", "/")).name
+
+
 def _pieces(quote: str) -> list[str]:
     parts = re.split(r"\s*\|\s*|\.\.\.|…|\s{2,}", quote)
     parts = [p.strip(" .;:,\"'") for p in parts]
@@ -154,7 +166,7 @@ def citation(chunk: dict, quote: str) -> dict:
         size = [round(rect.width, 1), round(rect.height, 1)]
     except Exception:  # noqa: BLE001
         size = [595.3, 841.9]
-    return {"doc": chunk.get("doc_title"), "doc_id": chunk.get("doc_id"), "doc_path": chunk.get("doc_path"),
+    return {"doc": chunk.get("doc_title"), "file": pdf_name(chunk), "doc_id": chunk.get("doc_id"), "doc_path": chunk.get("doc_path"),
             "page": loc["page"], "page_size": size,
             "section": chunk.get("section"), "table": caption, "type": chunk["type"], "quote": quote,
             "rects": loc["rects"], "region": loc["region"], "chunk_id": chunk["chunk_id"],

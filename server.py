@@ -25,6 +25,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from core import cite, config, export, llm, netguard, store
+from core import index as vindex
 from core.generate import answer
 from core.ingest import ingest_pdf
 
@@ -141,6 +142,7 @@ def _public_result(res: dict) -> dict:
         "llm_ms": sum(g.get("wall_ms", 0) for g in gen),
         "shield": netguard.stats(),
         "code": res.get("code"),
+        "note": res.get("scope_note"),
     }
 
 
@@ -181,7 +183,7 @@ def status():
     return {"shield": netguard.stats(), "ollama": h,
             "models": {"llm": h.get("llm"), "embed": h.get("embed"),
                        "llm_info": _model_info(h.get("llm")), "embed_info": _model_info(h.get("embed"))},
-            "gpu": _gpu(),
+            "gpu": _gpu(), "vector_index": "BM25 + " + ("FAISS" if vindex.faiss is not None else "NumPy") + " vectors",
             "library": {"docs": len(docs), "pages": sum(d["pages"] or 0 for d in docs),
                         "tables": sum(d["n_tables"] or 0 for d in docs), "chunks": sum(d["n_chunks"] or 0 for d in docs)},
             "examples": EXAMPLES, "time": time.strftime("%H:%M:%S")}

@@ -127,11 +127,40 @@ def test_off_topic_is_still_refused_by_the_evidence_gate(four):
     assert not g["ok"] and g["stage"] == "evidence"
 
 
-def test_clarify_refusal_never_calls_the_model(monkeypatch, four):
+def test_clarify_refusal_when_no_per_part_answer_is_verified(monkeypatch, four):
+    """No part named + several datasheets cover it: each part is asked on its own first (VTX-T3-04 CC-04); only
+    when none of those is verified does the clarify refusal come back - and then without an LLM call here."""
+    asked = []
+    monkeypatch.setattr(generate, "_per_part", lambda q, titles, *a: asked.append(titles) or None)
     monkeypatch.setattr(generate.llm, "health", lambda: pytest.fail("no LLM call for a clarify refusal"))
     res = generate.answer("What is the maximum supply voltage?", mode="bm25")
+    assert asked and len(asked[0]) == generate.MAX_CLARIFY_PARTS
     assert res["status"] == "refused" and res["stage"] == "clarify"
     assert res["answer"] == generate.CLARIFY and "Which part do you mean?" in res["reason"]
+
+
+def test_no_part_named_answers_each_datasheet_with_its_own_citation(monkeypatch, four):
+    real = generate.answer
+
+    def fake(question, mode="hybrid", model=None, on_stage=None, _expanded=False):
+        if not _expanded:
+            return real(question, mode=mode, model=model, on_stage=on_stage)
+        part = question.rsplit(" of ", 1)[-1].rstrip("?")
+        return {"question": question, "status": "verified", "answer": f"Max 4.0 V for {part}.",
+                "citations": [{"doc": part, "file": f"{part}.pdf", "page": 3, "quote": "x"}], "debug": {}}
+    monkeypatch.setattr(generate, "answer", fake)
+    res = fake("What is the maximum supply voltage?", mode="bm25")
+    assert res["status"] == "verified" and res["question"] == "What is the maximum supply voltage?"
+    files = [c["file"] for c in res["citations"]]
+    assert len(files) == generate.MAX_CLARIFY_PARTS and len(set(files)) == len(files)
+    for f in files:
+        assert f[:-4] + ": Max 4.0 V" in res["answer"]
+    assert "each value cites its own PDF file" in res["scope_note"]
+
+
+def test_bare_hex_is_an_exact_search():
+    assert generate._BARE.match("0x40013000") and generate._BARE.match("LM358") and generate._BARE.match("TIM1_CR1")
+    assert not generate._BARE.match("What is the supply voltage?") and not generate._BARE.match("VDD")
 
 
 # --------------------------------------------------------------------------- comparison retrieval

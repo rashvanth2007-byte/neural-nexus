@@ -12,3 +12,5 @@ __pycache__/
 # release build output
 /dist/
 /*-Setup.zip
+# local Claude Code launch config
+/.claude/

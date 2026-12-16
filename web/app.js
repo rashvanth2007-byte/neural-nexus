@@ -105,6 +105,7 @@ function renderStatus() {
   $("#s-emb").classList.toggle("warn", !emb);
   $("#s-gpu-wrap").hidden = !st.gpu;
   $("#s-gpu").textContent = st.gpu || "";
+  $("#s-vec").textContent = st.vector_index || "–";
   const L = st.library || {};
   const safe = sh.installed && !ext;
   $("#s-net-dot").className = `dot ${safe ? "dot-ok" : "dot-bad"}`;
@@ -408,7 +409,9 @@ function finishStamps(run, r) {
   } else {
     st.gate = { state: "done" };
     st.generate = { state: r.stage === "llm-not-found" ? "fail" : "done", ms: r.llm_ms, label: r.stage === "llm-not-found" ? "Model: not stated" : st.generate?.label };
-    if (r.status === "code") { st.generate = { state: "done", label: "Table → code" }; st.verify = { state: "done", label: "Copied verbatim" }; }
+    if (r.stage === "pincheck") { st.generate = { state: "done", label: "Pin check · no LLM" }; st.verify = { state: "done", label: "Two rows cited" }; }
+    else if (r.stage === "search") { st.generate = { state: "done", label: "Exact match · no LLM" }; st.verify = { state: "done", label: "Copied verbatim" }; }
+    else if (r.status === "code") { st.generate = { state: "done", label: "Table → code" }; st.verify = { state: "done", label: "Copied verbatim" }; }
     else if (r.status === "verified") st.verify = { state: "done", label: "Verify" };
     else if (r.stage === "verifier") st.verify = { state: "fail", label: "Verify · withheld" };
     else st.verify = { state: "skip" };
@@ -528,7 +531,7 @@ function citeList(r) {
     wrap.append(h("button", { class: "cite", type: "button", "aria-pressed": String(i === S.cite), "data-cite": i, onclick: (e) => { focusTurn(e.currentTarget.closest(".turn")); selectCite(i); } },
       h("span", { class: "n" }, String(i + 1)),
       h("span", {},
-        h("span", { class: "cite-meta" }, h("span", { class: "cite-label" }, "[", h("b", {}, c.doc), ` | Page ${c.page} | ${c.table || c.section || "Text"}]`)),
+        h("span", { class: "cite-meta" }, h("span", { class: "cite-label", title: `${c.doc} datasheet` }, "[", h("b", {}, c.file || c.doc), ` | Page ${c.page} | ${c.table || c.section || "Text"}]`)),
         h("q", {}, minus(quote)))));
   });
   return wrap;
@@ -536,11 +539,12 @@ function citeList(r) {
 
 function renderVerified(r, run) {
   const top = r.citations?.[S.cite] || r.citations?.[0];
-  const big = bigValue(r);
+  const big = r.note ? null : bigValue(r); // one big value would mix datasheets in a per-datasheet answer
   const card = h("article", { class: "slip-card" },
     h("div", { class: "slip-h" }, h("span", { class: "cap" }, headerLabel(r)), h("span", { class: "tag tag-ok tag-lg" }, tick(), "Verified")),
     sentence(r.answer, r.checked),
-    big || (top && top.row) ? h("div", { class: "val" }, big, paramsFor(top)) : null,
+    r.note ? h("p", { class: "ref-why" }, r.note) : null,
+    !r.note && (big || (top && top.row)) ? h("div", { class: "val" }, big, paramsFor(top)) : null,
     citeList(r),
     howChecked(run, checksFor(r)),
     answerActs(r));
@@ -567,6 +571,7 @@ function renderCode(r, run) {
     h("div", { class: "slip-h" }, h("span", { class: "cap" }, headerLabel(r)), h("span", { class: "tag tag-ok tag-lg" }, tick(), "From table")),
     run ? stampRow(run) : null,
     h("p", { class: "sent", style: { marginTop: "1rem" } }, r.answer),
+    r.note ? h("p", { class: "ref-why" }, r.note) : null,
     h("div", { class: "t-tools" }, tabs, acts), pre,
     h("div", { class: "checks", style: { marginTop: "0.6rem" } },
       chk("Values", "copied from the extracted table", "ok"),
@@ -581,7 +586,7 @@ function nearList(items, title) {
   return h("div", {},
     h("p", { class: "cap closest-h" }, title),
     items.map((n) => h("button", { class: "near", type: "button", onclick: () => openPage(docIdByTitle(n.doc), n.page, null, "Closest passage") },
-      h("span", { class: "cite-meta" }, h("span", {}, h("b", {}, n.doc), ` · p.${n.page} · ${n.section || ""}`), svgIcon(ICON_ARROW, "")),
+      h("span", { class: "cite-meta" }, h("span", {}, "[", h("b", {}, n.file || n.doc), ` | Page ${n.page} | ${n.section || "Text"}]`), svgIcon(ICON_ARROW, "")),
       h("p", {}, cleanSnippet(n.snippet)))));
 }
 const docIdByTitle = (t) => (S.docs.find((d) => d.title === t) || {}).doc_id;

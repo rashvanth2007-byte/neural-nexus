@@ -1,4 +1,8 @@
-"""In-memory BM25 + exact NumPy vector index, rebuilt automatically when the SQLite corpus changes."""
+"""In-memory BM25 + FAISS dense vector index, rebuilt automatically when the SQLite corpus changes.
+
+Dense side: FAISS IndexFlatIP over L2-normalised embeddings (exact cosine search; no approximation, so an exact
+register name never drops out because of index quantisation). If faiss is not installed, NumPy does the same maths.
+"""
 from __future__ import annotations
 
 import math
@@ -6,6 +10,11 @@ import threading
 
 import numpy as np
 from rank_bm25 import BM25Okapi
+
+try:
+    import faiss  # dense vector index (spec: FAISS / Chroma / LanceDB)
+except ImportError:  # pragma: no cover - optional, NumPy fallback below
+    faiss = None
 
 from . import store
 from .tokenizer import Vocab, stem, tokenize
@@ -41,7 +50,15 @@ class Index:
         if len(ids):
             mat = mat / np.maximum(np.linalg.norm(mat, axis=1, keepdims=True), 1e-9)
         self.mat = mat
+        self.faiss = None
+        if faiss is not None and len(ids):
+            self.faiss = faiss.IndexFlatIP(mat.shape[1])
+            self.faiss.add(np.ascontiguousarray(mat, dtype=np.float32))
         self.docs = store.list_docs()
+
+    @property
+    def engine(self) -> str:
+        return "FAISS IndexFlatIP (exact cosine)" if self.faiss is not None else "NumPy exact cosine"
 
     @property
     def has_vectors(self) -> bool:
@@ -70,11 +87,15 @@ class Index:
             return [], {}
         q = np.asarray(qvec, dtype=np.float32)
         q = q / max(np.linalg.norm(q), 1e-9)
-        sims = self.mat @ q
+        if self.faiss is not None:
+            sims, ids = self.faiss.search(q.reshape(1, -1).astype(np.float32), self.faiss.ntotal)
+            pairs = ((self.vec_rows[j], s) for j, s in zip(ids[0], sims[0]) if j >= 0)
+        else:
+            pairs = zip(self.vec_rows, self.mat @ q)
         best = {}
-        for row, s in zip(self.vec_rows, sims):
+        for row, s in pairs:
             if row >= 0 and mask[row]:
-                best[int(row)] = float(s)
+                best[int(row)] = max(best.get(int(row), -2.0), float(s))
         order = sorted(best, key=best.get, reverse=True)[:n]
         return order, {i: best[i] for i in order}
 

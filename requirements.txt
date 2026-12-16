@@ -6,6 +6,7 @@ pypdfium2>=4.30        # alternative page renderer (not imported by the current 
 pillow>=10.4
 rank-bm25==0.2.2       # keyword retrieval (exact hex / part numbers / pin names)
 numpy>=1.26
+faiss-cpu>=1.9         # dense vector index (FAISS IndexFlatIP, exact cosine); NumPy fallback if missing
 httpx>=0.27            # talks to Ollama on 127.0.0.1 only
 fastapi==0.165.2       # local web server (practice-build/server.py), pinned to the version in .venv
 uvicorn==0.56.0        # ASGI server: python -m uvicorn server:app --host 127.0.0.1 --port 8765
