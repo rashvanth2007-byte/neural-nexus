@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-09T02:33:23",
+  "when": "2026-12-16T07:09:39",
   "n_questions": 35,
   "n_unanswerable": 7,
   "retrieval_only": false,
@@ -41,11 +41,11 @@
       "n_false_refusals": 0,
       "n_correct_refusals": 7,
       "n_retrieval_only_status": 0,
-      "n_llm_calls": 32,
-      "tokens_per_s_p50": 41.8,
-      "latency_p50_ms_llm": 2642,
-      "latency_p50_ms": 2527,
-      "latency_p95_ms": 4566
+      "n_llm_calls": 34,
+      "tokens_per_s_p50": 41.1,
+      "latency_p50_ms_llm": 2499,
+      "latency_p50_ms": 2320,
+      "latency_p95_ms": 4189
     }
   ],
   "per_question": [
@@ -54,7 +54,11 @@
       "id": "Q01",
       "category": "pinout",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What are the alternate functions of pin PA5 on the NX32F401?",
       "expected": [
         "SPI1_SCK",
@@ -68,7 +72,7 @@
       "answer": "The alternate functions of pin PA5 are SPI1_SCK, TIM2_CH1_ETR, and ADC1_IN5.",
       "reason": null,
       "stage": null,
-      "latency_ms": 14211,
+      "latency_ms": 3450,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -85,8 +89,8 @@
             2
           ],
           "type": "table",
-          "score": 0.052,
-          "bm25_rank": 3,
+          "score": 0.0714,
+          "bm25_rank": 4,
           "vec_rank": 2,
           "cosine": 0.71,
           "coverage": 1.0
@@ -99,8 +103,8 @@
             3
           ],
           "type": "table",
-          "score": 0.0325,
-          "bm25_rank": 2,
+          "score": 0.0521,
+          "bm25_rank": 3,
           "vec_rank": 1,
           "cosine": 0.733,
           "coverage": 0.67
@@ -113,8 +117,8 @@
             2
           ],
           "type": "prose",
-          "score": 0.0323,
-          "bm25_rank": 1,
+          "score": 0.0481,
+          "bm25_rank": 2,
           "vec_rank": 3,
           "cosine": 0.704,
           "coverage": 0.67
@@ -123,28 +127,28 @@
           "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            9,
-            9
+            4,
+            4
           ],
-          "type": "table",
-          "score": 0.0305,
-          "bm25_rank": 5,
-          "vec_rank": 6,
-          "cosine": 0.657,
-          "coverage": 0.0
+          "type": "prose",
+          "score": 0.0458,
+          "bm25_rank": 1,
+          "vec_rank": 17,
+          "cosine": 0.568,
+          "coverage": 0.67
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            4,
-            4
+            9,
+            9
           ],
-          "type": "prose",
-          "score": 0.0294,
-          "bm25_rank": 9,
-          "vec_rank": 7,
-          "cosine": 0.642,
+          "type": "table",
+          "score": 0.0446,
+          "bm25_rank": 8,
+          "vec_rank": 6,
+          "cosine": 0.657,
           "coverage": 0.0
         }
       ],
@@ -164,10 +168,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 13926,
-          "prompt_tokens": 2384,
+          "wall_ms": 3301,
+          "prompt_tokens": 3332,
           "output_tokens": 74,
-          "tokens_per_s": 40.1
+          "tokens_per_s": 40.0
         }
       ],
       "n_llm_calls": 1,
@@ -184,7 +188,11 @@
       "id": "Q02",
       "category": "pinout",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "Which LQFP48 pin number is PA5 on the NX32F401?",
       "expected": [
         "15"
@@ -193,10 +201,10 @@
         2
       ],
       "status": "verified",
-      "answer": "PA5 is pin number 15 on the LQFP48 package.",
+      "answer": "The LQFP48 pin number for PA5 is 15.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2051,
+      "latency_ms": 2469,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -213,7 +221,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0517,
+          "score": 0.0816,
           "bm25_rank": 3,
           "vec_rank": 3,
           "cosine": 0.736,
@@ -227,7 +235,7 @@
             3
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0632,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.77,
@@ -241,7 +249,7 @@
             2
           ],
           "type": "prose",
-          "score": 0.0323,
+          "score": 0.0584,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.747,
@@ -255,7 +263,7 @@
             9
           ],
           "type": "table",
-          "score": 0.0312,
+          "score": 0.0469,
           "bm25_rank": 4,
           "vec_rank": 4,
           "cosine": 0.683,
@@ -269,8 +277,8 @@
             6
           ],
           "type": "table",
-          "score": 0.0297,
-          "bm25_rank": 5,
+          "score": 0.0446,
+          "bm25_rank": 6,
           "vec_rank": 10,
           "cosine": 0.608,
           "coverage": 0.0
@@ -279,7 +287,7 @@
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "PA5 is pin number 15 on the LQFP48 package.",
+          "answer": "The LQFP48 pin number for PA5 is 15.",
           "evidence": [
             {
               "chunk": 1,
@@ -292,10 +300,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 1845,
-          "prompt_tokens": 2552,
-          "output_tokens": 65,
-          "tokens_per_s": 40.6
+          "wall_ms": 2398,
+          "prompt_tokens": 3452,
+          "output_tokens": 82,
+          "tokens_per_s": 40.0
         }
       ],
       "n_llm_calls": 1,
@@ -312,7 +320,11 @@
       "id": "Q03",
       "category": "pinout",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "Is PA5 on the NX32F401 a 5 V tolerant pin? What is its I/O structure?",
       "expected": [
         "TTa"
@@ -321,20 +333,20 @@
         2
       ],
       "status": "verified",
-      "answer": "No, PA5 is not a 5 V tolerant pin; its I/O structure is TTa (3.3 V tolerant I/O directly connected to ADC).",
-      "reason": null,
-      "stage": null,
-      "latency_ms": 2642,
+      "answer": "No. CONFLICT: 5 V on PA5 exceeds its absolute maximum input 4.0 V (I/O structure TTa). Do not connect it directly: use a level shifter or divider to 3.3 V.",
+      "reason": "",
+      "stage": "pincheck",
+      "latency_ms": 37,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 2,
-          "quote": "TTa = 3.3 V tolerant I/O directly connected to ADC"
+          "quote": "15 | PA5 | I/O | TTa | - | SPI1_SCK, TIM2_CH1_ETR, ADC1_IN5"
         },
         {
           "doc": "NX32F401_datasheet.pdf",
-          "page": 2,
-          "quote": "| 15 | PA5 | I/O | TTa | - | SPI1_SCK, TIM2_CH1_ETR, ADC1_IN5 |"
+          "page": 5,
+          "quote": "VIN | Input voltage on TTa pins | VSS - 0.3 | 4.0 | V"
         }
       ],
       "retrieved": [
@@ -346,8 +358,8 @@
             2
           ],
           "type": "table",
-          "score": 0.0517,
-          "bm25_rank": 3,
+          "score": 0.0721,
+          "bm25_rank": 2,
           "vec_rank": 3,
           "cosine": 0.693,
           "coverage": 1.0
@@ -360,7 +372,7 @@
             2
           ],
           "type": "prose",
-          "score": 0.0325,
+          "score": 0.0489,
           "bm25_rank": 1,
           "vec_rank": 2,
           "cosine": 0.714,
@@ -374,8 +386,8 @@
             3
           ],
           "type": "table",
-          "score": 0.0325,
-          "bm25_rank": 2,
+          "score": 0.0521,
+          "bm25_rank": 3,
           "vec_rank": 1,
           "cosine": 0.716,
           "coverage": 0.75
@@ -388,7 +400,7 @@
             6
           ],
           "type": "table",
-          "score": 0.0312,
+          "score": 0.0469,
           "bm25_rank": 4,
           "vec_rank": 4,
           "cosine": 0.685,
@@ -402,7 +414,7 @@
             6
           ],
           "type": "table",
-          "score": 0.0305,
+          "score": 0.0457,
           "bm25_rank": 6,
           "vec_rank": 5,
           "cosine": 0.678,
@@ -410,28 +422,9 @@
         }
       ],
       "verify_issues": [],
-      "attempts": [
-        {
-          "answer": "No, PA5 is not a 5 V tolerant pin; its I/O structure is TTa (3.3 V tolerant I/O directly connected to ADC).",
-          "evidence": [
-            {
-              "chunk": 2,
-              "quote": "TTa = 3.3 V tolerant I/O directly connected to ADC"
-            }
-          ],
-          "issues": [],
-          "ok": true
-        }
-      ],
-      "gen": [
-        {
-          "wall_ms": 2377,
-          "prompt_tokens": 2726,
-          "output_tokens": 69,
-          "tokens_per_s": 40.8
-        }
-      ],
-      "n_llm_calls": 1,
+      "attempts": [],
+      "gen": [],
+      "n_llm_calls": 0,
       "hit5": true,
       "missing_expected": [],
       "correct": true,
@@ -445,7 +438,11 @@
       "id": "Q04",
       "category": "near-miss",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What are the alternate functions of PA15 on the NX32F401?",
       "expected": [
         "JTDI",
@@ -455,10 +452,10 @@
         2
       ],
       "status": "verified",
-      "answer": "The alternate functions of PA15 are JTDI, SPI1_NSS, SPI3_NSS, and TIM2_CH1_ETR.",
+      "answer": "The alternate functions of PA15 are JTDI, SPI1_NSS, SPI3_NSS, TIM2_CH1_ETR.",
       "reason": null,
       "stage": null,
-      "latency_ms": 3347,
+      "latency_ms": 3219,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -475,7 +472,7 @@
             3
           ],
           "type": "table",
-          "score": 0.0517,
+          "score": 0.0676,
           "bm25_rank": 3,
           "vec_rank": 3,
           "cosine": 0.659,
@@ -489,7 +486,7 @@
             2
           ],
           "type": "prose",
-          "score": 0.0506,
+          "score": 0.0668,
           "bm25_rank": 2,
           "vec_rank": 9,
           "cosine": 0.612,
@@ -503,11 +500,11 @@
             4
           ],
           "type": "prose",
-          "score": 0.0489,
+          "score": 0.0653,
           "bm25_rank": 1,
           "vec_rank": 20,
           "cosine": 0.55,
-          "coverage": 0.67
+          "coverage": 1.0
         },
         {
           "rank": 4,
@@ -517,7 +514,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0312,
+          "score": 0.0469,
           "bm25_rank": 4,
           "vec_rank": 4,
           "cosine": 0.653,
@@ -531,17 +528,17 @@
             1
           ],
           "type": "prose",
-          "score": 0.0302,
-          "bm25_rank": 11,
-          "vec_rank": 2,
-          "cosine": 0.685,
+          "score": 0.0164,
+          "bm25_rank": null,
+          "vec_rank": 1,
+          "cosine": 0.69,
           "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The alternate functions of PA15 are JTDI, SPI1_NSS, SPI3_NSS, and TIM2_CH1_ETR.",
+          "answer": "The alternate functions of PA15 are JTDI, SPI1_NSS, SPI3_NSS, TIM2_CH1_ETR.",
           "evidence": [
             {
               "chunk": 1,
@@ -554,10 +551,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 3088,
-          "prompt_tokens": 2367,
-          "output_tokens": 82,
-          "tokens_per_s": 41.0
+          "wall_ms": 3162,
+          "prompt_tokens": 3432,
+          "output_tokens": 70,
+          "tokens_per_s": 40.1
         }
       ],
       "n_llm_calls": 1,
@@ -574,7 +571,11 @@
       "id": "Q05",
       "category": "multi-page-table",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the I/O structure of pin PB9 on NX32F401?",
       "expected": [
         "FT"
@@ -583,15 +584,15 @@
         3
       ],
       "status": "verified",
-      "answer": "The I/O structure of pin PB9 on NX32F401 is 5 V tolerant I/O (FT).",
+      "answer": "The I/O structure of pin PB9 is FT (5 V tolerant I/O).",
       "reason": null,
       "stage": null,
-      "latency_ms": 3959,
+      "latency_ms": 2216,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 2,
-          "quote": "I/O structure: FT = 5 V tolerant I/O; TTa = 3.3 V tolerant I/O directly connected to ADC; TC = standard 3.3 V I/O; B = dedicated BOOT0 pin; RST = bidirectional reset pin with embedded weak pull-up resistor."
+          "quote": "I/O structure: FT = 5 V tolerant I/O"
         },
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -608,7 +609,7 @@
             3
           ],
           "type": "table",
-          "score": 0.0528,
+          "score": 0.0732,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.75,
@@ -622,7 +623,7 @@
             2
           ],
           "type": "prose",
-          "score": 0.032,
+          "score": 0.0481,
           "bm25_rank": 2,
           "vec_rank": 3,
           "cosine": 0.701,
@@ -636,7 +637,7 @@
             2
           ],
           "type": "table",
-          "score": 0.032,
+          "score": 0.0519,
           "bm25_rank": 3,
           "vec_rank": 2,
           "cosine": 0.72,
@@ -646,39 +647,39 @@
           "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            1,
-            1
+            6,
+            6
           ],
-          "type": "prose",
-          "score": 0.0303,
-          "bm25_rank": 8,
-          "vec_rank": 4,
-          "cosine": 0.69,
+          "type": "table",
+          "score": 0.0457,
+          "bm25_rank": 4,
+          "vec_rank": 9,
+          "cosine": 0.649,
           "coverage": 0.33
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            6,
-            6
+            1,
+            1
           ],
-          "type": "table",
-          "score": 0.0303,
-          "bm25_rank": 5,
-          "vec_rank": 7,
-          "cosine": 0.657,
+          "type": "prose",
+          "score": 0.0455,
+          "bm25_rank": 7,
+          "vec_rank": 4,
+          "cosine": 0.69,
           "coverage": 0.33
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The I/O structure of pin PB9 on NX32F401 is 5 V tolerant I/O (FT).",
+          "answer": "The I/O structure of pin PB9 is FT (5 V tolerant I/O).",
           "evidence": [
             {
-              "chunk": 1,
-              "quote": "I/O structure: FT = 5 V tolerant I/O; TTa = 3.3 V tolerant I/O directly connected to ADC; TC = standard 3.3 V I/O; B = dedicated BOOT0 pin; RST = bidirectional reset pin with embedded weak pull-up resistor."
+              "chunk": 4,
+              "quote": "I/O structure: FT = 5 V tolerant I/O"
             }
           ],
           "issues": [],
@@ -687,10 +688,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 3720,
-          "prompt_tokens": 2770,
-          "output_tokens": 107,
-          "tokens_per_s": 40.0
+          "wall_ms": 2152,
+          "prompt_tokens": 3549,
+          "output_tokens": 50,
+          "tokens_per_s": 40.2
         }
       ],
       "n_llm_calls": 1,
@@ -707,7 +708,11 @@
       "id": "Q06",
       "category": "multi-page-table",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What alternate functions does PB8 have on the NX32F401?",
       "expected": [
         "TIM10_CH1",
@@ -717,10 +722,10 @@
         3
       ],
       "status": "verified",
-      "answer": "PB8 has the alternate functions TIM4_CH3, TIM10_CH1, and I2C1_SCL.",
+      "answer": "PB8 has the alternate functions TIM4_CH3, TIM10_CH1, I2C1_SCL.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2900,
+      "latency_ms": 2372,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -737,7 +742,7 @@
             3
           ],
           "type": "table",
-          "score": 0.0523,
+          "score": 0.0687,
           "bm25_rank": 1,
           "vec_rank": 3,
           "cosine": 0.689,
@@ -751,7 +756,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0312,
+          "score": 0.0469,
           "bm25_rank": 4,
           "vec_rank": 4,
           "cosine": 0.681,
@@ -765,8 +770,8 @@
             2
           ],
           "type": "prose",
-          "score": 0.0306,
-          "bm25_rank": 2,
+          "score": 0.0462,
+          "bm25_rank": 3,
           "vec_rank": 9,
           "cosine": 0.627,
           "coverage": 0.67
@@ -775,38 +780,38 @@
           "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            1,
-            1
+            4,
+            4
           ],
           "type": "prose",
-          "score": 0.0302,
-          "bm25_rank": 11,
-          "vec_rank": 2,
-          "cosine": 0.695,
-          "coverage": 0.0
+          "score": 0.0446,
+          "bm25_rank": 2,
+          "vec_rank": 21,
+          "cosine": 0.553,
+          "coverage": 0.67
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            4,
-            4
+            1,
+            1
           ],
           "type": "prose",
-          "score": 0.0301,
-          "bm25_rank": 5,
-          "vec_rank": 8,
-          "cosine": 0.646,
+          "score": 0.0164,
+          "bm25_rank": null,
+          "vec_rank": 1,
+          "cosine": 0.707,
           "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "PB8 has the alternate functions TIM4_CH3, TIM10_CH1, and I2C1_SCL.",
+          "answer": "PB8 has the alternate functions TIM4_CH3, TIM10_CH1, I2C1_SCL.",
           "evidence": [
             {
-              "chunk": 1,
+              "chunk": 3,
               "quote": "PB8 | I/O | FT | - | TIM4_CH3, TIM10_CH1, I2C1_SCL"
             }
           ],
@@ -816,10 +821,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2669,
-          "prompt_tokens": 2313,
-          "output_tokens": 71,
-          "tokens_per_s": 40.9
+          "wall_ms": 2321,
+          "prompt_tokens": 3418,
+          "output_tokens": 70,
+          "tokens_per_s": 40.1
         }
       ],
       "n_llm_calls": 1,
@@ -836,7 +841,11 @@
       "id": "Q07",
       "category": "pinout",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What alternate functions does PB15 have on the NX32F401?",
       "expected": [
         "SPI2_MOSI"
@@ -845,10 +854,10 @@
         2
       ],
       "status": "verified",
-      "answer": "PB15 has the alternate functions TIM1_CH3N, SPI2_MOSI, and RTC_REFIN on the NX32F401.",
+      "answer": "PB15 has the alternate functions TIM1_CH3N, SPI2_MOSI, and RTC_REFIN.",
       "reason": null,
       "stage": null,
-      "latency_ms": 3066,
+      "latency_ms": 2320,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -865,7 +874,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0508,
+          "score": 0.0664,
           "bm25_rank": 4,
           "vec_rank": 6,
           "cosine": 0.655,
@@ -879,8 +888,8 @@
             3
           ],
           "type": "table",
-          "score": 0.0315,
-          "bm25_rank": 2,
+          "score": 0.0471,
+          "bm25_rank": 3,
           "vec_rank": 5,
           "cosine": 0.656,
           "coverage": 0.67
@@ -893,8 +902,8 @@
             2
           ],
           "type": "prose",
-          "score": 0.0309,
-          "bm25_rank": 1,
+          "score": 0.0468,
+          "bm25_rank": 2,
           "vec_rank": 9,
           "cosine": 0.603,
           "coverage": 0.67
@@ -906,32 +915,32 @@
             4,
             4
           ],
-          "type": "table",
-          "score": 0.0304,
-          "bm25_rank": 9,
-          "vec_rank": 3,
-          "cosine": 0.664,
-          "coverage": 0.0
+          "type": "prose",
+          "score": 0.045,
+          "bm25_rank": 1,
+          "vec_rank": 22,
+          "cosine": 0.528,
+          "coverage": 0.67
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            4,
-            4
+            1,
+            1
           ],
           "type": "prose",
-          "score": 0.0303,
-          "bm25_rank": 5,
-          "vec_rank": 7,
-          "cosine": 0.651,
+          "score": 0.0164,
+          "bm25_rank": null,
+          "vec_rank": 1,
+          "cosine": 0.706,
           "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "PB15 has the alternate functions TIM1_CH3N, SPI2_MOSI, and RTC_REFIN on the NX32F401.",
+          "answer": "PB15 has the alternate functions TIM1_CH3N, SPI2_MOSI, and RTC_REFIN.",
           "evidence": [
             {
               "chunk": 1,
@@ -944,10 +953,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2764,
-          "prompt_tokens": 2629,
-          "output_tokens": 73,
-          "tokens_per_s": 40.3
+          "wall_ms": 2265,
+          "prompt_tokens": 3414,
+          "output_tokens": 67,
+          "tokens_per_s": 40.2
         }
       ],
       "n_llm_calls": 1,
@@ -964,7 +973,11 @@
       "id": "Q08",
       "category": "cross-doc",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX16L0_datasheet.pdf",
+      "docs": null,
       "question": "What are the alternate functions of PA5 on the NX16L0?",
       "expected": [
         "LPTIM_IN1"
@@ -973,10 +986,10 @@
         1
       ],
       "status": "verified",
-      "answer": "The alternate functions of PA5 are SPI1_SCK, LPTIM_IN1, and ADC_IN5.",
+      "answer": "The alternate functions of PA5 are SPI1_SCK, LPTIM_IN1, ADC_IN5.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2461,
+      "latency_ms": 2499,
       "citations": [
         {
           "doc": "NX16L0_datasheet.pdf",
@@ -993,7 +1006,7 @@
             1
           ],
           "type": "table",
-          "score": 0.0528,
+          "score": 0.0692,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.663,
@@ -1003,28 +1016,28 @@
           "rank": 2,
           "doc": "NX16L0_datasheet.pdf",
           "pages": [
-            2,
-            2
+            1,
+            1
           ],
-          "type": "table",
-          "score": 0.032,
-          "bm25_rank": 2,
-          "vec_rank": 3,
-          "cosine": 0.602,
+          "type": "prose",
+          "score": 0.0161,
+          "bm25_rank": null,
+          "vec_rank": 2,
+          "cosine": 0.646,
           "coverage": 0.0
         },
         {
           "rank": 3,
           "doc": "NX16L0_datasheet.pdf",
           "pages": [
-            1,
-            1
+            2,
+            2
           ],
-          "type": "prose",
-          "score": 0.032,
-          "bm25_rank": 3,
-          "vec_rank": 2,
-          "cosine": 0.646,
+          "type": "table",
+          "score": 0.0159,
+          "bm25_rank": null,
+          "vec_rank": 3,
+          "cosine": 0.602,
           "coverage": 0.0
         },
         {
@@ -1035,8 +1048,8 @@
             2
           ],
           "type": "table",
-          "score": 0.0312,
-          "bm25_rank": 4,
+          "score": 0.0156,
+          "bm25_rank": null,
           "vec_rank": 4,
           "cosine": 0.575,
           "coverage": 0.0
@@ -1045,7 +1058,7 @@
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The alternate functions of PA5 are SPI1_SCK, LPTIM_IN1, and ADC_IN5.",
+          "answer": "The alternate functions of PA5 are SPI1_SCK, LPTIM_IN1, ADC_IN5.",
           "evidence": [
             {
               "chunk": 1,
@@ -1058,10 +1071,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2180,
-          "prompt_tokens": 1386,
-          "output_tokens": 66,
-          "tokens_per_s": 42.6
+          "wall_ms": 2455,
+          "prompt_tokens": 2278,
+          "output_tokens": 65,
+          "tokens_per_s": 42.0
         }
       ],
       "n_llm_calls": 1,
@@ -1078,7 +1091,11 @@
       "id": "Q09",
       "category": "cross-doc",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX16L0_datasheet.pdf",
+      "docs": null,
       "question": "Is PA5 5V tolerant on the NX16L0?",
       "expected": [
         "FT"
@@ -1087,20 +1104,20 @@
         1
       ],
       "status": "verified",
-      "answer": "Yes, PA5 is FT (5 V tolerant).",
-      "reason": null,
-      "stage": null,
-      "latency_ms": 3035,
+      "answer": "Yes. OK: 5 V on PA5 is within its absolute maximum input 5.5 V (I/O structure FT). Absolute maximum is a damage limit, not an operating level; check VIH/VIL for logic levels.",
+      "reason": "",
+      "stage": "pincheck",
+      "latency_ms": 23,
       "citations": [
         {
           "doc": "NX16L0_datasheet.pdf",
           "page": 1,
-          "quote": "All GPIO pins are 5 V tolerant (FT)."
+          "quote": "11 | PA5 | I/O | FT | SPI1_SCK, LPTIM_IN1, ADC_IN5"
         },
         {
           "doc": "NX16L0_datasheet.pdf",
-          "page": 1,
-          "quote": "| 11 | PA5 | I/O | FT | SPI1_SCK, LPTIM_IN1, ADC_IN5 |"
+          "page": 2,
+          "quote": "VIN | Input voltage on FT pins | VSS - 0.3 | 5.5 | V"
         }
       ],
       "retrieved": [
@@ -1112,7 +1129,7 @@
             1
           ],
           "type": "table",
-          "score": 0.0518,
+          "score": 0.0679,
           "bm25_rank": 2,
           "vec_rank": 4,
           "cosine": 0.569,
@@ -1126,7 +1143,7 @@
             1
           ],
           "type": "prose",
-          "score": 0.0328,
+          "score": 0.0492,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.692,
@@ -1140,11 +1157,11 @@
             2
           ],
           "type": "table",
-          "score": 0.0318,
-          "bm25_rank": 4,
-          "vec_rank": 2,
-          "cosine": 0.616,
-          "coverage": 0.0
+          "score": 0.0476,
+          "bm25_rank": 3,
+          "vec_rank": 3,
+          "cosine": 0.605,
+          "coverage": 0.5
         },
         {
           "rank": 4,
@@ -1154,57 +1171,17 @@
             2
           ],
           "type": "table",
-          "score": 0.0317,
-          "bm25_rank": 3,
-          "vec_rank": 3,
-          "cosine": 0.605,
-          "coverage": 0.5
+          "score": 0.0474,
+          "bm25_rank": 4,
+          "vec_rank": 2,
+          "cosine": 0.616,
+          "coverage": 0.0
         }
       ],
-      "verify_issues": [
-        "'yes' must name the code in the PA5 row that decides it; the row reads \"| 11 | PA5 | I/O | FT | SPI1_SCK, LPTIM_IN1, ADC_IN5 | (FT = 5 V tolerant)\": write for example \"Yes, PA5 is FT (5 V tolerant).\""
-      ],
-      "attempts": [
-        {
-          "answer": "Yes, PA5 is 5V tolerant on the NX16L0.",
-          "evidence": [
-            {
-              "chunk": 2,
-              "quote": "All GPIO pins are 5 V tolerant (FT)."
-            }
-          ],
-          "issues": [
-            "'yes' must name the code in the PA5 row that decides it; the row reads \"| 11 | PA5 | I/O | FT | SPI1_SCK, LPTIM_IN1, ADC_IN5 | (FT = 5 V tolerant)\": write for example \"Yes, PA5 is FT (5 V tolerant).\""
-          ],
-          "ok": false
-        },
-        {
-          "answer": "Yes, PA5 is FT (5 V tolerant).",
-          "evidence": [
-            {
-              "chunk": 2,
-              "quote": "All GPIO pins are 5 V tolerant (FT)."
-            }
-          ],
-          "issues": [],
-          "ok": true
-        }
-      ],
-      "gen": [
-        {
-          "wall_ms": 1424,
-          "prompt_tokens": 1385,
-          "output_tokens": 48,
-          "tokens_per_s": 42.8
-        },
-        {
-          "wall_ms": 1347,
-          "prompt_tokens": 1630,
-          "output_tokens": 49,
-          "tokens_per_s": 42.3
-        }
-      ],
-      "n_llm_calls": 2,
+      "verify_issues": [],
+      "attempts": [],
+      "gen": [],
+      "n_llm_calls": 0,
       "hit5": true,
       "missing_expected": [],
       "correct": true,
@@ -1218,7 +1195,11 @@
       "id": "Q10",
       "category": "pinout",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What does pin 5 SDO do on the NXS280?",
       "expected": [
         "Serial data output"
@@ -1227,15 +1208,15 @@
         4
       ],
       "status": "verified",
-      "answer": "Pin 5 SDO is described as 'Serial data output' in the datasheet.",
+      "answer": "Pin 5 SDO is described as 'Serial data output' and connects to GND for the default address on I²C.",
       "reason": null,
       "stage": null,
-      "latency_ms": 4309,
+      "latency_ms": 3753,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
           "page": 4,
-          "quote": "| 5 | SDO | In/Out | Serial data output | SDO | GND for default address |"
+          "quote": "SDO | Serial data output | SDO | GND for default address"
         }
       ],
       "retrieved": [
@@ -1247,7 +1228,7 @@
             4
           ],
           "type": "table",
-          "score": 0.0325,
+          "score": 0.0627,
           "bm25_rank": 2,
           "vec_rank": 1,
           "cosine": 0.713,
@@ -1261,7 +1242,7 @@
             3
           ],
           "type": "prose",
-          "score": 0.0323,
+          "score": 0.0487,
           "bm25_rank": 1,
           "vec_rank": 3,
           "cosine": 0.679,
@@ -1275,11 +1256,11 @@
             3
           ],
           "type": "prose",
-          "score": 0.032,
+          "score": 0.0479,
           "bm25_rank": 3,
           "vec_rank": 2,
           "cosine": 0.692,
-          "coverage": 0.5
+          "coverage": 0.0
         },
         {
           "rank": 4,
@@ -1289,11 +1270,11 @@
             3
           ],
           "type": "table",
-          "score": 0.031,
+          "score": 0.0466,
           "bm25_rank": 4,
           "vec_rank": 5,
           "cosine": 0.608,
-          "coverage": 0.5
+          "coverage": 0.0
         },
         {
           "rank": 5,
@@ -1303,11 +1284,11 @@
             1
           ],
           "type": "prose",
-          "score": 0.031,
-          "bm25_rank": 5,
+          "score": 0.0156,
+          "bm25_rank": null,
           "vec_rank": 4,
           "cosine": 0.649,
-          "coverage": 0.5
+          "coverage": 0.0
         }
       ],
       "verify_issues": [
@@ -1315,11 +1296,11 @@
       ],
       "attempts": [
         {
-          "answer": "Pin 5 SDO outputs the serial data for the I²C interface, with a default address of 0x76 when connected to GND.",
+          "answer": "Pin 5 SDO outputs serial data and connects to GND for the default address on I²C.",
           "evidence": [
             {
               "chunk": 1,
-              "quote": "| 5 | SDO | In/Out | Serial data output | SDO | GND for default address |"
+              "quote": "5 | SDO | In/Out | Serial data output | SDO | GND for default address"
             }
           ],
           "issues": [
@@ -1328,11 +1309,11 @@
           "ok": false
         },
         {
-          "answer": "Pin 5 SDO is described as 'Serial data output' in the datasheet.",
+          "answer": "Pin 5 SDO is described as 'Serial data output' and connects to GND for the default address on I²C.",
           "evidence": [
             {
               "chunk": 1,
-              "quote": "| 5 | SDO | In/Out | Serial data output | SDO | GND for default address |"
+              "quote": "SDO | Serial data output | SDO | GND for default address"
             }
           ],
           "issues": [],
@@ -1341,16 +1322,16 @@
       ],
       "gen": [
         {
-          "wall_ms": 2339,
-          "prompt_tokens": 1347,
-          "output_tokens": 76,
-          "tokens_per_s": 42.7
+          "wall_ms": 1894,
+          "prompt_tokens": 2247,
+          "output_tokens": 62,
+          "tokens_per_s": 42.3
         },
         {
-          "wall_ms": 1748,
-          "prompt_tokens": 1581,
-          "output_tokens": 68,
-          "tokens_per_s": 43.2
+          "wall_ms": 1806,
+          "prompt_tokens": 2465,
+          "output_tokens": 69,
+          "tokens_per_s": 41.7
         }
       ],
       "n_llm_calls": 2,
@@ -1367,7 +1348,11 @@
       "id": "Q11",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum output current sunk by any I/O pin on the NX32F401?",
       "expected": [
         "25",
@@ -1377,15 +1362,15 @@
         5
       ],
       "status": "verified",
-      "answer": "The maximum output current sunk by any I/O pin on the NX32F401 is 25 mA (IIO, absolute maximum rating).",
+      "answer": "The maximum output current sunk by any I/O pin is 25 mA (IIO).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2669,
+      "latency_ms": 4189,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 5,
-          "quote": "IIO | Output current sunk by any I/O and control pin | 25 | mA"
+          "quote": "IIO | Output current sunk by any I/O and control pin | 25 | mA |"
         }
       ],
       "retrieved": [
@@ -1397,7 +1382,7 @@
             5
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0572,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.763,
@@ -1411,7 +1396,7 @@
             6
           ],
           "type": "table",
-          "score": 0.0323,
+          "score": 0.0524,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.755,
@@ -1425,8 +1410,8 @@
             6
           ],
           "type": "table",
-          "score": 0.0315,
-          "bm25_rank": 4,
+          "score": 0.0516,
+          "bm25_rank": 3,
           "vec_rank": 3,
           "cosine": 0.754,
           "coverage": 0.5
@@ -1436,38 +1421,53 @@
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
             2,
-            2
+            3
           ],
-          "type": "prose",
-          "score": 0.0308,
-          "bm25_rank": 3,
-          "vec_rank": 7,
-          "cosine": 0.707,
-          "coverage": 0.75
+          "type": "table",
+          "score": 0.0531,
+          "bm25_rank": 7,
+          "vec_rank": 4,
+          "cosine": 0.726,
+          "coverage": 0.25
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
             2,
-            3
+            2
           ],
           "type": "table",
-          "score": 0.0306,
-          "bm25_rank": 7,
-          "vec_rank": 4,
-          "cosine": 0.726,
+          "score": 0.0513,
+          "bm25_rank": 10,
+          "vec_rank": 6,
+          "cosine": 0.707,
           "coverage": 0.25
         }
       ],
-      "verify_issues": [],
+      "verify_issues": [
+        "120 mA comes from the row \"| ΣIIO | Total output current sunk by sum of all I/O and control pins | 120 | mA |\", which is a total / sum the question does not ask for; the row \"| IIO | Output current sunk by any I/O and control pin | 25 | mA |\" matches the question better"
+      ],
       "attempts": [
         {
-          "answer": "The maximum output current sunk by any I/O pin on the NX32F401 is 25 mA (IIO, absolute maximum rating).",
+          "answer": "The maximum output current sunk by any I/O pin is Max 120 mA (ΣIIO).",
           "evidence": [
             {
               "chunk": 1,
-              "quote": "IIO | Output current sunk by any I/O and control pin | 25 | mA"
+              "quote": "ΣIIO | Total output current sunk by sum of all I/O and control pins | 120 | mA"
+            }
+          ],
+          "issues": [
+            "120 mA comes from the row \"| ΣIIO | Total output current sunk by sum of all I/O and control pins | 120 | mA |\", which is a total / sum the question does not ask for; the row \"| IIO | Output current sunk by any I/O and control pin | 25 | mA |\" matches the question better"
+          ],
+          "ok": false
+        },
+        {
+          "answer": "The maximum output current sunk by any I/O pin is 25 mA (IIO).",
+          "evidence": [
+            {
+              "chunk": 1,
+              "quote": "IIO | Output current sunk by any I/O and control pin | 25 | mA |"
             }
           ],
           "issues": [],
@@ -1476,13 +1476,19 @@
       ],
       "gen": [
         {
-          "wall_ms": 2471,
-          "prompt_tokens": 1906,
-          "output_tokens": 69,
-          "tokens_per_s": 41.0
+          "wall_ms": 2265,
+          "prompt_tokens": 3637,
+          "output_tokens": 67,
+          "tokens_per_s": 39.7
+        },
+        {
+          "wall_ms": 1853,
+          "prompt_tokens": 3856,
+          "output_tokens": 66,
+          "tokens_per_s": 39.3
         }
       ],
-      "n_llm_calls": 1,
+      "n_llm_calls": 2,
       "hit5": true,
       "missing_expected": [],
       "correct": true,
@@ -1496,7 +1502,11 @@
       "id": "Q12",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the max current on GPIO pin PA5 of the NX32F401?",
       "expected": [
         "25",
@@ -1506,15 +1516,15 @@
         5
       ],
       "status": "verified",
-      "answer": "The maximum current that can be sunk by GPIO pin PA5 is 25 mA (IIO, absolute maximum rating).",
+      "answer": "The maximum current on GPIO pin PA5 is Max -25 mA (IIO).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2747,
+      "latency_ms": 2595,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 5,
-          "quote": "IIO | Output current sunk by any I/O and control pin | 25 | mA"
+          "quote": "IIO | Output current sourced by any I/O and control pin | -25 | mA"
         }
       ],
       "retrieved": [
@@ -1526,8 +1536,8 @@
             2
           ],
           "type": "table",
-          "score": 0.0496,
-          "bm25_rank": 6,
+          "score": 0.0724,
+          "bm25_rank": 5,
           "vec_rank": 9,
           "cosine": 0.661,
           "coverage": 0.67
@@ -1540,8 +1550,8 @@
             5
           ],
           "type": "table",
-          "score": 0.032,
-          "bm25_rank": 2,
+          "score": 0.0527,
+          "bm25_rank": 1,
           "vec_rank": 3,
           "cosine": 0.698,
           "coverage": 0.67
@@ -1554,8 +1564,8 @@
             6
           ],
           "type": "table",
-          "score": 0.0311,
-          "bm25_rank": 1,
+          "score": 0.055,
+          "bm25_rank": 2,
           "vec_rank": 8,
           "cosine": 0.674,
           "coverage": 0.67
@@ -1568,7 +1578,7 @@
             6
           ],
           "type": "table",
-          "score": 0.031,
+          "score": 0.0549,
           "bm25_rank": 3,
           "vec_rank": 6,
           "cosine": 0.676,
@@ -1578,25 +1588,25 @@
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            1,
-            1
+            2,
+            3
           ],
-          "type": "prose",
-          "score": 0.0305,
-          "bm25_rank": 11,
-          "vec_rank": 1,
-          "cosine": 0.71,
+          "type": "table",
+          "score": 0.0519,
+          "bm25_rank": 8,
+          "vec_rank": 5,
+          "cosine": 0.681,
           "coverage": 0.33
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The maximum current that can be sunk by GPIO pin PA5 is 25 mA (IIO, absolute maximum rating).",
+          "answer": "The maximum current on GPIO pin PA5 is Max -25 mA (IIO).",
           "evidence": [
             {
-              "chunk": 1,
-              "quote": "IIO | Output current sunk by any I/O and control pin | 25 | mA"
+              "chunk": 5,
+              "quote": "IIO | Output current sourced by any I/O and control pin | -25 | mA"
             }
           ],
           "issues": [],
@@ -1605,10 +1615,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2515,
-          "prompt_tokens": 2608,
-          "output_tokens": 65,
-          "tokens_per_s": 39.5
+          "wall_ms": 2518,
+          "prompt_tokens": 3659,
+          "output_tokens": 58,
+          "tokens_per_s": 39.6
         }
       ],
       "n_llm_calls": 1,
@@ -1625,7 +1635,11 @@
       "id": "Q13",
       "category": "cross-doc",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX16L0_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum output current sunk by any I/O pin on the NX16L0?",
       "expected": [
         "8",
@@ -1635,10 +1649,10 @@
         2
       ],
       "status": "verified",
-      "answer": "The maximum output current sunk by any I/O pin on the NX16L0 is 8 mA (IIO, absolute maximum rating).",
+      "answer": "The maximum output current sunk by any I/O pin is 8 mA (IIO).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2527,
+      "latency_ms": 2259,
       "citations": [
         {
           "doc": "NX16L0_datasheet.pdf",
@@ -1655,7 +1669,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0325,
+          "score": 0.0529,
           "bm25_rank": 1,
           "vec_rank": 2,
           "cosine": 0.745,
@@ -1668,12 +1682,12 @@
             1,
             1
           ],
-          "type": "prose",
-          "score": 0.0325,
-          "bm25_rank": 2,
-          "vec_rank": 1,
-          "cosine": 0.748,
-          "coverage": 0.5
+          "type": "table",
+          "score": 0.0556,
+          "bm25_rank": 3,
+          "vec_rank": 3,
+          "cosine": 0.726,
+          "coverage": 0.25
         },
         {
           "rank": 3,
@@ -1682,12 +1696,12 @@
             1,
             1
           ],
-          "type": "table",
-          "score": 0.0317,
-          "bm25_rank": 3,
-          "vec_rank": 3,
-          "cosine": 0.726,
-          "coverage": 0.25
+          "type": "prose",
+          "score": 0.0567,
+          "bm25_rank": 2,
+          "vec_rank": 1,
+          "cosine": 0.748,
+          "coverage": 0.5
         },
         {
           "rank": 4,
@@ -1697,8 +1711,8 @@
             2
           ],
           "type": "table",
-          "score": 0.0312,
-          "bm25_rank": 4,
+          "score": 0.0196,
+          "bm25_rank": null,
           "vec_rank": 4,
           "cosine": 0.686,
           "coverage": 0.0
@@ -1707,7 +1721,7 @@
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The maximum output current sunk by any I/O pin on the NX16L0 is 8 mA (IIO, absolute maximum rating).",
+          "answer": "The maximum output current sunk by any I/O pin is 8 mA (IIO).",
           "evidence": [
             {
               "chunk": 1,
@@ -1720,10 +1734,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2328,
-          "prompt_tokens": 1306,
-          "output_tokens": 71,
-          "tokens_per_s": 42.3
+          "wall_ms": 2219,
+          "prompt_tokens": 2250,
+          "output_tokens": 61,
+          "tokens_per_s": 42.1
         }
       ],
       "n_llm_calls": 1,
@@ -1740,7 +1754,11 @@
       "id": "Q14",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the absolute maximum supply voltage VDD of the NX32F401?",
       "expected": [
         "4.0",
@@ -1750,10 +1768,10 @@
         5
       ],
       "status": "verified",
-      "answer": "The absolute maximum supply voltage VDD is 4.0 V",
+      "answer": "The absolute maximum supply voltage VDD is 4.0 V (Min, Max).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2513,
+      "latency_ms": 2788,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -1770,7 +1788,7 @@
             5
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0572,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.792,
@@ -1784,59 +1802,59 @@
             6
           ],
           "type": "table",
-          "score": 0.0315,
+          "score": 0.0516,
           "bm25_rank": 2,
           "vec_rank": 5,
           "cosine": 0.712,
-          "coverage": 0.67
+          "coverage": 1.0
         },
         {
           "rank": 3,
-          "doc": "NX32F401_datasheet.pdf",
-          "pages": [
-            5,
-            5
-          ],
-          "type": "table",
-          "score": 0.0315,
-          "bm25_rank": 5,
-          "vec_rank": 2,
-          "cosine": 0.77,
-          "coverage": 0.67
-        },
-        {
-          "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
             6,
             6
           ],
           "type": "table",
-          "score": 0.0315,
+          "score": 0.0511,
           "bm25_rank": 4,
           "vec_rank": 3,
           "cosine": 0.763,
-          "coverage": 0.67
+          "coverage": 1.0
         },
         {
-          "rank": 5,
+          "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
             5,
             5
           ],
+          "type": "table",
+          "score": 0.0549,
+          "bm25_rank": 5,
+          "vec_rank": 2,
+          "cosine": 0.77,
+          "coverage": 1.0
+        },
+        {
+          "rank": 5,
+          "doc": "NX32F401_datasheet.pdf",
+          "pages": [
+            1,
+            1
+          ],
           "type": "prose",
-          "score": 0.031,
-          "bm25_rank": 3,
-          "vec_rank": 6,
-          "cosine": 0.71,
-          "coverage": 0.0
+          "score": 0.0526,
+          "bm25_rank": 7,
+          "vec_rank": 8,
+          "cosine": 0.686,
+          "coverage": 0.67
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The absolute maximum supply voltage VDD is 4.0 V",
+          "answer": "The absolute maximum supply voltage VDD is 4.0 V (Min, Max).",
           "evidence": [
             {
               "chunk": 1,
@@ -1849,10 +1867,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2315,
-          "prompt_tokens": 1675,
-          "output_tokens": 67,
-          "tokens_per_s": 41.0
+          "wall_ms": 2710,
+          "prompt_tokens": 2763,
+          "output_tokens": 78,
+          "tokens_per_s": 41.1
         }
       ],
       "n_llm_calls": 1,
@@ -1869,7 +1887,11 @@
       "id": "Q15",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the weak pull-up resistor value on NX32F401 I/O pins?",
       "expected": [
         "40",
@@ -1879,10 +1901,10 @@
         6
       ],
       "status": "verified",
-      "answer": "The typical weak pull-up resistor value on NX32F401 I/O pins is 40 kΩ.",
+      "answer": "The typical weak pull-up resistor value is 40 kΩ (Typ, RPU, VIN = VSS).",
       "reason": null,
       "stage": null,
-      "latency_ms": 4566,
+      "latency_ms": 4148,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -1899,7 +1921,7 @@
             6
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0492,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.736,
@@ -1913,7 +1935,7 @@
             2
           ],
           "type": "prose",
-          "score": 0.0323,
+          "score": 0.0484,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.73,
@@ -1927,7 +1949,7 @@
             5
           ],
           "type": "table",
-          "score": 0.0313,
+          "score": 0.0471,
           "bm25_rank": 3,
           "vec_rank": 5,
           "cosine": 0.685,
@@ -1941,7 +1963,7 @@
             1
           ],
           "type": "prose",
-          "score": 0.0301,
+          "score": 0.0537,
           "bm25_rank": 4,
           "vec_rank": 9,
           "cosine": 0.657,
@@ -1951,15 +1973,15 @@
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            9,
-            9
+            1,
+            1
           ],
-          "type": "table",
-          "score": 0.0299,
-          "bm25_rank": 7,
-          "vec_rank": 7,
-          "cosine": 0.674,
-          "coverage": 0.0
+          "type": "prose",
+          "score": 0.0513,
+          "bm25_rank": 10,
+          "vec_rank": 8,
+          "cosine": 0.672,
+          "coverage": 0.2
         }
       ],
       "verify_issues": [
@@ -1967,7 +1989,7 @@
       ],
       "attempts": [
         {
-          "answer": "The weak pull-up resistor value on NX32F401 I/O pins is 30 kΩ.",
+          "answer": "The weak pull-up resistor value is 30 kΩ (RPU, VIN = VSS).",
           "evidence": [
             {
               "chunk": 1,
@@ -1980,7 +2002,7 @@
           "ok": false
         },
         {
-          "answer": "The typical weak pull-up resistor value on NX32F401 I/O pins is 40 kΩ.",
+          "answer": "The typical weak pull-up resistor value is 40 kΩ (Typ, RPU, VIN = VSS).",
           "evidence": [
             {
               "chunk": 1,
@@ -1993,16 +2015,16 @@
       ],
       "gen": [
         {
-          "wall_ms": 2281,
-          "prompt_tokens": 1710,
+          "wall_ms": 2093,
+          "prompt_tokens": 2581,
           "output_tokens": 66,
-          "tokens_per_s": 41.9
+          "tokens_per_s": 41.4
         },
         {
-          "wall_ms": 2060,
-          "prompt_tokens": 1891,
-          "output_tokens": 79,
-          "tokens_per_s": 42.0
+          "wall_ms": 1994,
+          "prompt_tokens": 2756,
+          "output_tokens": 75,
+          "tokens_per_s": 40.5
         }
       ],
       "n_llm_calls": 2,
@@ -2019,7 +2041,11 @@
       "id": "Q16",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the operating supply voltage range of the NXS280 VDD?",
       "expected": [
         "1.71",
@@ -2029,15 +2055,15 @@
         1
       ],
       "status": "verified",
-      "answer": "The operating supply voltage range of the NXS280 VDD is from 1.71 V to 3.6 V.",
+      "answer": "The operating supply voltage range of VDD is 1.71 V to 3.6 V.",
       "reason": null,
       "stage": null,
-      "latency_ms": 3092,
+      "latency_ms": 2289,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
           "page": 1,
-          "quote": "Supply voltage VDD 1.71 V to 3.6 V; interface supply VDDIO 1.2 V to 3.6 V"
+          "quote": "Supply voltage VDD 1.71 V to 3.6 V"
         }
       ],
       "retrieved": [
@@ -2049,7 +2075,7 @@
             1
           ],
           "type": "table",
-          "score": 0.0325,
+          "score": 0.0527,
           "bm25_rank": 2,
           "vec_rank": 1,
           "cosine": 0.783,
@@ -2059,29 +2085,29 @@
           "rank": 2,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            1,
-            1
+            3,
+            3
           ],
-          "type": "prose",
-          "score": 0.0323,
-          "bm25_rank": 1,
-          "vec_rank": 3,
-          "cosine": 0.77,
-          "coverage": 1.0
+          "type": "table",
+          "score": 0.0514,
+          "bm25_rank": 4,
+          "vec_rank": 2,
+          "cosine": 0.78,
+          "coverage": 0.75
         },
         {
           "rank": 3,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            3,
-            3
+            4,
+            4
           ],
           "type": "table",
-          "score": 0.0318,
-          "bm25_rank": 4,
-          "vec_rank": 2,
-          "cosine": 0.78,
-          "coverage": 0.8
+          "score": 0.0507,
+          "bm25_rank": 3,
+          "vec_rank": 7,
+          "cosine": 0.666,
+          "coverage": 0.75
         },
         {
           "rank": 4,
@@ -2091,35 +2117,35 @@
             1
           ],
           "type": "prose",
-          "score": 0.031,
-          "bm25_rank": 5,
-          "vec_rank": 4,
-          "cosine": 0.744,
-          "coverage": 0.8
+          "score": 0.0567,
+          "bm25_rank": 1,
+          "vec_rank": 3,
+          "cosine": 0.77,
+          "coverage": 1.0
         },
         {
           "rank": 5,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            4,
-            4
+            1,
+            1
           ],
-          "type": "table",
-          "score": 0.0308,
-          "bm25_rank": 3,
-          "vec_rank": 7,
-          "cosine": 0.666,
-          "coverage": 0.8
+          "type": "prose",
+          "score": 0.0464,
+          "bm25_rank": 5,
+          "vec_rank": 4,
+          "cosine": 0.744,
+          "coverage": 1.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The operating supply voltage range of the NXS280 VDD is from 1.71 V to 3.6 V.",
+          "answer": "The operating supply voltage range of VDD is 1.71 V to 3.6 V.",
           "evidence": [
             {
-              "chunk": 1,
-              "quote": "Supply voltage VDD 1.71 V to 3.6 V; interface supply VDDIO 1.2 V to 3.6 V"
+              "chunk": 3,
+              "quote": "Supply voltage VDD 1.71 V to 3.6 V"
             }
           ],
           "issues": [],
@@ -2128,10 +2154,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2889,
-          "prompt_tokens": 2035,
-          "output_tokens": 79,
-          "tokens_per_s": 41.3
+          "wall_ms": 2250,
+          "prompt_tokens": 2929,
+          "output_tokens": 57,
+          "tokens_per_s": 41.0
         }
       ],
       "n_llm_calls": 1,
@@ -2148,7 +2174,11 @@
       "id": "Q17",
       "category": "multi-page-table",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the absolute pressure accuracy of the NXS280?",
       "expected": [
         "1.0",
@@ -2158,10 +2188,10 @@
         1
       ],
       "status": "verified",
-      "answer": "The absolute pressure accuracy of the NXS280 is ±1.0 hPa (Pabs, absolute accuracy pressure).",
+      "answer": "The absolute pressure accuracy is ±1.0 hPa (Pabs).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2325,
+      "latency_ms": 2552,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
@@ -2178,7 +2208,7 @@
             1
           ],
           "type": "table",
-          "score": 0.0323,
+          "score": 0.0527,
           "bm25_rank": 1,
           "vec_rank": 3,
           "cosine": 0.68,
@@ -2188,43 +2218,43 @@
           "rank": 2,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            1,
-            1
+            3,
+            3
           ],
-          "type": "prose",
-          "score": 0.0323,
-          "bm25_rank": 3,
-          "vec_rank": 1,
-          "cosine": 0.748,
-          "coverage": 0.67
+          "type": "table",
+          "score": 0.0564,
+          "bm25_rank": 2,
+          "vec_rank": 2,
+          "cosine": 0.722,
+          "coverage": 0.5
         },
         {
           "rank": 3,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            3,
-            3
+            4,
+            4
           ],
           "type": "table",
-          "score": 0.0323,
-          "bm25_rank": 2,
-          "vec_rank": 2,
-          "cosine": 0.722,
-          "coverage": 0.67
+          "score": 0.05,
+          "bm25_rank": 4,
+          "vec_rank": 8,
+          "cosine": 0.557,
+          "coverage": 0.5
         },
         {
           "rank": 4,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            3,
-            3
+            1,
+            1
           ],
           "type": "prose",
-          "score": 0.0308,
-          "bm25_rank": 4,
-          "vec_rank": 6,
-          "cosine": 0.626,
-          "coverage": 0.33
+          "score": 0.0561,
+          "bm25_rank": 3,
+          "vec_rank": 1,
+          "cosine": 0.748,
+          "coverage": 0.5
         },
         {
           "rank": 5,
@@ -2234,20 +2264,20 @@
             2
           ],
           "type": "table",
-          "score": 0.0306,
-          "bm25_rank": 7,
+          "score": 0.0196,
+          "bm25_rank": null,
           "vec_rank": 4,
           "cosine": 0.655,
-          "coverage": 0.33
+          "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The absolute pressure accuracy of the NXS280 is ±1.0 hPa (Pabs, absolute accuracy pressure).",
+          "answer": "The absolute pressure accuracy is ±1.0 hPa (Pabs).",
           "evidence": [
             {
-              "chunk": 1,
+              "chunk": 3,
               "quote": "Absolute accuracy pressure | Pabs | 300…1100 hPa, 0…65 °C | - | ±1.0 | - | hPa"
             }
           ],
@@ -2257,10 +2287,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2103,
-          "prompt_tokens": 1868,
-          "output_tokens": 78,
-          "tokens_per_s": 40.9
+          "wall_ms": 2433,
+          "prompt_tokens": 2990,
+          "output_tokens": 69,
+          "tokens_per_s": 40.8
         }
       ],
       "n_llm_calls": 1,
@@ -2277,7 +2307,11 @@
       "id": "Q18",
       "category": "multi-page-table",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum SPI clock frequency of the NXS280?",
       "expected": [
         "10",
@@ -2287,15 +2321,15 @@
         2
       ],
       "status": "verified",
-      "answer": "The maximum SPI clock frequency of the NXS280 is 10 MHz (fSPI).",
+      "answer": "The maximum SPI clock frequency is 10 MHz (fSPI).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2077,
+      "latency_ms": 1673,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
           "page": 2,
-          "quote": "fSPI | SPI clock frequency | - | - | - | 10 | MHz"
+          "quote": "fSPI | - | - | - | - | 10 | MHz"
         }
       ],
       "retrieved": [
@@ -2307,7 +2341,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0532,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.77,
@@ -2317,15 +2351,15 @@
           "rank": 2,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            1,
-            1
+            4,
+            4
           ],
-          "type": "prose",
-          "score": 0.0318,
-          "bm25_rank": 4,
-          "vec_rank": 2,
-          "cosine": 0.726,
-          "coverage": 0.75
+          "type": "table",
+          "score": 0.0514,
+          "bm25_rank": 2,
+          "vec_rank": 6,
+          "cosine": 0.641,
+          "coverage": 1.0
         },
         {
           "rank": 3,
@@ -2334,26 +2368,26 @@
             3,
             3
           ],
-          "type": "prose",
-          "score": 0.0317,
-          "bm25_rank": 3,
-          "vec_rank": 3,
-          "cosine": 0.713,
-          "coverage": 0.5
+          "type": "table",
+          "score": 0.0544,
+          "bm25_rank": 5,
+          "vec_rank": 4,
+          "cosine": 0.705,
+          "coverage": 0.0
         },
         {
           "rank": 4,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            4,
-            4
+            1,
+            1
           ],
-          "type": "table",
-          "score": 0.0313,
-          "bm25_rank": 2,
-          "vec_rank": 6,
-          "cosine": 0.641,
-          "coverage": 1.0
+          "type": "prose",
+          "score": 0.0559,
+          "bm25_rank": 3,
+          "vec_rank": 2,
+          "cosine": 0.726,
+          "coverage": 0.67
         },
         {
           "rank": 5,
@@ -2362,22 +2396,22 @@
             3,
             3
           ],
-          "type": "table",
-          "score": 0.031,
-          "bm25_rank": 5,
-          "vec_rank": 4,
-          "cosine": 0.705,
-          "coverage": 0.25
+          "type": "prose",
+          "score": 0.0471,
+          "bm25_rank": 4,
+          "vec_rank": 3,
+          "cosine": 0.713,
+          "coverage": 0.33
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The maximum SPI clock frequency of the NXS280 is 10 MHz (fSPI).",
+          "answer": "The maximum SPI clock frequency is 10 MHz (fSPI).",
           "evidence": [
             {
               "chunk": 1,
-              "quote": "fSPI | SPI clock frequency | - | - | - | 10 | MHz"
+              "quote": "fSPI | - | - | - | - | 10 | MHz"
             }
           ],
           "issues": [],
@@ -2386,9 +2420,9 @@
       ],
       "gen": [
         {
-          "wall_ms": 1856,
-          "prompt_tokens": 1306,
-          "output_tokens": 56,
+          "wall_ms": 1629,
+          "prompt_tokens": 2212,
+          "output_tokens": 49,
           "tokens_per_s": 42.5
         }
       ],
@@ -2406,7 +2440,11 @@
       "id": "Q19",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum sleep current of the NXS280?",
       "expected": [
         "0.3",
@@ -2416,10 +2454,10 @@
         1
       ],
       "status": "verified",
-      "answer": "The maximum sleep current of the NXS280 is 0.3 µA (IDDSL)",
+      "answer": "The maximum sleep current is Max 0.3 µA (IDDSL).",
       "reason": null,
       "stage": null,
-      "latency_ms": 2576,
+      "latency_ms": 2115,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
@@ -2435,77 +2473,77 @@
             1,
             1
           ],
-          "type": "prose",
-          "score": 0.0325,
-          "bm25_rank": 2,
-          "vec_rank": 1,
-          "cosine": 0.727,
-          "coverage": 0.67
-        },
-        {
-          "rank": 2,
-          "doc": "NXS280_sensor_datasheet.pdf",
-          "pages": [
-            1,
-            1
-          ],
           "type": "table",
-          "score": 0.0323,
+          "score": 0.0527,
           "bm25_rank": 1,
           "vec_rank": 3,
           "cosine": 0.684,
           "coverage": 1.0
         },
         {
-          "rank": 3,
+          "rank": 2,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
             3,
             3
           ],
           "type": "table",
-          "score": 0.032,
+          "score": 0.0559,
           "bm25_rank": 3,
           "vec_rank": 2,
           "cosine": 0.702,
-          "coverage": 0.33
+          "coverage": 0.0
+        },
+        {
+          "rank": 3,
+          "doc": "NXS280_sensor_datasheet.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "type": "prose",
+          "score": 0.0567,
+          "bm25_rank": 2,
+          "vec_rank": 1,
+          "cosine": 0.727,
+          "coverage": 0.5
         },
         {
           "rank": 4,
-          "doc": "NXS280_sensor_datasheet.pdf",
-          "pages": [
-            3,
-            3
-          ],
-          "type": "prose",
-          "score": 0.031,
-          "bm25_rank": 4,
-          "vec_rank": 5,
-          "cosine": 0.634,
-          "coverage": 0.33
-        },
-        {
-          "rank": 5,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
             2,
             2
           ],
           "type": "table",
-          "score": 0.0308,
-          "bm25_rank": 6,
+          "score": 0.0196,
+          "bm25_rank": null,
           "vec_rank": 4,
           "cosine": 0.657,
-          "coverage": 0.33
+          "coverage": 0.0
+        },
+        {
+          "rank": 5,
+          "doc": "NXS280_sensor_datasheet.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "type": "table",
+          "score": 0.0187,
+          "bm25_rank": null,
+          "vec_rank": 8,
+          "cosine": 0.589,
+          "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The maximum sleep current of the NXS280 is 0.3 µA (IDDSL)",
+          "answer": "The maximum sleep current is Max 0.3 µA (IDDSL).",
           "evidence": [
             {
-              "chunk": 2,
+              "chunk": 1,
               "quote": "Sleep current | IDDSL | - | - | 0.1 | 0.3 | µA"
             }
           ],
@@ -2515,10 +2553,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2332,
-          "prompt_tokens": 1868,
-          "output_tokens": 63,
-          "tokens_per_s": 41.2
+          "wall_ms": 2060,
+          "prompt_tokens": 2979,
+          "output_tokens": 59,
+          "tokens_per_s": 41.1
         }
       ],
       "n_llm_calls": 1,
@@ -2535,7 +2573,11 @@
       "id": "Q20",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the absolute maximum voltage on the VDD pin of the NXS280?",
       "expected": [
         "4.25",
@@ -2545,10 +2587,10 @@
         3
       ],
       "status": "verified",
-      "answer": "The absolute maximum voltage on the VDD pin of the NXS280 is 4.25 V",
+      "answer": "The absolute maximum voltage on the VDD pin is Max 4.25 V.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2839,
+      "latency_ms": 2693,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
@@ -2565,7 +2607,7 @@
             3
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0572,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.816,
@@ -2578,60 +2620,60 @@
             1,
             1
           ],
-          "type": "prose",
-          "score": 0.0323,
+          "type": "table",
+          "score": 0.0521,
           "bm25_rank": 2,
-          "vec_rank": 2,
-          "cosine": 0.737,
+          "vec_rank": 3,
+          "cosine": 0.734,
           "coverage": 1.0
         },
         {
           "rank": 3,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            1,
-            1
-          ],
-          "type": "table",
-          "score": 0.0315,
-          "bm25_rank": 4,
-          "vec_rank": 3,
-          "cosine": 0.734,
-          "coverage": 1.0
-        },
-        {
-          "rank": 4,
-          "doc": "NXS280_sensor_datasheet.pdf",
-          "pages": [
             4,
             4
           ],
           "type": "table",
-          "score": 0.031,
+          "score": 0.0527,
           "bm25_rank": 3,
           "vec_rank": 6,
           "cosine": 0.667,
           "coverage": 1.0
         },
         {
+          "rank": 4,
+          "doc": "NXS280_sensor_datasheet.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "type": "prose",
+          "score": 0.0554,
+          "bm25_rank": 4,
+          "vec_rank": 2,
+          "cosine": 0.737,
+          "coverage": 1.0
+        },
+        {
           "rank": 5,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            3,
-            3
+            1,
+            1
           ],
           "type": "prose",
-          "score": 0.0308,
+          "score": 0.0464,
           "bm25_rank": 5,
-          "vec_rank": 5,
-          "cosine": 0.687,
-          "coverage": 0.67
+          "vec_rank": 4,
+          "cosine": 0.692,
+          "coverage": 1.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The absolute maximum voltage on the VDD pin of the NXS280 is 4.25 V",
+          "answer": "The absolute maximum voltage on the VDD pin is Max 4.25 V.",
           "evidence": [
             {
               "chunk": 1,
@@ -2644,10 +2686,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2623,
-          "prompt_tokens": 2033,
-          "output_tokens": 66,
-          "tokens_per_s": 40.0
+          "wall_ms": 2616,
+          "prompt_tokens": 3125,
+          "output_tokens": 71,
+          "tokens_per_s": 40.5
         }
       ],
       "n_llm_calls": 1,
@@ -2664,7 +2706,11 @@
       "id": "Q21",
       "category": "electrical",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX16L0_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum ambient temperature of the NX16L0?",
       "expected": [
         "125"
@@ -2673,10 +2719,10 @@
         2
       ],
       "status": "verified",
-      "answer": "The maximum ambient temperature of the NX16L0 is 125 °C.",
+      "answer": "The maximum ambient temperature is 125 °C (TA).",
       "reason": null,
       "stage": null,
-      "latency_ms": 1968,
+      "latency_ms": 1788,
       "citations": [
         {
           "doc": "NX16L0_datasheet.pdf",
@@ -2693,7 +2739,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0532,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.73,
@@ -2707,7 +2753,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0323,
+          "score": 0.0524,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.707,
@@ -2720,11 +2766,11 @@
             1,
             1
           ],
-          "type": "prose",
-          "score": 0.0317,
-          "bm25_rank": 3,
-          "vec_rank": 3,
-          "cosine": 0.703,
+          "type": "table",
+          "score": 0.0196,
+          "bm25_rank": null,
+          "vec_rank": 4,
+          "cosine": 0.597,
           "coverage": 0.0
         },
         {
@@ -2734,21 +2780,21 @@
             1,
             1
           ],
-          "type": "table",
-          "score": 0.0312,
-          "bm25_rank": 4,
-          "vec_rank": 4,
-          "cosine": 0.597,
+          "type": "prose",
+          "score": 0.0239,
+          "bm25_rank": null,
+          "vec_rank": 3,
+          "cosine": 0.703,
           "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The maximum ambient temperature of the NX16L0 is 125 °C.",
+          "answer": "The maximum ambient temperature is 125 °C (TA).",
           "evidence": [
             {
-              "chunk": 1,
+              "chunk": 3,
               "quote": "TA | Ambient temperature | -40 | 125 | °C"
             }
           ],
@@ -2758,10 +2804,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 1773,
-          "prompt_tokens": 1300,
-          "output_tokens": 50,
-          "tokens_per_s": 43.4
+          "wall_ms": 1749,
+          "prompt_tokens": 2176,
+          "output_tokens": 46,
+          "tokens_per_s": 42.5
         }
       ],
       "n_llm_calls": 1,
@@ -2778,7 +2824,11 @@
       "id": "Q22",
       "category": "register",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the base address of GPIOB on the NX32F401?",
       "expected": [
         "0x40020400"
@@ -2787,10 +2837,10 @@
         4
       ],
       "status": "verified",
-      "answer": "The base address of GPIOB on the NX32F401 is 0x4002 0400.",
+      "answer": "The base address of GPIOB is 0x4002_0400.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2244,
+      "latency_ms": 1809,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
@@ -2807,7 +2857,7 @@
             4
           ],
           "type": "prose",
-          "score": 0.0328,
+          "score": 0.0492,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.722,
@@ -2821,7 +2871,7 @@
             4
           ],
           "type": "table",
-          "score": 0.0323,
+          "score": 0.0484,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.712,
@@ -2835,7 +2885,7 @@
             7
           ],
           "type": "prose",
-          "score": 0.0308,
+          "score": 0.0467,
           "bm25_rank": 3,
           "vec_rank": 7,
           "cosine": 0.632,
@@ -2845,35 +2895,35 @@
           "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            1,
-            1
+            8,
+            8
           ],
           "type": "prose",
-          "score": 0.0302,
-          "bm25_rank": 10,
-          "vec_rank": 3,
-          "cosine": 0.679,
+          "score": 0.0453,
+          "bm25_rank": 4,
+          "vec_rank": 11,
+          "cosine": 0.615,
           "coverage": 0.33
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            9,
-            9
+            4,
+            4
           ],
-          "type": "table",
-          "score": 0.0301,
-          "bm25_rank": 8,
-          "vec_rank": 5,
-          "cosine": 0.665,
+          "type": "prose",
+          "score": 0.045,
+          "bm25_rank": 7,
+          "vec_rank": 6,
+          "cosine": 0.647,
           "coverage": 0.33
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The base address of GPIOB on the NX32F401 is 0x4002 0400.",
+          "answer": "The base address of GPIOB is 0x4002_0400.",
           "evidence": [
             {
               "chunk": 4,
@@ -2886,10 +2936,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2045,
-          "prompt_tokens": 1310,
-          "output_tokens": 67,
-          "tokens_per_s": 43.2
+          "wall_ms": 1769,
+          "prompt_tokens": 1968,
+          "output_tokens": 61,
+          "tokens_per_s": 42.9
         }
       ],
       "n_llm_calls": 1,
@@ -2906,7 +2956,11 @@
       "id": "Q23",
       "category": "register",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the I2C address of the NXS280 when SDO is connected to GND?",
       "expected": [
         "0x76"
@@ -2915,10 +2969,10 @@
         3
       ],
       "status": "verified",
-      "answer": "The I2C address of the NXS280 when SDO is connected to GND is 0x76.",
+      "answer": "The I2C address is 0x76 when SDO is connected to GND.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2353,
+      "latency_ms": 1772,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
@@ -2935,7 +2989,7 @@
             3
           ],
           "type": "prose",
-          "score": 0.0328,
+          "score": 0.0492,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.807,
@@ -2949,7 +3003,7 @@
             4
           ],
           "type": "table",
-          "score": 0.0323,
+          "score": 0.0484,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.722,
@@ -2963,11 +3017,11 @@
             3
           ],
           "type": "prose",
-          "score": 0.0317,
+          "score": 0.0476,
           "bm25_rank": 3,
           "vec_rank": 3,
           "cosine": 0.694,
-          "coverage": 0.4
+          "coverage": 0.25
         },
         {
           "rank": 4,
@@ -2977,34 +3031,34 @@
             1
           ],
           "type": "prose",
-          "score": 0.031,
+          "score": 0.0544,
           "bm25_rank": 5,
           "vec_rank": 4,
           "cosine": 0.634,
-          "coverage": 0.4
+          "coverage": 0.25
         },
         {
           "rank": 5,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
-            4,
-            4
+            2,
+            2
           ],
           "type": "table",
-          "score": 0.0305,
-          "bm25_rank": 6,
-          "vec_rank": 5,
-          "cosine": 0.62,
-          "coverage": 0.4
+          "score": 0.046,
+          "bm25_rank": 4,
+          "vec_rank": 8,
+          "cosine": 0.574,
+          "coverage": 0.25
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The I2C address of the NXS280 when SDO is connected to GND is 0x76.",
+          "answer": "The I2C address is 0x76 when SDO is connected to GND.",
           "evidence": [
             {
-              "chunk": 1,
+              "chunk": 2,
               "quote": "Connecting SDO to GND results in slave address 1110110 (0x76)."
             }
           ],
@@ -3014,10 +3068,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2161,
-          "prompt_tokens": 1425,
-          "output_tokens": 64,
-          "tokens_per_s": 42.5
+          "wall_ms": 1738,
+          "prompt_tokens": 2143,
+          "output_tokens": 59,
+          "tokens_per_s": 42.3
         }
       ],
       "n_llm_calls": 1,
@@ -3034,7 +3088,11 @@
       "id": "Q24",
       "category": "register",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the chip ID value of the NXS280 and which register holds it?",
       "expected": [
         "0x60",
@@ -3044,10 +3102,10 @@
         4
       ],
       "status": "verified",
-      "answer": "The chip ID value of the NXS280 is 0x60, held in the 'id' register at address 0xD0.",
+      "answer": "The chip ID value is 0x60, held in the register id at address 0xD0.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2669,
+      "latency_ms": 2556,
       "citations": [
         {
           "doc": "NXS280_sensor_datasheet.pdf",
@@ -3064,39 +3122,39 @@
             4
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0572,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.74,
-          "coverage": 0.75
+          "coverage": 0.67
         },
         {
           "rank": 2,
-          "doc": "NXS280_sensor_datasheet.pdf",
-          "pages": [
-            3,
-            3
-          ],
-          "type": "prose",
-          "score": 0.0318,
-          "bm25_rank": 4,
-          "vec_rank": 2,
-          "cosine": 0.699,
-          "coverage": 0.25
-        },
-        {
-          "rank": 3,
           "doc": "NXS280_sensor_datasheet.pdf",
           "pages": [
             4,
             4
           ],
           "type": "table",
-          "score": 0.0315,
+          "score": 0.0516,
           "bm25_rank": 2,
           "vec_rank": 5,
           "cosine": 0.675,
-          "coverage": 0.25
+          "coverage": 0.0
+        },
+        {
+          "rank": 3,
+          "doc": "NXS280_sensor_datasheet.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "type": "table",
+          "score": 0.0495,
+          "bm25_rank": 5,
+          "vec_rank": 8,
+          "cosine": 0.641,
+          "coverage": 0.0
         },
         {
           "rank": 4,
@@ -3106,11 +3164,11 @@
             3
           ],
           "type": "prose",
-          "score": 0.0315,
-          "bm25_rank": 3,
+          "score": 0.0469,
+          "bm25_rank": 4,
           "vec_rank": 4,
           "cosine": 0.678,
-          "coverage": 0.25
+          "coverage": 0.0
         },
         {
           "rank": 5,
@@ -3120,20 +3178,20 @@
             1
           ],
           "type": "prose",
-          "score": 0.0313,
-          "bm25_rank": 5,
-          "vec_rank": 3,
-          "cosine": 0.688,
-          "coverage": 0.25
+          "score": 0.0462,
+          "bm25_rank": 3,
+          "vec_rank": 9,
+          "cosine": 0.58,
+          "coverage": 0.0
         }
       ],
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "The chip ID value of the NXS280 is 0x60, held in the 'id' register at address 0xD0.",
+          "answer": "The chip ID value is 0x60, held in the register id at address 0xD0.",
           "evidence": [
             {
-              "chunk": 3,
+              "chunk": 1,
               "quote": "id | 0xD0 | 0x60 | chip_id[7:0]: the chip identification number is 0x60"
             }
           ],
@@ -3143,10 +3201,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2455,
-          "prompt_tokens": 1421,
-          "output_tokens": 80,
-          "tokens_per_s": 42.5
+          "wall_ms": 2512,
+          "prompt_tokens": 2966,
+          "output_tokens": 83,
+          "tokens_per_s": 40.9
         }
       ],
       "n_llm_calls": 1,
@@ -3163,7 +3221,11 @@
       "id": "Q25",
       "category": "register",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "Which OC1M bit values select PWM mode 1 and PWM mode 2 in TIM1_CCMR1?",
       "expected": [
         "110",
@@ -3173,15 +3235,15 @@
         8
       ],
       "status": "verified",
-      "answer": "OC1M[2:0] = 110 selects PWM mode 1 and OC1M[2:0] = 111 selects PWM mode 2 in TIM1_CCMR1.",
+      "answer": "OC1M[2:0] 110 selects PWM mode 1 and OC1M[2:0] 111 selects PWM mode 2.",
       "reason": null,
       "stage": null,
-      "latency_ms": 3457,
+      "latency_ms": 3062,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 8,
-          "quote": "OC1M[2:0] | 011: toggle; 100: force inactive level; 101: force active level; 110: PWM mode 1; 111: PWM mode 2"
+          "quote": "| 6:4 | OC1M[2:0] | rw | Output compare 1 mode. 000: frozen; 001: active level on match; 010: inactive level on match; 011: toggle; 100: force inactive level; 101: force active level; 110: PWM mode 1; 111: PWM mode 2 |"
         }
       ],
       "retrieved": [
@@ -3193,7 +3255,7 @@
             8
           ],
           "type": "table",
-          "score": 0.0525,
+          "score": 0.0729,
           "bm25_rank": 1,
           "vec_rank": 2,
           "cosine": 0.786,
@@ -3207,7 +3269,7 @@
             8
           ],
           "type": "prose",
-          "score": 0.0515,
+          "score": 0.0674,
           "bm25_rank": 3,
           "vec_rank": 4,
           "cosine": 0.736,
@@ -3221,7 +3283,7 @@
             7
           ],
           "type": "prose",
-          "score": 0.0325,
+          "score": 0.0487,
           "bm25_rank": 2,
           "vec_rank": 1,
           "cosine": 0.817,
@@ -3235,7 +3297,7 @@
             7
           ],
           "type": "table",
-          "score": 0.031,
+          "score": 0.0475,
           "bm25_rank": 4,
           "vec_rank": 5,
           "cosine": 0.7,
@@ -3249,8 +3311,8 @@
             8
           ],
           "type": "prose",
-          "score": 0.0302,
-          "bm25_rank": 10,
+          "score": 0.0453,
+          "bm25_rank": 8,
           "vec_rank": 3,
           "cosine": 0.745,
           "coverage": 0.29
@@ -3259,11 +3321,11 @@
       "verify_issues": [],
       "attempts": [
         {
-          "answer": "OC1M[2:0] = 110 selects PWM mode 1 and OC1M[2:0] = 111 selects PWM mode 2 in TIM1_CCMR1.",
+          "answer": "OC1M[2:0] 110 selects PWM mode 1 and OC1M[2:0] 111 selects PWM mode 2.",
           "evidence": [
             {
-              "chunk": 3,
-              "quote": "OC1M[2:0] | 011: toggle; 100: force inactive level; 101: force active level; 110: PWM mode 1; 111: PWM mode 2"
+              "chunk": 1,
+              "quote": "OC1M[2:0] 110: PWM mode 1; 111: PWM mode 2"
             }
           ],
           "issues": [],
@@ -3272,10 +3334,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 3213,
-          "prompt_tokens": 1562,
-          "output_tokens": 105,
-          "tokens_per_s": 41.8
+          "wall_ms": 2947,
+          "prompt_tokens": 2542,
+          "output_tokens": 76,
+          "tokens_per_s": 41.5
         }
       ],
       "n_llm_calls": 1,
@@ -3292,7 +3354,11 @@
       "id": "Q26",
       "category": "register",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the address offset of the TIM1_CCMR1 register?",
       "expected": [
         "0x18"
@@ -3304,12 +3370,12 @@
       "answer": "The address offset of the TIM1_CCMR1 register is 0x18.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2576,
+      "latency_ms": 4795,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 8,
-          "quote": "Section: 13.4.7 TIM1 capture/compare mode register 1 (TIM1_CCMR1) Address offset: 0x18 Reset value: 0x0000"
+          "quote": "Address offset: 0x18 Reset value: 0x0000"
         }
       ],
       "retrieved": [
@@ -3320,12 +3386,12 @@
             8,
             8
           ],
-          "type": "prose",
-          "score": 0.0528,
-          "bm25_rank": 1,
-          "vec_rank": 1,
-          "cosine": 0.853,
-          "coverage": 1.0
+          "type": "table",
+          "score": 0.0749,
+          "bm25_rank": 3,
+          "vec_rank": 6,
+          "cosine": 0.702,
+          "coverage": 0.67
         },
         {
           "rank": 2,
@@ -3334,12 +3400,12 @@
             8,
             8
           ],
-          "type": "table",
-          "score": 0.051,
-          "bm25_rank": 3,
-          "vec_rank": 6,
-          "cosine": 0.702,
-          "coverage": 0.67
+          "type": "prose",
+          "score": 0.0692,
+          "bm25_rank": 1,
+          "vec_rank": 1,
+          "cosine": 0.853,
+          "coverage": 1.0
         },
         {
           "rank": 3,
@@ -3349,7 +3415,7 @@
             7
           ],
           "type": "prose",
-          "score": 0.0323,
+          "score": 0.0484,
           "bm25_rank": 2,
           "vec_rank": 2,
           "cosine": 0.817,
@@ -3359,39 +3425,63 @@
           "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            8,
-            8
+            7,
+            7
           ],
-          "type": "prose",
-          "score": 0.0312,
-          "bm25_rank": 4,
-          "vec_rank": 4,
-          "cosine": 0.74,
-          "coverage": 0.67
+          "type": "table",
+          "score": 0.0501,
+          "bm25_rank": 9,
+          "vec_rank": 5,
+          "cosine": 0.711,
+          "coverage": 0.33
         },
         {
           "rank": 5,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            8,
-            8
+            4,
+            4
           ],
-          "type": "prose",
-          "score": 0.031,
-          "bm25_rank": 6,
-          "vec_rank": 3,
-          "cosine": 0.759,
-          "coverage": 0.67
+          "type": "table",
+          "score": 0.0479,
+          "bm25_rank": 8,
+          "vec_rank": 9,
+          "cosine": 0.649,
+          "coverage": 0.5
         }
       ],
-      "verify_issues": [],
+      "verify_issues": [
+        "0x40010000 comes from a passage that does not mention TIM1_CCMR1; the row \"Address offset: 0x18 Reset value: 0x0000\" names TIM1_CCMR1"
+      ],
       "attempts": [
+        {
+          "answer": "The address offset of the TIM1_CCMR1 register is 0x4001 0000.",
+          "evidence": [
+            {
+              "chunk": 5,
+              "quote": "TIM1 | 0x4001 0000 - 0x4001 03FF"
+            }
+          ],
+          "issues": [
+            "0x40010000 comes from a passage that does not mention TIM1_CCMR1; the row \"Address offset: 0x18 Reset value: 0x0000\" names TIM1_CCMR1"
+          ],
+          "ok": false
+        },
+        {
+          "evidence": [
+            {
+              "chunk": 3,
+              "quote": "Address offset: 0x18 Reset value: 0x0000"
+            }
+          ],
+          "found": false
+        },
         {
           "answer": "The address offset of the TIM1_CCMR1 register is 0x18.",
           "evidence": [
             {
-              "chunk": 1,
-              "quote": "Section: 13.4.7 TIM1 capture/compare mode register 1 (TIM1_CCMR1) Address offset: 0x18 Reset value: 0x0000"
+              "chunk": 3,
+              "quote": "Address offset: 0x18 Reset value: 0x0000"
             }
           ],
           "issues": [],
@@ -3400,13 +3490,25 @@
       ],
       "gen": [
         {
-          "wall_ms": 2386,
-          "prompt_tokens": 1164,
-          "output_tokens": 79,
-          "tokens_per_s": 42.9
+          "wall_ms": 2004,
+          "prompt_tokens": 2554,
+          "output_tokens": 63,
+          "tokens_per_s": 41.3
+        },
+        {
+          "wall_ms": 1146,
+          "prompt_tokens": 2736,
+          "output_tokens": 42,
+          "tokens_per_s": 41.7
+        },
+        {
+          "wall_ms": 1588,
+          "prompt_tokens": 2934,
+          "output_tokens": 60,
+          "tokens_per_s": 41.1
         }
       ],
-      "n_llm_calls": 1,
+      "n_llm_calls": 3,
       "hit5": true,
       "missing_expected": [],
       "correct": true,
@@ -3420,7 +3522,11 @@
       "id": "Q27",
       "category": "register",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "Which bit of TIM1_CR1 enables the counter?",
       "expected": [
         "CEN"
@@ -3429,15 +3535,15 @@
         7
       ],
       "status": "verified",
-      "answer": "The CEN bit in TIM1_CR1 enables the counter.",
+      "answer": "Bit 0 (CEN) enables the counter.",
       "reason": null,
       "stage": null,
-      "latency_ms": 1930,
+      "latency_ms": 3934,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 7,
-          "quote": "CEN | Counter enable. 0: counter disabled; 1: counter enabled"
+          "quote": "0 | CEN | rw | Counter enable. 0: counter disabled; 1: counter enabled |"
         }
       ],
       "retrieved": [
@@ -3449,7 +3555,7 @@
             7
           ],
           "type": "table",
-          "score": 0.0528,
+          "score": 0.0732,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.806,
@@ -3463,8 +3569,8 @@
             7
           ],
           "type": "prose",
-          "score": 0.052,
-          "bm25_rank": 3,
+          "score": 0.0674,
+          "bm25_rank": 4,
           "vec_rank": 2,
           "cosine": 0.751,
           "coverage": 0.5
@@ -3477,7 +3583,7 @@
             7
           ],
           "type": "prose",
-          "score": 0.0511,
+          "score": 0.0672,
           "bm25_rank": 2,
           "vec_rank": 7,
           "cosine": 0.69,
@@ -3491,10 +3597,10 @@
             8
           ],
           "type": "prose",
-          "score": 0.0313,
-          "bm25_rank": 5,
-          "vec_rank": 3,
-          "cosine": 0.742,
+          "score": 0.0469,
+          "bm25_rank": 3,
+          "vec_rank": 6,
+          "cosine": 0.71,
           "coverage": 0.5
         },
         {
@@ -3504,22 +3610,39 @@
             8,
             8
           ],
-          "type": "prose",
-          "score": 0.0308,
-          "bm25_rank": 4,
-          "vec_rank": 6,
-          "cosine": 0.71,
+          "type": "table",
+          "score": 0.0473,
+          "bm25_rank": 5,
+          "vec_rank": 5,
+          "cosine": 0.715,
           "coverage": 0.5
         }
       ],
-      "verify_issues": [],
+      "verify_issues": [
+        "4 comes from the row \"| 4 | DIR | rw | Direction. 0: counter used as upcounter; 1: counter used as downcounter |\", which does not say 'enables'; the row \"| 0 | CEN | rw | Counter enable. 0: counter disabled; 1: counter enabled |\" matches the question better",
+        "DIR comes from the row \"| 4 | DIR | rw | Direction. 0: counter used as upcounter; 1: counter used as downcounter |\", which does not say 'enables'; the row \"| 0 | CEN | rw | Counter enable. 0: counter disabled; 1: counter enabled |\" matches the question better"
+      ],
       "attempts": [
         {
-          "answer": "The CEN bit in TIM1_CR1 enables the counter.",
+          "answer": "Bit 4 (DIR) enables the counter.",
           "evidence": [
             {
-              "chunk": 3,
-              "quote": "CEN | Counter enable. 0: counter disabled; 1: counter enabled"
+              "chunk": 1,
+              "quote": "4 | DIR | rw | Direction. 0: counter used as upcounter; 1: counter used as downcounter"
+            }
+          ],
+          "issues": [
+            "4 comes from the row \"| 4 | DIR | rw | Direction. 0: counter used as upcounter; 1: counter used as downcounter |\", which does not say 'enables'; the row \"| 0 | CEN | rw | Counter enable. 0: counter disabled; 1: counter enabled |\" matches the question better",
+            "DIR comes from the row \"| 4 | DIR | rw | Direction. 0: counter used as upcounter; 1: counter used as downcounter |\", which does not say 'enables'; the row \"| 0 | CEN | rw | Counter enable. 0: counter disabled; 1: counter enabled |\" matches the question better"
+          ],
+          "ok": false
+        },
+        {
+          "answer": "Bit 0 (CEN) enables the counter.",
+          "evidence": [
+            {
+              "chunk": 1,
+              "quote": "0 | CEN | rw | Counter enable. 0: counter disabled; 1: counter enabled |"
             }
           ],
           "issues": [],
@@ -3528,13 +3651,19 @@
       ],
       "gen": [
         {
-          "wall_ms": 1739,
-          "prompt_tokens": 1367,
-          "output_tokens": 51,
-          "tokens_per_s": 42.3
+          "wall_ms": 2224,
+          "prompt_tokens": 2454,
+          "output_tokens": 56,
+          "tokens_per_s": 41.9
+        },
+        {
+          "wall_ms": 1635,
+          "prompt_tokens": 2738,
+          "output_tokens": 60,
+          "tokens_per_s": 41.6
         }
       ],
-      "n_llm_calls": 1,
+      "n_llm_calls": 2,
       "hit5": true,
       "missing_expected": [],
       "correct": true,
@@ -3548,12 +3677,16 @@
       "id": "Q28",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum current on pin PZ9 of the NX32F401?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "PZ9 does not appear in the NX32F401 datasheet.",
       "stage": "entity",
       "latency_ms": 0,
@@ -3575,12 +3708,16 @@
       "id": "Q29",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "What are the alternate functions of PA51 on the NX32F401?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "PA51 does not appear in the NX32F401 datasheet.",
       "stage": "entity",
       "latency_ms": 0,
@@ -3602,15 +3739,19 @@
       "id": "Q30",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the Bluetooth transmit power of the NXS280?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "Key terms not found in the NXS280 datasheet: Bluetooth, transmit.",
       "stage": "evidence",
-      "latency_ms": 1,
+      "latency_ms": 0,
       "citations": [],
       "retrieved": [],
       "verify_issues": [],
@@ -3629,15 +3770,19 @@
       "id": "Q31",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX16L0_datasheet.pdf",
+      "docs": null,
       "question": "What is the maximum SPI clock frequency of the NX16L0?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "The retrieved passages do not state this explicitly.",
       "stage": "llm-not-found",
-      "latency_ms": 1873,
+      "latency_ms": 2325,
       "citations": [],
       "retrieved": [
         {
@@ -3648,7 +3793,7 @@
             2
           ],
           "type": "table",
-          "score": 0.0328,
+          "score": 0.0532,
           "bm25_rank": 1,
           "vec_rank": 1,
           "cosine": 0.748,
@@ -3661,63 +3806,79 @@
             1,
             1
           ],
-          "type": "prose",
-          "score": 0.0323,
-          "bm25_rank": 2,
-          "vec_rank": 2,
-          "cosine": 0.721,
-          "coverage": 0.33
-        },
-        {
-          "rank": 3,
-          "doc": "NX16L0_datasheet.pdf",
-          "pages": [
-            1,
-            1
-          ],
           "type": "table",
-          "score": 0.0315,
-          "bm25_rank": 3,
+          "score": 0.0519,
+          "bm25_rank": 2,
           "vec_rank": 4,
           "cosine": 0.641,
           "coverage": 0.67
         },
         {
-          "rank": 4,
+          "rank": 3,
           "doc": "NX16L0_datasheet.pdf",
           "pages": [
             2,
             2
           ],
           "type": "table",
-          "score": 0.0315,
+          "score": 0.0511,
           "bm25_rank": 4,
           "vec_rank": 3,
           "cosine": 0.689,
           "coverage": 0.0
+        },
+        {
+          "rank": 4,
+          "doc": "NX16L0_datasheet.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "type": "prose",
+          "score": 0.0559,
+          "bm25_rank": 3,
+          "vec_rank": 2,
+          "cosine": 0.721,
+          "coverage": 0.33
         }
       ],
-      "verify_issues": [],
+      "verify_issues": [
+        "16 MHz comes from a passage that does not mention SPI; take the value from a row or sentence that names SPI"
+      ],
       "attempts": [
         {
+          "answer": "The maximum SPI clock frequency is 16 MHz (fSYSCLK).",
           "evidence": [
             {
-              "chunk": 3,
-              "quote": "All GPIO pins are 5 V tolerant (FT)"
+              "chunk": 1,
+              "quote": "fSYSCLK | System clock frequency | 0 | 16 | MHz"
             }
           ],
+          "issues": [
+            "16 MHz comes from a passage that does not mention SPI; take the value from a row or sentence that names SPI"
+          ],
+          "ok": false
+        },
+        {
+          "evidence": [],
           "found": false
         }
       ],
       "gen": [
         {
-          "wall_ms": 1693,
-          "prompt_tokens": 1301,
-          "output_tokens": 51,
-          "tokens_per_s": 43.4
+          "wall_ms": 1799,
+          "prompt_tokens": 2179,
+          "output_tokens": 50,
+          "tokens_per_s": 42.5
+        },
+        {
+          "wall_ms": 467,
+          "prompt_tokens": 2297,
+          "output_tokens": 16,
+          "tokens_per_s": 43.5
         }
       ],
-      "n_llm_calls": 1,
+      "n_llm_calls": 2,
       "hit5": null,
       "correct": true,
       "cite_ok": null,
@@ -3730,15 +3891,19 @@
       "id": "Q32",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": null,
+      "docs": null,
       "question": "What is the pinout of the STM32H743 PA5 pin?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "Part STM32H743 is not in the loaded datasheets.",
       "stage": "scope",
-      "latency_ms": 0,
+      "latency_ms": 1,
       "citations": [],
       "retrieved": [],
       "verify_issues": [],
@@ -3757,12 +3922,16 @@
       "id": "Q33",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX16L0_datasheet.pdf",
+      "docs": null,
       "question": "What is the unit price of the NX16L0 in 1000-piece quantities?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "Key terms not found in the NX16L0 datasheet: price, piece, quantities.",
       "stage": "evidence",
       "latency_ms": 0,
@@ -3784,15 +3953,19 @@
       "id": "Q34",
       "category": "unanswerable",
       "answerable": false,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NXS280_sensor_datasheet.pdf",
+      "docs": null,
       "question": "What is the CAN bus baud rate supported by the NXS280?",
       "expected": [],
       "expected_pages": [],
       "status": "refused",
-      "answer": "Not found in the provided datasheets.",
+      "answer": "NOT FOUND IN PROVIDED DATASHEET",
       "reason": "Key terms not found in the NXS280 datasheet: CAN, bus, baud.",
       "stage": "evidence",
-      "latency_ms": 1,
+      "latency_ms": 0,
       "citations": [],
       "retrieved": [],
       "verify_issues": [],
@@ -3811,7 +3984,11 @@
       "id": "Q35",
       "category": "count",
       "answerable": true,
+      "qtype": null,
+      "split": null,
+      "behavior": null,
       "doc": "NX32F401_datasheet.pdf",
+      "docs": null,
       "question": "How many GPIO pins does the NX32F401 have?",
       "expected": [
         "36"
@@ -3823,12 +4000,12 @@
       "answer": "The NX32F401 has up to 36 GPIO pins.",
       "reason": null,
       "stage": null,
-      "latency_ms": 2485,
+      "latency_ms": 1694,
       "citations": [
         {
           "doc": "NX32F401_datasheet.pdf",
           "page": 1,
-          "quote": "Up to 36 I/O ports with interrupt capability; up to 30 fast I/Os up to 42 MHz"
+          "quote": "up to 36 I/O ports with interrupt capability; up to 30 fast I/Os up to 42 MHz"
         }
       ],
       "retrieved": [
@@ -3840,8 +4017,8 @@
             1
           ],
           "type": "prose",
-          "score": 0.0502,
-          "bm25_rank": 10,
+          "score": 0.0746,
+          "bm25_rank": 5,
           "vec_rank": 3,
           "cosine": 0.737,
           "coverage": 1.0
@@ -3850,56 +4027,56 @@
           "rank": 2,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            2,
-            3
-          ],
-          "type": "table",
-          "score": 0.0308,
-          "bm25_rank": 8,
-          "vec_rank": 2,
-          "cosine": 0.748,
-          "coverage": 1.0
-        },
-        {
-          "rank": 3,
-          "doc": "NX32F401_datasheet.pdf",
-          "pages": [
             6,
             6
           ],
           "type": "table",
-          "score": 0.0305,
+          "score": 0.0509,
           "bm25_rank": 1,
           "vec_rank": 11,
           "cosine": 0.656,
           "coverage": 1.0
         },
         {
-          "rank": 4,
+          "rank": 3,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
-            9,
-            9
+            5,
+            5
           ],
           "type": "table",
-          "score": 0.0303,
-          "bm25_rank": 7,
-          "vec_rank": 5,
-          "cosine": 0.713,
-          "coverage": 0.0
+          "score": 0.0461,
+          "bm25_rank": 2,
+          "vec_rank": 12,
+          "cosine": 0.654,
+          "coverage": 1.0
         },
         {
-          "rank": 5,
+          "rank": 4,
           "doc": "NX32F401_datasheet.pdf",
           "pages": [
             6,
             6
           ],
           "type": "table",
-          "score": 0.0302,
+          "score": 0.05,
           "bm25_rank": 3,
           "vec_rank": 10,
           "cosine": 0.656,
+          "coverage": 1.0
+        },
+        {
+          "rank": 5,
+          "doc": "NX32F401_datasheet.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "type": "prose",
+          "score": 0.046,
+          "bm25_rank": 4,
+          "vec_rank": 8,
+          "cosine": 0.68,
           "coverage": 1.0
         }
       ],
@@ -3910,7 +4087,7 @@
           "evidence": [
             {
               "chunk": 1,
-              "quote": "Up to 36 I/O ports with interrupt capability; up to 30 fast I/Os up to 42 MHz"
+              "quote": "up to 36 I/O ports with interrupt capability; up to 30 fast I/Os up to 42 MHz"
             }
           ],
           "issues": [],
@@ -3919,10 +4096,10 @@
       ],
       "gen": [
         {
-          "wall_ms": 2245,
-          "prompt_tokens": 1901,
+          "wall_ms": 1648,
+          "prompt_tokens": 2619,
           "output_tokens": 58,
-          "tokens_per_s": 41.4
+          "tokens_per_s": 41.5
         }
       ],
       "n_llm_calls": 1,
